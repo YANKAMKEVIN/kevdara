@@ -16,3 +16,8 @@ interface ProgressRepository {
 fun interface Calendar {
     fun today(): Long
 }
+
+/** L'heure murale, en millisecondes depuis 1970 (sert à tirer la graine d'une nouvelle partie libre). */
+fun interface WallClock {
+    fun millis(): Long
+}

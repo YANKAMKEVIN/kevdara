@@ -1,100 +1,82 @@
 package dev.kevin.kevdara.domain.solver
 
-import dev.kevin.kevdara.domain.model.GameState
-import dev.kevin.kevdara.domain.model.MoveResult
+import dev.kevin.kevdara.domain.model.Goal
+import dev.kevin.kevdara.domain.model.GoalKind
+import dev.kevin.kevdara.domain.model.Move
+import dev.kevin.kevdara.domain.model.Position
 import dev.kevin.kevdara.domain.model.Status
 import dev.kevin.kevdara.domain.rules.Rules
 
-enum class Verdict { WINNABLE, DEAD, UNKNOWN }
-
-/** Résultat d'une recherche : verdict, et la suite de minibus à sortir si la partie est gagnable. */
-data class Solution(
-    val verdict: Verdict,
-    val moves: List<Int> = emptyList(),
-    val nodes: Int = 0,
-)
-
 /**
- * Solveur : recherche en profondeur avec mémoire des impasses. Sert à vérifier les niveaux,
- * à signaler une impasse au joueur dès qu'elle se crée et à donner un indice qui s'explique.
+ * Le solveur des problèmes : le camp au trait (l'attaquant) peut-il atteindre son but en n coups au
+ * plus, quelle que soit la défense ? Recherche exhaustive (ET/OU) : un coup de l'attaquant suffit,
+ * toutes les réponses de la défense doivent échouer. Sert à vérifier que chaque problème a une
+ * solution, et une seule, et à choisir la meilleure défense.
  */
-object Solver {
-    const val DEFAULT_BUDGET = 60_000
+class Solver(
+    private val kind: GoalKind,
+    private val attacker: Int,
+) {
+    private val buffers = Array(MAX_DEPTH) { IntArray(Rules.MAX_MOVES) }
 
-    fun solve(
-        state: GameState,
-        budget: Int = DEFAULT_BUDGET,
-    ): Solution {
-        if (state.status == Status.WON) return Solution(Verdict.WINNABLE)
-        if (state.status == Status.LOST) return Solution(Verdict.DEAD)
-        val search = Search(budget)
-        val path = ArrayList<Int>()
-        val verdict = search.run(state, path)
-        return Solution(verdict, if (verdict == Verdict.WINNABLE) path.reversed() else emptyList(), search.nodes)
+    /** Ce coup de l'attaquant atteint-il le but tout de suite ? */
+    fun reached(
+        move: Move,
+        after: Position,
+    ): Boolean {
+        val status = Rules.status(after)
+        return status is Status.Won && status.player == attacker || kind == GoalKind.CAPTURE && move.captures
     }
 
-    private class Search(
-        private val budget: Int,
-    ) {
-        private val dead = HashSet<Key>()
-        var nodes = 0
+    /** Depuis [p], l'attaquant atteint-il le but en [moves] coups au plus ? */
+    fun wins(
+        p: Position,
+        moves: Int,
+    ): Boolean = solve(p, moves, 0)
 
-        /** [path] reçoit les coups gagnants, du dernier au premier. */
-        fun run(
-            state: GameState,
-            path: MutableList<Int>,
-        ): Verdict {
-            val key = keyOf(state)
-            if (key in dead) return Verdict.DEAD
-            if (++nodes > budget) return Verdict.UNKNOWN
-            var unknown = false
-            for (busId in ordered(state)) {
-                val next = (Rules.tap(state, busId) as? MoveResult.Moved)?.state ?: continue
-                val verdict =
-                    when (next.status) {
-                        Status.WON -> Verdict.WINNABLE
-                        Status.LOST -> Verdict.DEAD
-                        Status.PLAYING -> run(next, path)
-                    }
-                if (verdict == Verdict.WINNABLE) {
-                    path += busId
-                    return verdict
-                }
-                if (verdict == Verdict.UNKNOWN) unknown = true
-            }
-            if (unknown) return Verdict.UNKNOWN
-            dead += key
-            return Verdict.DEAD
+    /** Les premiers coups de l'attaquant qui gagnent en [moves] coups. */
+    fun winningMoves(
+        p: Position,
+        moves: Int,
+    ): List<Move> =
+        Rules.moves(p).filter { m ->
+            val after = Rules.play(p, m)
+            reached(m, after) || moves > 1 && solve(after, moves - 1, 1)
         }
 
-        /** Les minibus attendus par les prochains voyageurs d'abord : la recherche trouve vite. */
-        private fun ordered(state: GameState): List<Int> {
-            val level = state.level
-            val soon = level.queue.subList(state.served, minOf(level.queue.size, state.served + LOOKAHEAD))
-            return Rules.exitable(state).sortedBy { id ->
-                val i = soon.indexOf(level.buses[id].dest)
-                if (i < 0) LOOKAHEAD else i
+    private fun solve(
+        p: Position,
+        moves: Int,
+        depth: Int,
+    ): Boolean {
+        val status = Rules.status(p)
+        if (status is Status.Won) return status.player == attacker
+        if (status == Status.Draw || moves <= 0 || depth >= MAX_DEPTH) return false
+        val buf = buffers[depth]
+        val count = Rules.fill(p, buf)
+        return if (p.turn == attacker) {
+            (0 until count).any { i ->
+                val m = Move(buf[i])
+                val after = Rules.play(p, m)
+                reached(m, after) || moves > 1 && solve(after, moves - 1, depth + 1)
             }
+        } else {
+            (0 until count).all { i -> solve(Rules.play(p, Move(buf[i])), moves, depth + 1) }
         }
     }
 
-    private data class Key(
-        val yard: Long,
-        val quay: Long,
-    )
+    /** Plus petit nombre de coups (jusqu'à [max]) qui gagne, ou `null`. */
+    fun shortest(
+        p: Position,
+        max: Int,
+    ): Int? = (1..max).firstOrNull { wins(p, it) }
 
-    /** La position des minibus à quai ne change rien à l'issue : clé triée. */
-    private fun keyOf(state: GameState): Key {
-        var packed = 0L
-        state.quay
-            .filterNotNull()
-            .map { (it.busId shl BOARD_BITS) or it.boarded }
-            .sorted()
-            .forEach { packed = packed * PACK_BASE + it + 1 }
-        return Key(state.yard, packed)
+    companion object {
+        private const val MAX_DEPTH = 12
+
+        fun of(
+            goal: Goal,
+            attacker: Int = 0,
+        ): Solver = Solver(goal.kind, attacker)
     }
-
-    private const val LOOKAHEAD = 8
-    private const val BOARD_BITS = 3
-    private const val PACK_BASE = 513L
 }
