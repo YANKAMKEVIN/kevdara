@@ -36,22 +36,26 @@ import androidx.compose.ui.unit.min
 import dev.kevin.kevdara.domain.campaign.Campaign
 import dev.kevin.kevdara.game.GameEvent
 import dev.kevin.kevdara.game.GameMode
+import dev.kevin.kevdara.game.GameUiState
 import dev.kevin.kevdara.game.Overlay
 import dev.kevin.kevdara.resources.Res
 import dev.kevin.kevdara.resources.chest_in
-import dev.kevin.kevdara.resources.game_level
+import dev.kevin.kevdara.resources.game_challenge
 import dev.kevin.kevdara.resources.pause_home
 import dev.kevin.kevdara.resources.stars
 import dev.kevin.kevdara.resources.streak
 import dev.kevin.kevdara.resources.win_chest_open
 import dev.kevin.kevdara.resources.win_continue
-import dev.kevin.kevdara.resources.win_praise_1
-import dev.kevin.kevdara.resources.win_praise_2
-import dev.kevin.kevdara.resources.win_praise_3
+import dev.kevin.kevdara.resources.win_duo
+import dev.kevin.kevdara.resources.win_new_game
+import dev.kevin.kevdara.resources.win_praise_help
+import dev.kevin.kevdara.resources.win_praise_match
+import dev.kevin.kevdara.resources.win_praise_puzzle
+import dev.kevin.kevdara.resources.win_praise_puzzle_one
 import dev.kevin.kevdara.resources.win_unlock
 import dev.kevin.kevdara.ui.components.AppButton
 import dev.kevin.kevdara.ui.components.ButtonStyle
-import dev.kevin.kevdara.ui.components.GareIcons
+import dev.kevin.kevdara.ui.components.DaraIcons
 import dev.kevin.kevdara.ui.components.LocalAnimated
 import dev.kevin.kevdara.ui.components.MAX_STARS
 import dev.kevin.kevdara.ui.components.Mascot
@@ -62,26 +66,29 @@ import dev.kevin.kevdara.ui.components.ProgressPill
 import dev.kevin.kevdara.ui.text.label
 import dev.kevin.kevdara.ui.text.stageName
 import dev.kevin.kevdara.ui.text.victoryTitle
+import dev.kevin.kevdara.ui.theme.DaraColors
+import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kevdara.ui.theme.Dimens
-import dev.kevin.kevdara.ui.theme.GareColors
-import dev.kevin.kevdara.ui.theme.GareTheme
 import dev.kevin.kevdara.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
- * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
+ * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Kalo qui
+ * ouvre les ailes ou sourit selon la partie, étoiles qui tombent une à une toutes les 300 ms,
+ * confettis) se joue autour sans faire attendre.
  */
 @Composable
 fun WinOverlay(
     overlay: Overlay.Won,
-    mode: GameMode,
+    state: GameUiState,
     onEvent: (GameEvent) -> Unit,
     onStar: (Int) -> Unit,
     onChest: () -> Unit,
 ) {
+    val mode = state.mode
+    val duo = mode is GameMode.Table && mode.setup.duo
     val animated = LocalAnimated.current
     var shown by remember { mutableIntStateOf(if (animated) 0 else overlay.stars) }
     LaunchedEffect(Unit) {
@@ -111,40 +118,64 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    DaraTheme.type.display,
+                    DaraColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(DaraColors.White, DaraColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
-                Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
-            }
-            Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                AppButton(
-                    when (mode) {
-                        is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
-                        is GameMode.Daily -> stringResource(Res.string.win_continue)
-                    },
-                    { onEvent(GameEvent.NextClicked) },
-                    Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
-                    ButtonStyle.PRIMARY,
-                )
-                if (mode is GameMode.Route) {
-                    AppButton(
-                        stringResource(Res.string.pause_home),
-                        { onEvent(GameEvent.HomeClicked) },
-                        Modifier.testTag("victoire-accueil"),
-                        ButtonStyle.GHOST,
-                        small = true,
-                    )
+                val mood = if (overlay.stars == MAX_STARS || overlay.title % 2 == 0) Mood.CHEER else Mood.HAPPY
+                Mascot(mood, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                if (!duo) Stars(overlay.stars, shown)
+                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) {
+                    if (duo) {
+                        Text(
+                            stringResource(Res.string.win_duo, overlay.camp + 1, overlay.piecesLeft),
+                            style = DaraTheme.type.bodyStrong,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        Rewards(overlay)
+                    }
+                    SeedLine(overlay.seed)
                 }
             }
+            WinButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
+        }
+    }
+}
+
+/** Sous le pouce : la suite (défi suivant, nouvelle partie ou retour du défi du jour), et l'accueil. */
+@Composable
+private fun WinButtons(
+    mode: GameMode,
+    onEvent: (GameEvent) -> Unit,
+    modifier: Modifier,
+) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        AppButton(
+            when (mode) {
+                is GameMode.Challenge -> stringResource(Res.string.game_challenge, mode.number + 1)
+                is GameMode.Daily -> stringResource(Res.string.win_continue)
+                is GameMode.Table -> stringResource(Res.string.win_new_game)
+            },
+            { onEvent(GameEvent.NextClicked) },
+            Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
+            ButtonStyle.PRIMARY,
+        )
+        if (mode !is GameMode.Daily) {
+            AppButton(
+                stringResource(Res.string.pause_home),
+                { onEvent(GameEvent.HomeClicked) },
+                Modifier.testTag("victoire-accueil"),
+                ButtonStyle.GHOST,
+                small = true,
+            )
         }
     }
 }
@@ -167,9 +198,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                DaraIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) DaraColors.Sun else DaraColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -185,15 +216,15 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 /** Ce que la victoire rapporte : la phrase sur la performance, puis la prochaine récompense, toujours visible. */
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
+    val helped = overlay.hints > 0 || overlay.undos > 0
     Text(
-        stringResource(
-            when (overlay.stars) {
-                MAX_STARS -> Res.string.win_praise_3
-                2 -> Res.string.win_praise_2
-                else -> Res.string.win_praise_1
-            },
-        ),
-        style = GareTheme.type.bodyStrong,
+        when {
+            !overlay.puzzle -> stringResource(Res.string.win_praise_match, overlay.piecesLeft, overlay.captures)
+            helped -> stringResource(Res.string.win_praise_help, overlay.moves)
+            overlay.moves <= 1 -> stringResource(Res.string.win_praise_puzzle_one)
+            else -> stringResource(Res.string.win_praise_puzzle, overlay.moves)
+        },
+        style = DaraTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -201,7 +232,7 @@ private fun Rewards(overlay: Overlay.Won) {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
+                style = DaraTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -209,7 +240,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
+                style = DaraTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -218,7 +249,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            style = DaraTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -226,7 +257,7 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = DaraTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -234,7 +265,7 @@ private fun Rewards(overlay: Overlay.Won) {
 }
 
 private const val STAGGER_MS = 300L
-private const val BUTTON_AT = 0.72f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f

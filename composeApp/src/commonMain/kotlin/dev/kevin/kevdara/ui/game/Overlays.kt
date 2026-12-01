@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,33 +21,43 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevdara.domain.model.LossReason
 import dev.kevin.kevdara.game.GameEvent
+import dev.kevin.kevdara.game.GameUiState
 import dev.kevin.kevdara.game.Overlay
 import dev.kevin.kevdara.resources.Res
-import dev.kevin.kevdara.resources.lost_quay_text
-import dev.kevin.kevdara.resources.lost_quay_title
-import dev.kevin.kevdara.resources.lost_restart
-import dev.kevin.kevdara.resources.lost_stuck_text
-import dev.kevin.kevdara.resources.lost_stuck_title
-import dev.kevin.kevdara.resources.lost_undo
+import dev.kevin.kevdara.resources.draw_title
+import dev.kevin.kevdara.resources.lost_puzzle
+import dev.kevin.kevdara.resources.lost_replay
+import dev.kevin.kevdara.resources.lost_title
 import dev.kevin.kevdara.resources.pause_home
 import dev.kevin.kevdara.resources.pause_restart
 import dev.kevin.kevdara.resources.pause_resume
+import dev.kevin.kevdara.resources.pause_rules
 import dev.kevin.kevdara.resources.pause_saved
 import dev.kevin.kevdara.resources.pause_title
+import dev.kevin.kevdara.resources.player_name
+import dev.kevin.kevdara.resources.rule_capture
+import dev.kevin.kevdara.resources.rule_end
+import dev.kevin.kevdara.resources.rule_goal
+import dev.kevin.kevdara.resources.rule_move
+import dev.kevin.kevdara.resources.rule_place
+import dev.kevin.kevdara.resources.seed_line
 import dev.kevin.kevdara.ui.components.AppButton
 import dev.kevin.kevdara.ui.components.ButtonStyle
 import dev.kevin.kevdara.ui.components.Mascot
 import dev.kevin.kevdara.ui.components.Mood
 import dev.kevin.kevdara.ui.components.Panel
+import dev.kevin.kevdara.ui.components.Portrait
+import dev.kevin.kevdara.ui.text.goalText
+import dev.kevin.kevdara.ui.text.label
+import dev.kevin.kevdara.ui.text.text
+import dev.kevin.kevdara.ui.theme.DaraColors
+import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kevdara.ui.theme.Dimens
-import dev.kevin.kevdara.ui.theme.GareColors
-import dev.kevin.kevdara.ui.theme.GareTheme
 import dev.kevin.kevdara.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile sombre qui arrête les touchers : la table reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -56,68 +67,89 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(DaraColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
 }
 
-/** Pause : reprendre est le geste évident ; toucher à côté reprend aussi. */
+/** Fenêtre centrée sur le voile, de largeur bornée. */
 @Composable
-fun PauseSheet(onEvent: (GameEvent) -> Unit) {
-    Scrim(Modifier.testTag("pause-fenetre"), onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
+private fun CenterPanel(
+    tag: String,
+    onDismiss: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Scrim(Modifier.testTag(tag), onDismiss = onDismiss) {
         Panel(
             Modifier
                 .align(Alignment.Center)
                 .padding(Spacing.xl)
                 .widthIn(max = Dimens.menuMaxWidth)
                 .fillMaxWidth(),
-        ) {
-            Text(
-                stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().semantics { heading() },
+        ) { content() }
+    }
+}
+
+@Composable
+private fun Title(text: String) {
+    Text(text, style = DaraTheme.type.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
+}
+
+@Composable
+private fun Body(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(text, style = DaraTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
+}
+
+/** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles du dara sont rappelées. */
+@Composable
+fun PauseSheet(
+    state: GameUiState,
+    onEvent: (GameEvent) -> Unit,
+) {
+    CenterPanel("pause-fenetre", onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
+        Title(stringResource(Res.string.pause_title))
+        Body(stringResource(Res.string.pause_saved))
+        Text(stringResource(Res.string.pause_rules), style = DaraTheme.type.bodyStrong)
+        val goal = state.goal
+        val rules =
+            listOfNotNull(
+                goal?.let { stringResource(Res.string.rule_goal, goalText(it)) },
+                stringResource(Res.string.rule_place),
+                stringResource(Res.string.rule_move),
+                stringResource(Res.string.rule_capture),
+                stringResource(Res.string.rule_end),
             )
-            Text(
-                stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
-            )
-            AppButton(
-                stringResource(Res.string.pause_resume),
-                { onEvent(GameEvent.ResumeClicked) },
-                Modifier.fillMaxWidth().testTag("reprendre"),
-                ButtonStyle.PRIMARY,
-            )
-            AppButton(
-                stringResource(Res.string.pause_restart),
-                { onEvent(GameEvent.RestartClicked) },
-                Modifier.fillMaxWidth(),
-                small = true,
-            )
-            AppButton(
-                stringResource(Res.string.pause_home),
-                { onEvent(GameEvent.HomeClicked) },
-                Modifier.fillMaxWidth().testTag("accueil"),
-                small = true,
-            )
-        }
+        rules.forEach { Text("• $it", style = DaraTheme.type.label) }
+        AppButton(
+            stringResource(Res.string.pause_resume),
+            { onEvent(GameEvent.ResumeClicked) },
+            Modifier.fillMaxWidth().testTag("reprendre"),
+            ButtonStyle.PRIMARY,
+        )
+        AppButton(stringResource(Res.string.pause_restart), { onEvent(GameEvent.RestartClicked) }, Modifier.fillMaxWidth(), small = true)
+        AppButton(
+            stringResource(Res.string.pause_home),
+            { onEvent(GameEvent.HomeClicked) },
+            Modifier.fillMaxWidth().testTag("accueil"),
+            small = true,
+        )
     }
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Échec (ou partie nulle) : court, expliqué, sans punition. Qui a gagné, la règle à retenir, et la
+ * même partie se rejoue en un toucher (son numéro est affiché : on peut aussi le noter).
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
-    canUndo: Boolean,
+    state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -127,37 +159,50 @@ fun LostOverlay(
                 .widthIn(max = Dimens.contentMaxWidth),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
+            val rival = overlay.rival
+            if (rival != null && !overlay.draw) {
+                Portrait(rival, Modifier.size(Dimens.portrait))
+            } else {
+                Mascot(if (overlay.draw) Mood.THINK else Mood.SAD, Modifier.size(Dimens.portrait))
+            }
             Panel(Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { heading() },
-                )
-                Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
-                )
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canUndo) {
-                        AppButton(
-                            stringResource(Res.string.lost_undo),
-                            { onEvent(GameEvent.UndoClicked) },
-                            Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
-                        )
+                val title =
+                    when {
+                        overlay.draw -> stringResource(Res.string.draw_title)
+                        state.goal != null -> stringResource(Res.string.lost_puzzle)
+                        rival != null -> stringResource(Res.string.lost_title, stringResource(rival.label))
+                        else -> stringResource(Res.string.lost_title, stringResource(Res.string.player_name, 2))
                     }
+                Title(title)
+                Body(stringResource(overlay.tip.text), Modifier.padding(bottom = Spacing.s))
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     AppButton(
-                        stringResource(Res.string.lost_restart),
+                        stringResource(Res.string.lost_replay),
                         { onEvent(GameEvent.RestartClicked) },
                         Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
+                        ButtonStyle.PRIMARY,
+                    )
+                    AppButton(
+                        stringResource(Res.string.pause_home),
+                        { onEvent(GameEvent.HomeClicked) },
+                        Modifier.fillMaxWidth().testTag("echec-accueil"),
+                        ButtonStyle.GHOST,
+                        small = true,
                     )
                 }
+                SeedLine(overlay.seed)
             }
         }
     }
+}
+
+/** Le numéro de la partie : de quoi la rejouer à l'identique (même tirage, mêmes réponses). */
+@Composable
+fun SeedLine(seed: Long) {
+    Text(
+        stringResource(Res.string.seed_line, seed.toString()),
+        style = DaraTheme.type.caption,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().testTag("graine"),
+    )
 }

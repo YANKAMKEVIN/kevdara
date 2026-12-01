@@ -31,12 +31,12 @@ class AppNavigatorTest {
 
     @Test
     fun `le niveau suivant remplace le niveau gagne avec une nouvelle entree`() {
-        navigator.open(Route.Game(GameMode.Route(1)))
+        navigator.open(Route.Game(GameMode.Challenge(1)))
         val first = navigator.entries.value.last()
-        navigator.replace(Route.Game(GameMode.Route(2)))
+        navigator.replace(Route.Game(GameMode.Challenge(2)))
         val second = navigator.entries.value.last()
         assertEquals(2, navigator.entries.value.size)
-        assertEquals(Route.Game(GameMode.Route(2)), second.route)
+        assertEquals(Route.Game(GameMode.Challenge(2)), second.route)
         assertNotEquals(first.id, second.id)
     }
 

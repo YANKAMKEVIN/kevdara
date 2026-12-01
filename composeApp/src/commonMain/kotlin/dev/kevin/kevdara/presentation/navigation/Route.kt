@@ -10,6 +10,11 @@ sealed interface Route {
         val mode: GameMode,
     ) : Route
 
+    /** Réglage d'une partie libre, seul contre les adversaires ou à deux sur le même écran. */
+    data class Setup(
+        val duo: Boolean,
+    ) : Route
+
     data object Settings : Route
 
     data object Album : Route

@@ -2,6 +2,7 @@ package dev.kevin.kevdara.presentation.game
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kevin.kevdara.domain.usecase.NewSeedUseCase
 import dev.kevin.kevdara.game.GameController
 import dev.kevin.kevdara.game.GameDeps
 import dev.kevin.kevdara.game.GameEvent
@@ -22,12 +23,19 @@ class GameViewModel(
     private val navigator: AppNavigator,
     private val feedback: GameFeedback,
     private val clock: GameClock,
+    private val newSeed: NewSeedUseCase,
 ) : ViewModel() {
     private val controller = GameController(mode, deps, viewModelScope)
 
     val state: StateFlow<GameUiState> = controller.state
 
     val scene: BoardScene get() = controller.scene
+
+    /** Plateau choisi dans le carnet. */
+    val board: Int =
+        deps.store
+            .observeProgress()
+            .value.board
 
     fun now(): Long = clock.now()
 
@@ -39,7 +47,7 @@ class GameViewModel(
         }
     }
 
-    /** Retour système : ouvre la pause, ou la referme. */
+    /** Retour système : ouvre la pause, ou la referme ; ailleurs, retour à l'accueil. */
     fun onBack() {
         when (state.value.overlay) {
             Overlay.None -> controller.onEvent(GameEvent.PauseClicked)
@@ -52,12 +60,16 @@ class GameViewModel(
 
     fun chestShown() = feedback.chest()
 
+    /** Après une victoire : défi suivant, nouvelle partie libre (même table), ou accueil après le défi du jour. */
     private fun next() {
-        val mode = controller.mode
-        if (mode is GameMode.Route && state.value.overlay is Overlay.Won) {
-            navigator.replace(Route.Game(GameMode.Route(mode.number + 1)))
-        } else {
+        if (state.value.overlay !is Overlay.Won) {
             navigator.home()
+            return
+        }
+        when (val mode = controller.mode) {
+            is GameMode.Challenge -> navigator.replace(Route.Game(GameMode.Challenge(mode.number + 1)))
+            is GameMode.Table -> navigator.replace(Route.Game(GameMode.Table(mode.setup, newSeed())))
+            is GameMode.Daily -> navigator.home()
         }
     }
 }

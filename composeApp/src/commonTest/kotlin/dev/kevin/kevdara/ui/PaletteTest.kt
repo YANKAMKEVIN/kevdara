@@ -1,19 +1,20 @@
 package dev.kevin.kevdara.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.kevin.kevdara.domain.model.Dest
-import dev.kevin.kevdara.ui.theme.GareColors
-import dev.kevin.kevdara.ui.theme.colors
-import dev.kevin.kevdara.ui.theme.glyph
+import dev.kevin.kevdara.ui.theme.BOARDS
+import dev.kevin.kevdara.ui.theme.DaraColors
+import dev.kevin.kevdara.ui.theme.campColor
 import kotlin.math.cbrt
 import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des pictogrammes,
- * et destinations qui restent distinctes pour les trois daltonismes (simulation de Machado, 2009).
+ * La palette est vérifiée, pas supposée : contraste des textes (WCAG), plateaux assez clairs pour
+ * l'encre, pions qui se détachent du plateau et de ses trous, et camps qui restent distincts entre
+ * eux et de la couleur d'action pour les trois daltonismes (simulation de Machado, 2009).
  */
 class PaletteTest {
     private fun linear(c: Float): Double = if (c <= 0.04045f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -55,16 +56,22 @@ class PaletteTest {
     fun `les textes ont un contraste suffisant sur leurs fonds`() {
         val pairs =
             listOf(
-                "encre sur papier" to (GareColors.Ink to GareColors.Paper),
-                "encre sur sable" to (GareColors.Ink to GareColors.Sand),
-                "encre sur sable fonce" to (GareColors.Ink to GareColors.SandDeep),
-                "encre sur jaune" to (GareColors.Ink to GareColors.Sun),
-                "encre douce sur papier" to (GareColors.InkSoft to GareColors.Paper),
-                "encre douce sur sable" to (GareColors.InkSoft to GareColors.Sand),
-                "encre douce sur sable fonce" to (GareColors.InkSoft to GareColors.SandDeep),
-                "blanc sur son contour de bouton" to (GareColors.White to GareColors.ActionDeep),
-                "blanc sur le voile" to (GareColors.White to Color(0xFF2A1608)),
-            )
+                "encre sur papier" to (DaraColors.Ink to DaraColors.Paper),
+                "encre sur sable" to (DaraColors.Ink to DaraColors.Sand),
+                "encre sur sable fonce" to (DaraColors.Ink to DaraColors.SandDeep),
+                "encre sur jaune" to (DaraColors.Ink to DaraColors.Sun),
+                "encre douce sur papier" to (DaraColors.InkSoft to DaraColors.Paper),
+                "encre douce sur sable" to (DaraColors.InkSoft to DaraColors.Sand),
+                "encre douce sur sable fonce" to (DaraColors.InkSoft to DaraColors.SandDeep),
+                "blanc sur le bouton d'action" to (DaraColors.White to DaraColors.Action),
+                "blanc sur son contour de bouton" to (DaraColors.White to DaraColors.ActionDeep),
+                "blanc sur le voile" to (DaraColors.White to Color(0xFF2A1608)),
+                "blanc sur la pastille d'alerte" to (DaraColors.White to DaraColors.Danger),
+                "blanc sur la bulle de bouderie" to (DaraColors.White to DaraColors.InkSoft),
+                "blanc sur notre camp" to (DaraColors.White to DaraColors.Us),
+                "blanc sur l'autre camp" to (DaraColors.White to DaraColors.Them),
+            ) + BOARDS.mapIndexed { i, skin -> "encre sur le plateau $i" to (DaraColors.Ink to skin.base) } +
+                BOARDS.mapIndexed { i, skin -> "encre dans les trous du plateau $i" to (DaraColors.Ink to skin.hole) }
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
             assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
@@ -72,42 +79,34 @@ class PaletteTest {
     }
 
     @Test
-    fun `chaque pictogramme se lit sur sa couleur et sur sa pastille blanche`() {
-        Dest.entries.forEach { dest ->
-            val onColor = contrast(dest.glyph, dest.colors.main)
-            val onBadge = contrast(dest.colors.dark, GareColors.White)
-            assertTrue(onColor >= GLYPH_CONTRAST, "$dest sur sa couleur : $onColor")
-            assertTrue(onBadge >= GLYPH_CONTRAST, "$dest sur sa pastille : $onBadge")
-        }
-    }
-
-    @Test
-    fun `les destinations restent distinctes pour les trois daltonismes`() {
-        val views = mapOf("vision courante" to NORMAL, "protanopie" to PROTAN, "deuteranopie" to DEUTAN, "tritanopie" to TRITAN)
-        views.forEach { (view, matrix) ->
-            val seen = Dest.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
-            for (a in Dest.entries) {
-                for (b in Dest.entries) {
-                    if (a.ordinal < b.ordinal) {
-                        val d = distance(seen.getValue(a), seen.getValue(b))
-                        assertTrue(d >= MIN_DISTANCE, "$view : $a et $b trop proches ($d)")
-                    }
-                }
+    fun `les pions se detachent de chaque plateau et de ses trous`() {
+        BOARDS.forEachIndexed { i, skin ->
+            for (camp in 0..1) {
+                val onBase = contrast(campColor(camp), skin.base)
+                val inHole = contrast(campColor(camp), skin.hole)
+                assertTrue(onBase >= SYMBOL_CONTRAST, "camp $camp sur le plateau $i : $onBase")
+                assertTrue(inHole >= SYMBOL_CONTRAST, "camp $camp dans un trou du plateau $i : $inHole")
             }
         }
+        assertEquals(7, BOARDS.size)
     }
 
     @Test
-    fun `aucune destination ne ressemble a la couleur d'action`() {
-        Dest.entries.forEach { dest ->
-            val d = distance(lab(rgb(dest.colors.main)), lab(rgb(GareColors.Action)))
-            assertTrue(d >= MIN_DISTANCE, "$dest trop proche du turquoise ($d)")
+    fun `les deux camps restent distincts pour les trois daltonismes`() {
+        val views = mapOf("vision courante" to NORMAL, "protanopie" to PROTAN, "deuteranopie" to DEUTAN, "tritanopie" to TRITAN)
+        views.forEach { (view, matrix) ->
+            val us = lab(simulate(campColor(0), matrix))
+            val them = lab(simulate(campColor(1), matrix))
+            val action = lab(simulate(DaraColors.Action, matrix))
+            assertTrue(distance(us, them) >= MIN_DISTANCE, "$view : les deux camps se confondent")
+            assertTrue(distance(us, action) >= MIN_DISTANCE, "$view : notre camp trop proche de l'action")
+            assertTrue(distance(them, action) >= MIN_DISTANCE, "$view : l'autre camp trop proche de l'action")
         }
     }
 
     private companion object {
         const val TEXT_CONTRAST = 4.5
-        const val GLYPH_CONTRAST = 3.0
+        const val SYMBOL_CONTRAST = 3.0
 
         /** Écart de couleur (ΔE 1976) en dessous duquel deux teintes se confondent d'un coup d'œil. */
         const val MIN_DISTANCE = 12.0
