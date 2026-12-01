@@ -71,7 +71,16 @@ class GameJourneyTest {
 
     private fun ComposeTestRule.enabled(tag: String) = onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun ComposeTestRule.waitTag(tag: String) = waitUntil(TIMEOUT) { exists(tag) }
+    private fun ComposeTestRule.waitTag(tag: String) {
+        try {
+            waitUntil(TIMEOUT) { exists(tag) }
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: Throwable,
+        ) {
+            val shown = SCREENS.filter { exists(it) }.joinToString().ifEmpty { "rien de connu" }
+            throw AssertionError("« $tag » toujours absent ; à l'écran : $shown", e)
+        }
+    }
 
     private fun ComposeTestRule.waitGone(tag: String) = waitUntil(TIMEOUT) { !exists(tag) }
 
@@ -173,7 +182,7 @@ class GameJourneyTest {
     }
 
     @Test
-    fun deLAccueilAuSixiemeDefi() {
+    fun deLAccueilAuCinquiemeDefi() {
         // Premier geste : accueil, un bouton, le plateau. Moins de dix secondes, deux écrans.
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
@@ -209,11 +218,12 @@ class GameJourneyTest {
         capture("06-defi-3")
         win(3)
         win(4)
-        win(5)
 
-        // Défi 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
-        val six = Campaign.challenge(6).config
-        play(six, limit = 1)
+        // Défi 5, la première partie complète (les problèmes d'avant finissent dès le premier coup) :
+        // un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
+        val five = Campaign.challenge(5).config
+        play(five, limit = 1)
+        assertTrue("Le défi 5 ne doit pas finir dès le premier coup", !rule.over())
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("07-pause")
@@ -225,7 +235,7 @@ class GameJourneyTest {
         rule.tap("jouer")
         rule.waitTag("ecran-partie")
         capture("09-reprise")
-        play(six)
+        play(five)
         rule.waitTag("victoire")
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
@@ -255,5 +265,7 @@ class GameJourneyTest {
         const val SEARCH_DEPTH = 6
         const val SEARCH_BUDGET = 300_000L
         const val SWIPE_MS = 300L
+        val SCREENS =
+            listOf("ecran-accueil", "ecran-partie", "ecran-table", "ecran-carnet", "ecran-reglages", "pause-fenetre", "victoire", "echec")
     }
 }

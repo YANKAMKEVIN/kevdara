@@ -95,7 +95,18 @@ class AppJourneyTest {
 
     private fun ComposeUiTest.enabled(tag: String) = onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun ComposeUiTest.waitTag(tag: String) = waitUntil(timeoutMillis = TIMEOUT) { exists(tag) }
+    private fun ComposeUiTest.waitTag(tag: String) {
+        try {
+            waitUntil(timeoutMillis = TIMEOUT) { exists(tag) }
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: Throwable,
+        ) {
+            throw AssertionError("« $tag » toujours absent ; à l'écran : ${shown()}", e)
+        }
+    }
+
+    /** Les écrans et fenêtres présents, pour expliquer un échec d'attente. */
+    private fun ComposeUiTest.shown(): String = SCREENS.filter { exists(it) }.joinToString().ifEmpty { "rien de connu" }
 
     private fun ComposeUiTest.waitGone(tag: String) = waitUntil(timeoutMillis = TIMEOUT) { !exists(tag) }
 
@@ -241,10 +252,16 @@ class AppJourneyTest {
         next()
     }
 
-    /** Défi 4 : un coup, pause, accueil ; la partie est gardée et reprend là où elle en était. */
+    /**
+     * Défi 4 (un problème en un coup : le premier coup le termine), puis défi 5, la première partie
+     * complète : un coup, pause, accueil ; la partie est gardée et reprend là où elle en était.
+     */
     private fun ComposeUiTest.pauseThenResume() {
-        val config = Campaign.challenge(4).config
+        assertTrue(play(Campaign.challenge(4).config))
+        next()
+        val config = Campaign.challenge(PAUSED).config
         play(config, limit = 1)
+        assertFalse(over(), "défi $PAUSED fini dès le premier coup")
         tap("pause")
         waitTag("pause-fenetre")
         tap("reprendre")
@@ -266,7 +283,7 @@ class AppJourneyTest {
         next()
     }
 
-    /** Jusqu'au défi 10 : deux parties complètes contre Issa, puis le coffre de la première étape s'ouvre. */
+    /** Jusqu'au défi 10 (la seconde partie complète contre Issa), puis le coffre de la première étape s'ouvre. */
     private fun ComposeUiTest.reachFirstChest() {
         for (n in FIRST_FREE..Campaign.STAGE) {
             assertTrue(play(Campaign.challenge(n).config), "défi $n")
@@ -442,7 +459,10 @@ class AppJourneyTest {
 
     private companion object {
         const val TIMEOUT = 20_000L
-        const val FIRST_FREE = 5
+        const val PAUSED = 5
+        const val FIRST_FREE = 6
+        val SCREENS =
+            listOf("ecran-accueil", "ecran-partie", "ecran-table", "ecran-carnet", "ecran-reglages", "pause-fenetre", "victoire", "echec")
         const val GROW_MOVES = 5
         const val SEARCH_DEPTH = 6
         const val SEARCH_BUDGET = 300_000L
