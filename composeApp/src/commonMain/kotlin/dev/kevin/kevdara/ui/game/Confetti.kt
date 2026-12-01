@@ -91,4 +91,4 @@ private const val SWAY = 1.5f
 
 /** Les couleurs des confettis : les deux équipes, le soleil, l'ivoire et le bleu-vert. */
 private val CONFETTI =
-    listOf(DaraColors.Us, DaraColors.Them, DaraColors.Sun, DaraColors.TileFace, DaraColors.ActionLight)
+    listOf(DaraColors.Us, DaraColors.Them, DaraColors.Sun, DaraColors.Paper, DaraColors.ActionLight)
