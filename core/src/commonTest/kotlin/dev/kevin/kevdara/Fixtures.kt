@@ -1,11 +1,9 @@
 package dev.kevin.kevdara
 
-import dev.kevin.kevdara.domain.model.Bus
-import dev.kevin.kevdara.domain.model.Dest
-import dev.kevin.kevdara.domain.model.Dir
-import dev.kevin.kevdara.domain.model.GameState
-import dev.kevin.kevdara.domain.model.Level
-import dev.kevin.kevdara.domain.model.MoveResult
+import dev.kevin.kevdara.domain.model.Board
+import dev.kevin.kevdara.domain.model.Move
+import dev.kevin.kevdara.domain.model.Outcome
+import dev.kevin.kevdara.domain.model.Position
 import dev.kevin.kevdara.domain.model.Progress
 import dev.kevin.kevdara.domain.repository.ProgressRepository
 import dev.kevin.kevdara.domain.rules.Rules
@@ -30,35 +28,12 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Raccourci : la case de la rangée [row] (0 en haut) et de la colonne [col]. */
+fun c(
+    row: Int,
+    col: Int,
+): Int = Board.cell(row, col)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+fun Position.done(move: Move): Outcome.Done = Rules.apply(this, move) as Outcome.Done
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun Position.then(move: Move): Position = done(move).position

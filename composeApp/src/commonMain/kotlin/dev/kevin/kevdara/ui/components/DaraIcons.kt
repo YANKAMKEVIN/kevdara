@@ -6,13 +6,12 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
-import dev.kevin.kevdara.ui.theme.GareColors
+import dev.kevin.kevdara.ui.theme.DaraColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
-object GareIcons {
+object DaraIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
-    val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
     val Hint: ImageVector by lazy {
         stroke("indice", "M9 18h6", "M10 21h4", "M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.5A6 6 0 0012 3z")
     }
@@ -33,6 +32,47 @@ object GareIcons {
         stroke("cadenas", "M7 11h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2z", "M8 11V7a4 4 0 018 0v4")
     }
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
+
+    /** Calendrier : le défi du jour. */
+    val Calendar: ImageVector by lazy {
+        stroke(
+            "jour",
+            "M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z",
+            "M4 10h16",
+            "M8 3v5",
+            "M16 3v5",
+            "M9 15l2 2 4-4",
+        )
+    }
+
+    /** Un plateau de trous, trois pions alignés : la partie libre. */
+    val Board: ImageVector by lazy {
+        stroke(
+            "plateau",
+            "M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z",
+            "M7 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0z",
+            "M10.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0z",
+            "M14 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0z",
+            "M8.500 7.500h.010",
+            "M15.500 16.500h.010",
+        )
+    }
+
+    /** Deux personnes : à deux sur le même écran. */
+    val Duo: ImageVector by lazy {
+        stroke(
+            "a-deux",
+            "M8 11a3 3 0 100-6 3 3 0 000 6z",
+            "M2.500 20a5.500 5.500 0 0111 0",
+            "M16 11a3 3 0 100-6",
+            "M16.500 14.500a5.500 5.500 0 015 5.500",
+        )
+    }
+
+    /** Flèche qui revient : reprendre son dernier coup. */
+    val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10.500a5.500 5.500 0 010 11H11") }
+    val Plus: ImageVector by lazy { stroke("plus", "M12 5v14", "M5 12h14") }
+    val Minus: ImageVector by lazy { stroke("moins", "M5 12h14") }
 
     val Star: ImageVector by lazy {
         fill("etoile", "M12 2.500l2.900 6.100 6.600.800-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600-4.900-4.600 6.600-.800z")
@@ -58,7 +98,7 @@ object GareIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(GareColors.Ink),
+                stroke = SolidColor(DaraColors.Ink),
                 strokeLineWidth = 2.4f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -73,6 +113,6 @@ object GareIcons {
     ): ImageVector =
         ImageVector
             .Builder(name, 24.dp, 24.dp, 24f, 24f)
-            .addPath(pathData = addPathNodes(path), fill = SolidColor(GareColors.White))
+            .addPath(pathData = addPathNodes(path), fill = SolidColor(DaraColors.White))
             .build()
 }

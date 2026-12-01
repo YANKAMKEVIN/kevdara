@@ -29,6 +29,7 @@ import dev.kevin.kevdara.ui.album.AlbumScreen
 import dev.kevin.kevdara.ui.game.GameScreen
 import dev.kevin.kevdara.ui.home.HomeScreen
 import dev.kevin.kevdara.ui.settings.SettingsScreen
+import dev.kevin.kevdara.ui.setup.SetupScreen
 import dev.kevin.kit.ui.PlatformBackHandler
 import dev.kevin.kit.ui.edgeSwipeBack
 
@@ -90,6 +91,7 @@ private fun Screen(entry: Entry) {
         is Route.Game -> GameScreen(r.mode)
         Route.Settings -> SettingsScreen()
         Route.Album -> AlbumScreen()
+        is Route.Setup -> SetupScreen(r.duo)
     }
 }
 

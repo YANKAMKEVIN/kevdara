@@ -1,28 +1,36 @@
 # Dara (kevdara)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Le dara, le jeu d'alignement du Sahel joué depuis des siècles dans le sable ou sur une planche de
+trous : chacun pose ses douze pions sans jamais en aligner trois, puis on les fait glisser d'un trou ;
+aligner exactement trois prend un pion d'en face, et qui tombe à deux pions a perdu. Kalo, un petit
+calao, accompagne la partie.
 
-« Dara » est un nom de travail : le nom public et l'icône restent à choisir.
+« Dara » est un nom de travail : le nom public reste à choisir.
 
 **Android** : [télécharger la dernière version](https://github.com/YANKAMKEVIN/kevdara/releases/latest/download/kevdara.apk)
 
 ## Le parti pris
 
-Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
-et plus juste :
+- aucune publicité, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- revenir sur son coup, l'indice et recommencer sont gratuits et sans limite ; l'indice montre un trou
+  et dit pourquoi (prendre, parer une menace, préparer deux lignes…), sans jouer à ta place ;
+- un échec s'explique en une phrase (la règle à retenir) et la même partie se rejoue d'un toucher ;
+- la couleur n'est jamais seule : nos pions sont des galets ronds cerclés, ceux d'en face des pions
+  carrés marqués d'une croix, et la palette est vérifiée pour les trois daltonismes ;
+- l'adversaire calcule hors du fil de l'écran, avec une limite de temps : l'écran ne se fige jamais.
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+Contenu :
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+- un tutoriel en trois leçons jouées (aligner trois en un glissé, exactement trois, la pose) ;
+- une campagne de 60 défis en 6 étapes : problèmes « prends un pion » ou « gagne la partie » en 1, 2
+  ou 3 coups (solution unique vérifiée par le solveur), et deux parties complètes par étape contre un
+  adversaire, toutes vérifiées gagnables en jouant bien ; puis des défis sans fin ;
+- quatre adversaires à caractère : Issa (débutant, il pousse un peu au hasard), Awa (elle prend dès
+  qu'elle peut), Tonton Seydou (deux coups d'avance), Mama Mariama (la championne) ;
+- la partie à deux sur le même téléphone ;
+- un coffre et un nouveau plateau toutes les 10 victoires, les nouveautés annoncées à l'avance, un
+  problème du jour qui fait grandir une série ;
+- un hasard vérifiable : chaque partie a son numéro, affiché à la fin, qui la rejoue à l'identique.
 
 ## Architecture
 
@@ -32,20 +40,21 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : règles, adversaires alpha-bêta, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Tous les problèmes sont vérifiés par le solveur (solution unique) et toutes les parties complètes de
+la campagne sont gagnées dans les tests par un joueur qui voit six demi-coups.
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, adversaires, solveur, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau

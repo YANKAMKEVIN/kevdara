@@ -1,8 +1,6 @@
 package dev.kevin.kevdara.scene
 
-import dev.kevin.kevdara.domain.model.Bus
-import dev.kevin.kevdara.domain.model.Dir
-import dev.kevin.kevdara.domain.model.Level
+import dev.kevin.kevdara.domain.model.Board
 import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.min
@@ -13,182 +11,119 @@ data class Pt(
     val y: Float,
 )
 
-/** Où et comment dessiner un minibus : centre, cap (degrés, 0 = nez en haut), taille d'une case, opacité. */
+/** Où et comment dessiner un pion : centre, échelle (1 = taille normale), opacité. */
 data class Placement(
     val x: Float,
     val y: Float,
-    val angle: Float,
-    val cell: Float,
+    val scale: Float,
     val alpha: Float,
 )
 
 /**
- * Géométrie du plateau pour une surface de [width] x [height] pixels. De haut en bas, toujours au même
- * endroit : le quai (les minibus y entrent par le haut, nez vers la file), la file des voyageurs en
- * serpentin sur deux rangs, puis la cour.
+ * Géométrie du plateau pour une surface de [width] x [height] pixels, toujours au même endroit :
+ * la réserve du camp du haut (pions à poser à gauche, pions pris à droite), le plateau de 6 × 5
+ * trous, puis la réserve du camp du bas.
  */
 class BoardGeometry(
     val width: Float,
     val height: Float,
-    private val level: Level,
 ) {
-    private val margin = width * MARGIN
-    val quayHeight: Float = height * QUAY_SHARE
-    val queueHeight: Float = height * QUEUE_SHARE
+    /** Taille d'une case. */
+    val cell: Float = min(width * WIDTH_SHARE / Board.COLS, height / (Board.ROWS + 2 * TRAY + GAPS))
+    val boardWidth: Float = cell * Board.COLS
+    val boardHeight: Float = cell * Board.ROWS
+    val left: Float = (width - boardWidth) / 2
+    val top: Float = (height - boardHeight) / 2
+    val right: Float get() = left + boardWidth
+    val bottom: Float get() = top + boardHeight
 
-    /** Taille d'une case de minibus à quai. */
-    val quayCell: Float = min(width / (level.slots * BAY_PITCH + 0.5f), quayHeight / (MAX_LEN + 0.15f))
+    /** Rayon d'un pion posé. */
+    val radius: Float = cell * PIECE
 
-    /** Diamètre d'un voyageur. */
-    val token: Float = min(width / TOKENS_ACROSS, queueHeight / (QUEUE_ROWS + 0.3f))
-    private val tokenPitch = token * TOKEN_PITCH
-    val perRow: Int = floor((width - 2 * margin) / tokenPitch).toInt().coerceAtLeast(1)
+    /** Rayon d'un pion en réserve. */
+    val trayRadius: Float = cell * TRAY_PIECE
 
-    /** Voyageurs de la file dessinés (les suivants sont comptés). */
-    val visible: Int = perRow * QUEUE_ROWS
+    /** Hauteur d'une réserve. */
+    val tray: Float = cell * TRAY
 
-    val yardTopLimit: Float = quayHeight + queueHeight
+    private val trayPitch: Float = min(trayRadius * PITCH, (boardWidth / 2 - trayRadius * 2) / (Board.PIECES - 1))
 
-    /** Taille d'une case de la cour. */
-    val cell: Float =
-        min(
-            min((width - 2 * margin) / level.width, (height - yardTopLimit - margin) / level.height),
-            width * MAX_CELL,
-        )
-    val yardWidth: Float = cell * level.width
-    val yardHeight: Float = cell * level.height
-    val yardLeft: Float = (width - yardWidth) / 2
-    val yardTop: Float = yardTopLimit + (height - yardTopLimit - margin - yardHeight) / 2
+    fun center(c: Int): Pt = Pt(left + (Board.col(c) + 0.5f) * cell, top + (Board.row(c) + 0.5f) * cell)
 
-    fun slotX(slot: Int): Float {
-        val pitch = quayCell * BAY_PITCH
-        return width / 2 + (slot - (level.slots - 1) / 2f) * pitch
+    /** La case sous le doigt, ou -1 (un peu de marge autour du plateau). */
+    fun cellAt(
+        x: Float,
+        y: Float,
+    ): Int {
+        val col = floor((x - left) / cell).toInt()
+        val row = floor((y - top) / cell).toInt()
+        return if (row in 0 until Board.ROWS && col in 0 until Board.COLS) Board.cell(row, col) else -1
     }
 
-    /** Centre du minibus [bus] garé dans la cour. */
-    fun yardCenter(bus: Bus): Pt {
-        val w = if (bus.dir.horizontal) bus.len else 1
-        val h = if (bus.dir.horizontal) 1 else bus.len
-        return Pt(yardLeft + (bus.x + w / 2f) * cell, yardTop + (bus.y + h / 2f) * cell)
-    }
+    /** Ligne médiane de la réserve d'un camp (0 en bas, 1 en haut). */
+    fun trayY(camp: Int): Float = if (camp == 0) bottom + tray / 2 + cell * GAP else top - tray / 2 - cell * GAP
 
-    private fun dockedY(bus: Bus): Float = quayCell * QUAY_PAD + bus.len * quayCell / 2
+    /** Le [index]-ième pion encore à poser du camp [camp], rangés depuis la gauche. */
+    fun handSlot(
+        camp: Int,
+        index: Int,
+    ): Pt = Pt(left + trayRadius + index * trayPitch, trayY(camp))
 
-    fun placement(
-        bus: Bus,
-        pose: BusPose,
-    ): Placement =
-        when (pose.phase) {
-            BusPhase.YARD -> parked(bus, if (pose.bump < 0) 0f else sin(pose.bump * PI.toFloat()) * BUMP * cell)
-            BusPhase.EXITING ->
-                if (pose.progress < EXIT_SPLIT) {
-                    val t = easeIn(pose.progress / EXIT_SPLIT)
-                    parked(bus, t * exitDistance(bus)).copy(alpha = (1f - (t - FADE_FROM) / (1f - FADE_FROM)).coerceIn(0f, 1f))
-                } else {
-                    val t = easeOut((pose.progress - EXIT_SPLIT) / (1f - EXIT_SPLIT))
-                    val from = -bus.len * quayCell
-                    Placement(slotX(pose.slot), from + (dockedY(bus) - from) * t, NOSE_DOWN, quayCell, (t * 3).coerceAtMost(1f))
-                }
-            BusPhase.DOCKED -> Placement(slotX(pose.slot), dockedY(bus), NOSE_DOWN, quayCell, 1f)
-            BusPhase.LEAVING -> {
-                val t = easeIn(pose.progress)
-                val to = -bus.len * quayCell
-                Placement(slotX(pose.slot), dockedY(bus) + (to - dockedY(bus)) * t, NOSE_DOWN, quayCell, 1f)
-            }
-            BusPhase.GONE -> Placement(slotX(pose.slot), -bus.len * quayCell, NOSE_DOWN, quayCell, 0f)
-        }
+    /** Le [index]-ième pion pris par le camp [camp], rangés depuis la droite. */
+    fun prizeSlot(
+        camp: Int,
+        index: Int,
+    ): Pt = Pt(right - trayRadius - index * trayPitch, trayY(camp))
 
-    private fun parked(
-        bus: Bus,
-        forward: Float,
+    /** Où dessiner le pion de [c] selon sa pose : en route depuis sa case de départ ou la réserve [hand], avec un rebond à l'arrivée. */
+    fun piece(
+        c: Int,
+        pose: PiecePose,
+        hand: Pt,
     ): Placement {
-        val c = yardCenter(bus)
-        return Placement(c.x + bus.dir.dx * forward, c.y + bus.dir.dy * forward, angleOf(bus.dir), cell, 1f)
+        val end = center(c)
+        val start = if (pose.fromHand) hand else center(pose.fromCell)
+        val t = ease(pose.travel)
+        var x = start.x + (end.x - start.x) * t
+        val y = start.y + (end.y - start.y) * t
+        if (pose.shake >= 0f) x += sin(pose.shake * PI.toFloat() * SHAKES) * cell * SHAKE * (1f - pose.shake)
+        val lift = if (pose.travel < 1f) sin(pose.travel * PI.toFloat()) * LIFT else 0f
+        val bounce = if (pose.travel >= LAND && pose.travel < 1f) sin((pose.travel - LAND) / (1f - LAND) * PI.toFloat()) * BOUNCE else 0f
+        return Placement(x, y - lift * cell, 1f + lift - bounce, 1f)
     }
 
-    /** Distance pour sortir entièrement de la cour. */
-    private fun exitDistance(bus: Bus): Float {
-        val front = bus.front()
-        val cells =
-            when (bus.dir) {
-                Dir.N -> front.y
-                Dir.S -> level.height - 1 - front.y
-                Dir.W -> front.x
-                Dir.E -> level.width - 1 - front.x
-            }
-        return (cells + bus.len) * cell
+    /** Un pion pris : il rétrécit un instant sur place, puis vole jusqu'à la réserve de celui qui l'a pris. */
+    fun ghost(g: Ghost): Placement {
+        val from = center(g.cell)
+        val to = prizeSlot(1 - g.player, g.slot)
+        val scaleTo = trayRadius / radius
+        if (g.progress < SHRINK) {
+            val k = g.progress / SHRINK
+            return Placement(from.x, from.y, 1f - k * (1f - SHRUNK), 1f)
+        }
+        val k = ease((g.progress - SHRINK) / (1f - SHRINK))
+        return Placement(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k, SHRUNK + (scaleTo - SHRUNK) * k, 1f)
     }
 
-    /** Position du voyageur de rang [k] dans la file (0 = tête), fractionnaire pendant que la file avance. */
-    fun queuePoint(k: Float): Pt {
-        val clamped = k.coerceAtLeast(0f)
-        val i = floor(clamped).toInt()
-        val a = queueSlot(i)
-        val b = queueSlot(i + 1)
-        val t = clamped - i
-        return Pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+    private fun ease(t: Float): Float {
+        val c = t.coerceIn(0f, 1f)
+        return 1f - (1f - c) * (1f - c)
     }
 
-    private fun queueSlot(i: Int): Pt {
-        val row = i / perRow
-        val col = i % perRow
-        val span = (perRow - 1) * tokenPitch
-        val left = (width - span) / 2
-        val x = if (row % 2 == 0) left + col * tokenPitch else left + span - col * tokenPitch
-        return Pt(x, quayHeight + token * QUEUE_PAD + row * token * ROW_PITCH)
-    }
-
-    /** Position à l'écran du siège [seat] d'un minibus à quai (il y est garé nez en bas : l'arrière est en haut). */
-    fun seat(
-        bus: Bus,
-        slot: Int,
-        seat: Int,
-    ): Pt {
-        val local = seatLocal(bus.len, seat, quayCell)
-        return Pt(slotX(slot) - local.x, dockedY(bus) - local.y)
-    }
-
-    companion object {
-        const val NOSE_DOWN = 180f
-        const val QUEUE_ROWS = 2
-        private const val MARGIN = 0.035f
-        private const val QUAY_SHARE = 0.2f
-        private const val QUEUE_SHARE = 0.165f
-        private const val BAY_PITCH = 1.3f
-        private const val MAX_LEN = 3
-        private const val TOKENS_ACROSS = 9.6f
-        private const val TOKEN_PITCH = 1.06f
-        private const val ROW_PITCH = 1.04f
-        private const val QUEUE_PAD = 0.68f
-        private const val QUAY_PAD = 0.08f
-        private const val MAX_CELL = 0.19f
-        private const val BUMP = 0.16f
-        private const val EXIT_SPLIT = 0.5f
-        private const val FADE_FROM = 0.55f
-        private const val SEAT_SPREAD = 0.42f
-        private const val SEAT_FIRST = 0.36f
-        private const val SEAT_PITCH = 0.5f
-
-        /**
-         * Siège [seat] dans le repère du minibus (centre à l'origine, nez vers le haut, [cell] par case) :
-         * deux sièges par rang, en partant de l'arrière.
-         */
-        fun seatLocal(
-            len: Int,
-            seat: Int,
-            cell: Float,
-        ): Pt = Pt((0.5f - seat % 2) * SEAT_SPREAD * cell, len * cell / 2 - (SEAT_FIRST + (seat / 2) * SEAT_PITCH) * cell)
-
-        fun angleOf(dir: Dir): Float =
-            when (dir) {
-                Dir.N -> 0f
-                Dir.E -> 90f
-                Dir.S -> 180f
-                Dir.W -> 270f
-            }
-
-        fun easeIn(t: Float): Float = t * t
-
-        fun easeOut(t: Float): Float = 1f - (1f - t) * (1f - t)
+    private companion object {
+        const val WIDTH_SHARE = 0.94f
+        const val TRAY = 0.9f
+        const val GAP = 0.12f
+        const val GAPS = 0.4f
+        const val PIECE = 0.36f
+        const val TRAY_PIECE = 0.2f
+        const val PITCH = 2.3f
+        const val SHAKES = 6f
+        const val SHAKE = 0.08f
+        const val LIFT = 0.18f
+        const val LAND = 0.7f
+        const val BOUNCE = 0.12f
+        const val SHRINK = 0.3f
+        const val SHRUNK = 0.7f
     }
 }

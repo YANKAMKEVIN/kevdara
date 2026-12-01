@@ -1,213 +1,297 @@
 package dev.kevin.kevdara.domain.campaign
 
-import dev.kevin.kevdara.domain.generator.GenParams
-import dev.kevin.kevdara.domain.generator.LevelGenerator
-import dev.kevin.kevdara.domain.model.Bus
-import dev.kevin.kevdara.domain.model.Dest
-import dev.kevin.kevdara.domain.model.Dir
-import dev.kevin.kevdara.domain.model.Level
+import dev.kevin.kevdara.domain.model.Board
+import dev.kevin.kevdara.domain.model.Goal
+import dev.kevin.kevdara.domain.model.GoalKind
+import dev.kevin.kevdara.domain.model.MatchConfig
+import dev.kevin.kevdara.domain.model.Opponent
+import dev.kevin.kevdara.domain.model.Seat
+import dev.kevin.kevdara.domain.solver.PuzzleGenerator
+import dev.kevin.kevdara.domain.solver.PuzzleSpec
 
-/** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
+/** Ce qu'apporte la campagne au fil des défis, annoncé à l'avance sur l'accueil. */
 enum class Feature(
-    val level: Int,
+    /** Le défi où la nouveauté apparaît. */
+    val at: Int,
 ) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
+    /** Problèmes en deux coups : préparer, puis fermer la ligne. */
+    TWO_MOVES(11),
+
+    /** Awa, la prudente, s'assoit en face. */
+    AWA(15),
+
+    /** Problèmes de fin : gagner la partie, pas seulement prendre. */
+    FINISH(21),
+
+    /** Tonton Seydou, le berger, entre en jeu. */
+    SEYDOU(35),
+
+    /** Combinaisons en trois coups. */
+    THREE_MOVES(41),
+
+    /** La finale contre Mariama, championne du grin. */
+    MARIAMA(60),
 }
 
-/** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+/** Un défi : un problème (position et but) ou une partie complète contre un adversaire. */
+data class Challenge(
+    val number: Int,
+    val config: MatchConfig,
+    val tutorial: Tutorial?,
+) {
+    val isMatch: Boolean get() = config.goal == null
+}
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * La campagne : 60 défis en 6 étapes de 10. Les 5e et 10e défis de chaque étape sont des parties
+ * complètes contre un adversaire (avec quelques pions d'avance au début) ; les autres sont des
+ * problèmes tirés au hasard puis figés (les graines de [SEEDS], choisies par `outils/ChoisirGraines`) :
+ * chacun a une solution, une seule, vérifiée par le solveur dans les tests. Les trois premiers défis
+ * sont les leçons. Après le défi 60, la campagne continue sans fin.
  */
 object Campaign {
     const val LEVELS = 60
     const val STAGE = 10
     const val STAGES = LEVELS / STAGE
 
-    fun level(number: Int): Level {
-        require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
-        return LevelGenerator.generate(params(number), seed(number))
+    fun challenge(number: Int): Challenge {
+        require(number >= 1) { "Les défis commencent à 1" }
+        val tutorial = Tutorials.BY_NUMBER[number]
+        val rival = rival(number)
+        val seats = listOf(Seat.Human(), Seat.Bot(rival))
+        if (tutorial?.position != null) {
+            return Challenge(number, MatchConfig(seats, tutorial.position, number.toLong(), tutorial.goal), tutorial)
+        }
+        val match = match(number)
+        if (match != null) {
+            return Challenge(number, MatchConfig.full(seats, number.toLong(), 0, Board.PIECES, match), tutorial)
+        }
+        val spec = spec(number)
+        val position =
+            if (number <= LEVELS) {
+                PuzzleGenerator.draw(spec, SEEDS[number - 1])
+            } else {
+                PuzzleGenerator.first(spec, ENDLESS_SEED + number * SEED_STRIDE).position
+            }
+        return Challenge(number, MatchConfig(seats, position, number.toLong(), spec.goal), tutorial)
     }
 
-    fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
-
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
+    /** Étape (0..5) du défi ; au-delà de la campagne, la dernière. */
     fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
 
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
-    fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
+    fun step(number: Int): Int = (number - 1) % STAGE
 
-    /** Nouveauté qui apparaît exactement à ce niveau. */
-    fun unlockedAt(number: Int): Feature? = Feature.entries.firstOrNull { it.level == number }
+    /** Les parties complètes : le 5e et le 10e défi de chaque étape. */
+    fun isMatch(number: Int): Boolean = step(number) == MATCH_A || step(number) == MATCH_B
 
-    /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] niveaux gagnés (1..10). */
-    fun toNextChest(won: Int): Int = STAGE - won % STAGE
-
-    /** Coffres ouverts après [won] niveaux gagnés. */
-    fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
-
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
-
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
-    fun params(number: Int): GenParams {
-        val stage = stage(number)
-        val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
-        val hard = isHard(number) || number > LEVELS
-        val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
-        return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
-        )
+    /** Pions de l'adversaire dans une partie complète (moins de douze : on a de l'avance), ou `null`. */
+    fun match(number: Int): Int? {
+        if (!isMatch(number)) return null
+        if (number > LEVELS) return Board.PIECES
+        val pair = HANDICAPS[stage(number)]
+        return if (step(number) == MATCH_A) pair.first else pair.second
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
+    /** Qui s'assoit en face : il défend les problèmes, et joue les parties complètes. */
+    fun rival(number: Int): Opponent {
+        if (number > LEVELS) return if (isMatch(number) && step(number) == MATCH_B) Opponent.MARIAMA else Opponent.SEYDOU
+        val trio = RIVALS[stage(number)]
+        return when {
+            step(number) < MATCH_A -> trio[0]
+            step(number) < MATCH_B -> trio[1]
+            else -> trio[2]
+        }
+    }
 
-    private val STAGE_PARAMS =
+    /** Le problème du défi [number] (qui n'est ni une leçon ni une partie complète). */
+    fun spec(number: Int): PuzzleSpec {
+        if (number > LEVELS) return ENDLESS[number % ENDLESS.size]
+        val row = SPECS[stage(number)]
+        return row[step(number) % row.size]
+    }
+
+    /** Défis corsés : les parties complètes, et tout ce qui vient après la campagne. */
+    fun isHard(number: Int): Boolean = number > LEVELS || isMatch(number)
+
+    /** Nouveauté qui apparaît exactement à ce défi. */
+    fun newFeatureAt(number: Int): Feature? = Feature.entries.firstOrNull { it.at == number }
+
+    /** Prochaine nouveauté après le défi [number], annoncée à l'avance. */
+    fun upcoming(number: Int): Feature? = Feature.entries.firstOrNull { it.at > number }
+
+    /** Défis qu'il reste à gagner avant le prochain coffre, une fois [won] défis gagnés (1..10). */
+    fun toNextChest(won: Int): Int = STAGE - won % STAGE
+
+    /** Coffres ouverts après [won] défis gagnés. */
+    fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
+
+    private const val MATCH_A = 4
+    private const val MATCH_B = 9
+    private const val ENDLESS_SEED = 9_000_000L
+    private const val SEED_STRIDE = 1_000L
+
+    private fun cap(
+        moves: Int,
+        mine: Int,
+        theirs: Int,
+    ) = PuzzleSpec(Goal(GoalKind.CAPTURE, moves), mine, theirs)
+
+    private fun win(
+        moves: Int,
+        mine: Int,
+        theirs: Int,
+    ) = PuzzleSpec(Goal(GoalKind.WIN, moves), mine, theirs)
+
+    /** Les problèmes de chaque étape, par rang dans l'étape (les rangs 4 et 9 sont des parties). */
+    private val SPECS: List<List<PuzzleSpec>> =
         listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
+            listOf(
+                cap(1, 5, 5),
+                cap(1, 5, 5),
+                cap(1, 5, 5),
+                cap(1, 5, 5),
+                cap(1, 5, 5),
+                cap(1, 6, 6),
+                cap(1, 6, 6),
+                cap(1, 7, 7),
+                cap(1, 7, 7),
             ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
+            listOf(
+                cap(2, 5, 5),
+                cap(2, 5, 5),
+                cap(2, 5, 5),
+                cap(2, 6, 6),
+                cap(2, 6, 6),
+                cap(2, 6, 6),
+                cap(2, 7, 7),
+                cap(2, 7, 7),
+                cap(2, 7, 7),
+            ),
+            listOf(
+                win(1, 5, 3),
+                win(2, 5, 4),
+                win(2, 5, 4),
+                cap(2, 7, 7),
+                cap(2, 7, 7),
+                win(2, 6, 4),
+                win(2, 6, 4),
+                cap(2, 8, 8),
+                win(2, 6, 4),
+            ),
+            listOf(
+                win(2, 6, 4),
+                cap(2, 8, 8),
+                win(2, 6, 4),
+                win(2, 7, 4),
+                cap(2, 8, 8),
+                win(2, 7, 4),
+                cap(2, 8, 8),
+                win(2, 7, 4),
+                win(2, 7, 4),
+            ),
+            listOf(
+                cap(3, 5, 5),
+                cap(3, 5, 5),
+                win(3, 5, 4),
+                cap(3, 6, 6),
+                cap(3, 6, 6),
+                win(3, 6, 4),
+                cap(3, 6, 6),
+                win(3, 6, 4),
+                cap(3, 7, 7),
+            ),
+            listOf(
+                win(3, 6, 4),
+                cap(3, 7, 7),
+                win(3, 6, 4),
+                cap(3, 7, 7),
+                win(3, 7, 5),
+                cap(3, 8, 8),
+                win(3, 7, 5),
+                cap(3, 8, 8),
+                win(3, 7, 5),
             ),
         )
 
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
+    private val ENDLESS = listOf(win(3, 7, 5), cap(3, 8, 8), win(3, 6, 4), cap(3, 7, 7))
 
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
+    /** Par étape : qui défend les premiers problèmes, qui joue le 5e défi (et défend la suite), qui joue le 10e. */
+    private val RIVALS: List<List<Opponent>> =
         listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
+            listOf(Opponent.ISSA, Opponent.ISSA, Opponent.ISSA),
+            listOf(Opponent.ISSA, Opponent.AWA, Opponent.AWA),
+            listOf(Opponent.AWA, Opponent.AWA, Opponent.AWA),
+            listOf(Opponent.AWA, Opponent.SEYDOU, Opponent.SEYDOU),
+            listOf(Opponent.SEYDOU, Opponent.SEYDOU, Opponent.SEYDOU),
+            listOf(Opponent.SEYDOU, Opponent.SEYDOU, Opponent.MARIAMA),
         )
 
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
+    /** Par étape : pions de l'adversaire au 5e et au 10e défi (douze : partie à égalité). */
+    private val HANDICAPS: List<Pair<Int, Int>> =
+        listOf(9 to 11, 10 to 11, 12 to 12, 10 to 11, 11 to 11, 11 to 11)
+
+    /** Graines retenues par `outils/ChoisirGraines` (0 pour les leçons et les parties complètes). */
     private val SEEDS: LongArray =
         longArrayOf(
             0,
             0,
             0,
+            4001,
             0,
-            5000,
-            6000,
-            7001,
+            6001,
+            7000,
             8002,
-            9000,
-            10008,
-            11000,
-            12004,
+            9006,
+            0,
+            11013,
+            12006,
             13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
-            21001,
-            22001,
-            23006,
-            24001,
-            25001,
-            26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
-            32001,
-            33003,
-            34000,
-            35000,
-            36002,
-            37004,
-            38004,
-            39001,
-            40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
+            14011,
+            0,
+            16020,
+            17058,
+            18040,
+            19007,
+            0,
+            21003,
+            22007,
+            23310,
+            24036,
+            0,
+            26010,
+            27016,
+            28106,
+            29080,
+            0,
+            31012,
+            32041,
+            33032,
+            34003,
+            0,
+            36009,
+            37059,
+            38001,
+            39000,
+            0,
+            41012,
+            42046,
+            43004,
+            44005,
+            0,
             46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
-            52000,
-            53010,
-            54005,
-            55002,
-            56009,
-            57000,
-            58014,
-            59001,
-            60003,
+            47110,
+            48006,
+            49009,
+            0,
+            51008,
+            52008,
+            53015,
+            54014,
+            0,
+            56242,
+            57018,
+            58031,
+            59008,
+            0,
         )
 }

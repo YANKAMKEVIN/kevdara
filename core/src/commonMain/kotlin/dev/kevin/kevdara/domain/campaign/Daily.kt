@@ -1,15 +1,35 @@
 package dev.kevin.kevdara.domain.campaign
 
-import dev.kevin.kevdara.domain.generator.GenParams
-import dev.kevin.kevdara.domain.generator.LevelGenerator
-import dev.kevin.kevdara.domain.model.Level
+import dev.kevin.kevdara.domain.model.Goal
+import dev.kevin.kevdara.domain.model.GoalKind
+import dev.kevin.kevdara.domain.model.MatchConfig
+import dev.kevin.kevdara.domain.model.Opponent
+import dev.kevin.kevdara.domain.model.Seat
+import dev.kevin.kevdara.domain.solver.PuzzleGenerator
+import dev.kevin.kevdara.domain.solver.PuzzleSpec
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/**
+ * Le problème du jour : le même pour tout le monde (la graine vient du jour), tiré puis vérifié par
+ * le solveur (une solution, une seule). Les jours alternent prises et fins de partie, en deux ou
+ * trois coups ; un adversaire différent défend chaque jour.
+ */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    private val SPECS =
+        listOf(
+            PuzzleSpec(Goal(GoalKind.CAPTURE, 2), 6, 6),
+            PuzzleSpec(Goal(GoalKind.WIN, 2), 6, 4),
+            PuzzleSpec(Goal(GoalKind.CAPTURE, 3), 6, 6),
+            PuzzleSpec(Goal(GoalKind.WIN, 3), 6, 4),
+        )
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun spec(day: Long): PuzzleSpec = SPECS[(day.mod(SPECS.size.toLong())).toInt()]
+
+    fun rival(day: Long): Opponent = Opponent.entries[(day.mod(Opponent.entries.size.toLong())).toInt()]
+
+    fun config(day: Long): MatchConfig {
+        val puzzle = PuzzleGenerator.first(spec(day), DAY_SEED + day * DAY_STRIDE)
+        return MatchConfig(listOf(Seat.Human(), Seat.Bot(rival(day))), puzzle.position, puzzle.seed, puzzle.goal)
+    }
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +51,5 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val DAY_STRIDE = 1_000L
 }

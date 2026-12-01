@@ -13,7 +13,7 @@ import dev.kevin.kevdara.ui.components.LocalAnimated
 import dev.kevin.kevdara.ui.components.LocalUiFeedback
 import dev.kevin.kevdara.ui.navigation.AppNavHost
 import dev.kevin.kevdara.ui.navigation.LocalEdgeSwipeBack
-import dev.kevin.kevdara.ui.theme.GareTheme
+import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kit.ui.PlatformServices
 import org.koin.compose.koinInject
 
@@ -31,7 +31,7 @@ fun App(
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { controller.onBackground(true) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { controller.onBackground(false) }
-    GareTheme {
+    DaraTheme {
         CompositionLocalProvider(
             LocalUiFeedback provides controller::uiTap,
             LocalEdgeSwipeBack provides services.edgeSwipeBack,

@@ -23,41 +23,31 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.kevin.kevdara.domain.campaign.Lesson
-import dev.kevin.kevdara.domain.model.Blocker
-import dev.kevin.kevdara.domain.session.Hint
-import dev.kevin.kevdara.domain.session.HintReason
 import dev.kevin.kevdara.game.GameUiState
 import dev.kevin.kevdara.resources.Res
-import dev.kevin.kevdara.resources.blocked_bus
-import dev.kevin.kevdara.resources.blocked_stall
-import dev.kevin.kevdara.resources.dead_end
-import dev.kevin.kevdara.resources.hint_board
-import dev.kevin.kevdara.resources.hint_frees
-import dev.kevin.kevdara.resources.hint_none
-import dev.kevin.kevdara.resources.hint_prepare
-import dev.kevin.kevdara.resources.lesson_blocked
-import dev.kevin.kevdara.resources.lesson_queue
-import dev.kevin.kevdara.resources.lesson_tap
-import dev.kevin.kevdara.resources.lesson_undo
-import dev.kevin.kevdara.resources.quay_last
+import dev.kevin.kevdara.resources.status_capture
+import dev.kevin.kevdara.resources.status_move
+import dev.kevin.kevdara.resources.status_place
+import dev.kevin.kevdara.resources.status_targets
+import dev.kevin.kevdara.resources.status_thinking
+import dev.kevin.kevdara.resources.status_turn_of
 import dev.kevin.kevdara.resources.upcoming
-import dev.kevin.kevdara.ui.components.GareIcons
+import dev.kevin.kevdara.ui.components.DaraIcons
+import dev.kevin.kevdara.ui.text.campName
 import dev.kevin.kevdara.ui.text.label
+import dev.kevin.kevdara.ui.text.text
+import dev.kevin.kevdara.ui.theme.DaraColors
+import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kevdara.ui.theme.Dimens
-import dev.kevin.kevdara.ui.theme.GareColors
-import dev.kevin.kevdara.ui.theme.GareTheme
 import dev.kevin.kevdara.ui.theme.Spacing
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
-    val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(DaraColors.SandLine),
+    ADVICE(DaraColors.Sun),
+    WARNING(DaraColors.Danger),
 }
 
 private class Message(
@@ -68,7 +58,8 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * (pourquoi le coup est refusé, la prise à choisir, l'indice demandé, la consigne de la leçon, qui
+ * réfléchit, ce qu'il faut faire, la nouveauté qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
  */
 @Composable
 fun MessageStrip(
@@ -84,7 +75,7 @@ fun MessageStrip(
             Row(
                 Modifier
                     .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
+                    .background(DaraColors.Paper)
                     .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
                     .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                     .testTag("conseil")
@@ -93,9 +84,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = DaraColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = DaraTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -103,42 +94,28 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
+    val refused = state.refused
     val hint = state.hint
     val lesson = state.lesson
     val upcoming = state.upcoming
+    val p = state.position
     return when {
-        blocked != null ->
-            Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
-            )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
-        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        refused != null -> Message(stringResource(refused.reason.text), Tone.WARNING, DaraIcons.Lock)
+        state.pending != null -> Message(stringResource(Res.string.status_capture), Tone.ADVICE, DaraIcons.Star)
+        hint != null -> Message(stringResource(hint.reason.text), Tone.ADVICE, DaraIcons.Hint)
+        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, DaraIcons.Hand)
+        state.thinking -> Message(stringResource(Res.string.status_thinking, campName(p.turn, state)), Tone.INFO, null)
+        state.myTurn && state.selected >= 0 -> Message(stringResource(Res.string.status_targets), Tone.INFO, DaraIcons.Board)
+        state.myTurn && state.rival == null ->
+            Message(stringResource(Res.string.status_turn_of, campName(p.turn, state)), Tone.INFO, DaraIcons.Duo)
+        state.myTurn && p.placing -> Message(stringResource(Res.string.status_place), Tone.INFO, DaraIcons.Board)
+        state.myTurn -> Message(stringResource(Res.string.status_move), Tone.INFO, DaraIcons.Board)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(
+                stringResource(Res.string.upcoming, stringResource(upcoming.label), upcoming.at),
+                Tone.INFO,
+                DaraIcons.Lock,
+            )
         else -> null
     }
 }
-
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
-@Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
-    }
-
-private val Lesson.text: StringResource
-    get() =
-        when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
-            Lesson.UNDO -> Res.string.lesson_undo
-        }

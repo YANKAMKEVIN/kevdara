@@ -1,163 +1,234 @@
 package dev.kevin.kevdara.domain
 
-import dev.kevin.kevdara.BLOCKED_PAIR
-import dev.kevin.kevdara.THREE_FREE
-import dev.kevin.kevdara.bus
-import dev.kevin.kevdara.domain.model.Blocker
-import dev.kevin.kevdara.domain.model.Cell
-import dev.kevin.kevdara.domain.model.Dest
-import dev.kevin.kevdara.domain.model.Dir
-import dev.kevin.kevdara.domain.model.Docked
-import dev.kevin.kevdara.domain.model.Level
-import dev.kevin.kevdara.domain.model.LossReason
+import dev.kevin.kevdara.c
+import dev.kevin.kevdara.domain.model.Board
+import dev.kevin.kevdara.domain.model.Move
 import dev.kevin.kevdara.domain.model.MoveEvent
-import dev.kevin.kevdara.domain.model.MoveResult
+import dev.kevin.kevdara.domain.model.Outcome
+import dev.kevin.kevdara.domain.model.Phase
+import dev.kevin.kevdara.domain.model.Position
+import dev.kevin.kevdara.domain.model.Refusal
 import dev.kevin.kevdara.domain.model.Status
+import dev.kevin.kevdara.domain.rules.Lines
 import dev.kevin.kevdara.domain.rules.Rules
-import dev.kevin.kevdara.play
-import dev.kevin.kevdara.travelers
+import dev.kevin.kevdara.done
+import dev.kevin.kevdara.then
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class RulesTest {
+    private fun stones(vararg cells: Int): Long = cells.fold(0L) { acc, x -> acc or Board.bit(x) }
+
+    private fun refused(
+        p: Position,
+        move: Move,
+    ): Refusal = (Rules.apply(p, move) as Outcome.Refused).reason
+
     @Test
-    fun `au depart tous les minibus sont dans la cour et le quai est vide`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertTrue(s.inYard(0) && s.inYard(1))
-        assertEquals(listOf(null, null), s.quay)
-        assertEquals(8, s.remaining)
-        assertEquals(Status.PLAYING, s.status)
+    fun `le plateau a 30 trous et chaque case connait ses voisins`() {
+        assertEquals(30, Board.CELLS)
+        assertEquals(listOf(c(1, 0), c(0, 1)), Board.NEIGHBORS[0].toList())
+        assertEquals(4, Board.NEIGHBORS[c(2, 2)].size)
+        assertTrue(Board.adjacent(c(2, 2), c(2, 3)))
+        assertFalse(Board.adjacent(c(2, 2), c(3, 3)))
+        assertFalse(Board.adjacent(c(0, 5), c(1, 0)))
+        assertEquals(listOf(3, 7), Board.cells(stones(7, 3)))
     }
 
     @Test
-    fun `un niveau sans voyageur est deja gagne`() {
-        assertEquals(Status.WON, Rules.initial(Level(3, 3, emptyList(), emptyList(), 2)).status)
+    fun `les suites se comptent en ligne et en colonne`() {
+        val s = stones(c(2, 1), c(2, 2), c(2, 3), c(1, 2), c(3, 2), c(4, 2))
+        assertEquals(3, Lines.rowRun(s, c(2, 2)))
+        assertEquals(4, Lines.colRun(s, c(2, 2)))
+        assertEquals(0, Lines.rowRun(s, c(0, 0)))
+        assertEquals(0, Lines.colRun(s, c(0, 0)))
+        assertTrue(Lines.makesThree(s, c(2, 1)))
+        assertTrue(Lines.tooLong(s, c(3, 2)))
+        assertEquals(listOf(c(2, 1), c(2, 2), c(2, 3)), Lines.lineCells(s, c(2, 3)))
+        assertEquals(emptyList(), Lines.lineCells(s, c(4, 2)))
     }
 
     @Test
-    fun `un minibus occupe ses cases et son avant suit son sens de marche`() {
-        assertEquals(listOf(Cell(1, 0), Cell(2, 0), Cell(3, 0)), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).cells())
-        assertEquals(Cell(3, 0), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(1, 0), bus(0, 1, 0, Dir.W, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(2, 3), bus(0, 2, 2, Dir.S, Dest.PLAGE).front())
-        assertEquals(Cell(2, 2), bus(0, 2, 2, Dir.N, Dest.PLAGE).front())
-        assertEquals(6, bus(0, 0, 0, Dir.E, Dest.PLAGE, len = 3).seats)
+    fun `une croix de deux lignes de trois donne six cases`() {
+        val s = stones(c(2, 0), c(2, 1), c(2, 2), c(0, 2), c(1, 2))
+        assertEquals(5, Lines.lineCells(s, c(2, 2)).size)
+        assertTrue(Lines.makesThree(s, c(2, 2)))
     }
 
     @Test
-    fun `un minibus barre par un autre ne sort pas et on sait par qui`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(Blocker.ByBus(1), Rules.blocker(s, 0))
-        assertNull(Rules.blocker(s, 1))
-        assertEquals(MoveResult.Blocked(0, Blocker.ByBus(1)), Rules.tap(s, 0))
-        assertEquals(listOf(1), Rules.exitable(s))
+    fun `quatre en ligne ne compte pas`() {
+        val s = stones(c(0, 0), c(0, 1), c(0, 2), c(0, 3))
+        assertFalse(Lines.makesThree(s, c(0, 3)))
+        assertTrue(Lines.threeOrMore(s, c(0, 3)))
     }
 
     @Test
-    fun `un etal bloque comme un minibus`() {
-        val level = BLOCKED_PAIR.copy(blocks = setOf(Cell(3, 0)))
-        assertEquals(Blocker.ByStall(Cell(3, 0)), Rules.blocker(Rules.initial(level), 1))
+    fun `la pose alterne et interdit trois alignes`() {
+        var p = Position()
+        assertEquals(Phase.PLACEMENT, p.phase)
+        assertEquals(30, Rules.moves(p).size)
+        p = p.then(Move.place(c(0, 0)))
+        assertEquals(1, p.turn)
+        p = p.then(Move.place(c(4, 5)))
+        p = p.then(Move.place(c(0, 1)))
+        p = p.then(Move.place(c(4, 4)))
+        assertEquals(listOf(c(0, 2)), Rules.forbidden(p))
+        assertEquals(Refusal.THREE_AT_PLACEMENT, refused(p, Move.place(c(0, 2))))
+        assertEquals(Refusal.OCCUPIED, refused(p, Move.place(c(0, 0))))
+        assertEquals(Refusal.MUST_PLACE, refused(p, Move.step(c(0, 1), c(1, 1))))
+        assertFalse(Rules.canPlace(p, c(0, 2)))
+        assertTrue(Rules.canPlace(p, c(0, 2), player = 1))
+        assertEquals(emptyList(), Rules.targets(p, c(0, 0)))
     }
 
     @Test
-    fun `le minibus sorti se range a la premiere place et les voyageurs montent`() {
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(Rules.initial(BLOCKED_PAIR), 1))
-        assertEquals(MoveEvent.Exited(1, 0), moved.events.first())
-        assertEquals(4, moved.events.count { it is MoveEvent.Boarded })
-        assertEquals(MoveEvent.Departed(1, 0), moved.events.last())
-        assertEquals(4, moved.state.served)
-        assertFalse(moved.state.inYard(1))
-        assertEquals(listOf(null, null), moved.state.quay)
-        assertNull(Rules.blocker(moved.state, 0))
+    fun `une partie complete pose 24 pions puis le premier joueur deplace`() {
+        var p = Position()
+        var placed = 0
+        while (p.placing) {
+            val move = Rules.moves(p).first()
+            val done = p.done(move)
+            p = done.position
+            placed++
+            if (!p.placing) assertTrue(MoveEvent.MovementBegins in done.events)
+        }
+        assertEquals(24, placed)
+        assertEquals(0, p.turn)
+        assertEquals(Phase.MOVEMENT, p.phase)
+        assertEquals(12, p.onBoard(0))
+        assertEquals(12, p.onBoard(1))
     }
 
     @Test
-    fun `la partie est gagnee quand la file est vide`() {
-        val end = Rules.initial(BLOCKED_PAIR).play(1, 0)
-        assertEquals(Status.WON, end.status)
-        assertEquals(0, end.remaining)
-        assertEquals(MoveResult.Ignored, Rules.tap(end, 0))
+    fun `avec moins de pions l autre pose ses derniers pions a la suite`() {
+        var p = Position(hand0 = 5, hand1 = 3, turn = 1, starter = 1)
+        for (cell in listOf(c(0, 0), c(4, 0), c(0, 2), c(4, 2), c(0, 4), c(2, 0))) p = p.then(Move.place(cell))
+        assertEquals(0, p.hand1)
+        assertEquals(0, p.turn)
+        p = p.then(Move.place(c(2, 2)))
+        assertEquals(0, p.turn)
+        p = p.then(Move.place(c(2, 4)))
+        assertEquals(Phase.MOVEMENT, p.phase)
+        assertEquals(1, p.turn)
     }
 
     @Test
-    fun `quai plein sans personne qui monte la partie est perdue`() {
-        val end = Rules.initial(THREE_FREE).play(0, 1)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.QUAY_FULL, end.loss)
-        assertEquals(listOf(Docked(0, 0), Docked(1, 0)), end.quay)
+    fun `qui ne peut plus poser perd ses pions en main`() {
+        // Damier plein, sauf deux trous : le dernier trou ferait trois au joueur du bas.
+        val a = c(4, 5)
+        val b = c(0, 2)
+        var s0 = 0L
+        var s1 = 0L
+        for (cell in 0 until Board.CELLS) {
+            if (cell == a || cell == b) continue
+            val mine = (Board.row(cell) + Board.col(cell)) % 2 == 0 || cell == c(0, 1)
+            if (mine) s0 = s0 or Board.bit(cell) else s1 = s1 or Board.bit(cell)
+        }
+        val p = Position(s0, s1, hand0 = 1, hand1 = 1, turn = 1, starter = 0)
+        assertFalse(Rules.canPlace(p, b, player = 0))
+        val done = p.done(Move.place(a))
+        assertTrue(MoveEvent.Forfeited(0, 1) in done.events)
+        assertTrue(MoveEvent.MovementBegins in done.events)
+        assertEquals(0, done.position.hand0)
+        assertEquals(Phase.MOVEMENT, done.position.phase)
     }
 
     @Test
-    fun `suivre la file gagne avec deux places`() {
-        assertEquals(Status.WON, Rules.initial(THREE_FREE).play(2, 1, 0).status)
+    fun `un deplacement qui ferme trois exige une prise`() {
+        val p = Position.of(listOf(c(3, 1), c(3, 2), c(4, 3)), listOf(c(0, 0), c(0, 2), c(0, 4), c(1, 5)))
+        assertTrue(Rules.closesLine(p, c(4, 3), c(3, 3)))
+        assertEquals(Refusal.CAPTURE_REQUIRED, refused(p, Move.step(c(4, 3), c(3, 3))))
+        assertEquals(Refusal.BAD_CAPTURE, refused(p, Move.step(c(4, 3), c(3, 3), c(3, 1))))
+        assertEquals(Refusal.BAD_CAPTURE, refused(p, Move.step(c(4, 3), c(4, 4), c(0, 0))))
+        val done = p.done(Move.step(c(4, 3), c(3, 3), c(0, 0)))
+        assertEquals(3, done.position.count(1))
+        assertEquals(1, done.position.turn)
+        assertEquals(0, done.position.quiet)
+        assertEquals(
+            listOf(
+                MoveEvent.Moved(c(4, 3), c(3, 3), 0),
+                MoveEvent.Line(listOf(c(3, 1), c(3, 2), c(3, 3)), 0),
+                MoveEvent.Captured(c(0, 0), 1),
+            ),
+            done.events,
+        )
+        val captures = Rules.moves(p).filter { it.captures }
+        assertEquals(4, captures.size)
     }
 
     @Test
-    fun `le voyageur monte dans le minibus le plus rempli de sa destination`() {
-        val level =
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 0, 1, Dir.W, Dest.MARCHE), bus(2, 0, 2, Dir.W, Dest.PLAGE)),
-                travelers(Dest.PLAGE to 2, Dest.MARCHE to 4, Dest.PLAGE to 6),
-                slots = 3,
-            )
-        val s = Rules.initial(level).play(0, 2)
-        assertEquals(listOf(Docked(0, 2), Docked(2, 0), null), s.quay)
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(s, 1))
-        // Les Plage suivants finissent d'abord le minibus 0 (déjà à moitié plein), puis remplissent le 2.
-        val boarded = moved.events.filterIsInstance<MoveEvent.Boarded>().map { it.busId }
-        assertEquals(listOf(1, 1, 1, 1, 0, 0, 2, 2, 2, 2), boarded)
-        assertEquals(Status.WON, moved.state.status)
+    fun `les deplacements refuses disent pourquoi`() {
+        val p = Position.of(listOf(c(3, 1), c(3, 2), c(4, 3)), listOf(c(0, 0), c(0, 2), c(4, 4)))
+        assertEquals(Refusal.NOT_YOURS, refused(p, Move.step(c(0, 0), c(1, 0))))
+        assertEquals(Refusal.NOT_ADJACENT, refused(p, Move.step(c(3, 1), c(1, 1))))
+        assertEquals(Refusal.OCCUPIED, refused(p, Move.step(c(4, 3), c(4, 4))))
+        assertEquals(Refusal.NOT_YOURS, refused(p, Move.place(c(2, 2))))
+        assertEquals(Refusal.OCCUPIED, refused(p, Move.place(c(0, 0))))
+        assertEquals(Refusal.NOT_ADJACENT, refused(p, Move(Move.step(-1, 63).code)))
+        assertEquals(listOf(c(2, 1), c(4, 1), c(3, 0)), Rules.targets(p, c(3, 1)))
+        assertEquals(emptyList(), Rules.targets(p, c(0, 0)))
+        val next = p.then(Move.step(c(3, 1), c(2, 1)))
+        assertEquals(1, next.quiet)
+        assertEquals(c(2, 1), Board.cells(Rules.slide(p, c(3, 1), c(2, 1)).stones0).first())
     }
 
     @Test
-    fun `toucher un minibus deja sorti ou inconnu est ignore`() {
-        val s = Rules.initial(BLOCKED_PAIR).play(1)
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 1))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 9))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, -1))
+    fun `a deux pions on a perdu`() {
+        val p = Position.of(listOf(c(3, 1), c(3, 2), c(4, 3)), listOf(c(0, 0), c(0, 2), c(0, 4)))
+        val after = p.then(Move.step(c(4, 3), c(3, 3), c(0, 0)))
+        assertEquals(Status.Won(0), Rules.status(after))
+        assertEquals(Refusal.GAME_OVER, refused(after, Move.step(c(0, 2), c(1, 2))))
+        assertEquals(Status.Won(1), Rules.status(Position.of(listOf(c(0, 0), c(0, 1)), listOf(c(4, 0), c(4, 1), c(4, 3)))))
     }
 
     @Test
-    fun `une cour ou plus rien ne peut sortir est perdue`() {
-        // Deux minibus face à face, un troisième libre qui ne sert pas la tête de file.
-        val level =
-            Level(
-                4,
-                3,
-                listOf(bus(0, 0, 0, Dir.E, Dest.PLAGE), bus(1, 2, 0, Dir.W, Dest.PLAGE), bus(2, 0, 2, Dir.W, Dest.MARCHE)),
-                travelers(Dest.PLAGE to 8, Dest.MARCHE to 4),
-                slots = 3,
-            )
-        val end = Rules.initial(level).play(2)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.STUCK, end.loss)
+    fun `sans coup possible on a perdu`() {
+        // Le pion du coin est muré par l'adversaire, les deux autres aussi.
+        val mine = listOf(c(0, 0), c(4, 5), c(4, 0))
+        val theirs = listOf(c(0, 1), c(1, 0), c(3, 5), c(4, 4), c(3, 0), c(4, 1))
+        val p = Position.of(mine, theirs)
+        assertFalse(Rules.hasMove(p))
+        assertEquals(Status.Won(1, blocked = true), Rules.status(p))
+        assertEquals(emptyList(), Rules.moves(p))
     }
 
     @Test
-    fun `la validation refuse les niveaux incoherents`() {
-        assertNull(Rules.validate(BLOCKED_PAIR))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(queue = travelers(Dest.PLAGE to 4))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(slots = 0)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(width = 3)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(blocks = setOf(Cell(0, 2)))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(buses = BLOCKED_PAIR.buses.reversed())))
-        val overlap = BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], bus(1, 1, 2, Dir.N, Dest.MARCHE)))
-        assertNotNull(Rules.validate(overlap))
+    fun `soixante demi-coups sans prise font une nulle`() {
+        val p = Position.of(listOf(c(0, 0), c(0, 2), c(2, 0)), listOf(c(4, 5), c(4, 3), c(2, 5))).copy(quiet = Board.QUIET_LIMIT)
+        assertEquals(Status.Draw, Rules.status(p))
     }
 
     @Test
-    fun `busAt retrouve le minibus d'une case tant qu'il est dans la cour`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(0, Rules.busAt(s, Cell(1, 2)))
-        assertEquals(1, Rules.busAt(s, Cell(3, 2)))
-        assertNull(Rules.busAt(s, Cell(2, 2)))
-        assertNull(Rules.busAt(s.play(1), Cell(3, 2)))
+    fun `les codes de coup sont stables et verifies`() {
+        val m = Move.step(c(2, 2), c(2, 3), c(0, 0))
+        assertEquals(c(2, 2), m.from)
+        assertEquals(c(2, 3), m.to)
+        assertEquals(c(0, 0), m.capture)
+        assertTrue(m.captures)
+        assertFalse(m.isPlacement)
+        assertEquals(Move.step(c(2, 2), c(2, 3)), m.withoutCapture())
+        assertEquals(m, m.withoutCapture().withCapture(c(0, 0)))
+        assertTrue(Move.place(5).isPlacement)
+        assertTrue(Move.isValid(m.code))
+        assertTrue(Move.isValid(Move.place(29).code))
+        assertFalse(Move.isValid(-1))
+        assertFalse(Move.isValid(Move.step(c(0, 0), c(2, 2)).code))
+        assertFalse(Move.isValid(999_999))
+        assertEquals("pose 5", Move.place(5).toString())
+        assertEquals("14→15 x0", m.toString())
+    }
+
+    @Test
+    fun `la position sait qui occupe un trou`() {
+        val p = Position.of(listOf(1), listOf(2), turn = 1)
+        assertEquals(0, p.owner(1))
+        assertEquals(1, p.owner(2))
+        assertEquals(-1, p.owner(3))
+        assertEquals(1, p.starter)
+        assertEquals(28, Board.cells(p.empty).size)
+        assertIs<Outcome.Refused>(Rules.apply(p, Move.place(3)))
     }
 }

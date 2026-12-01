@@ -1,113 +1,187 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Dara</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le défi %1$d</string>
+    <string name="home_daily_locked">Défi du jour après %1$d défis</string>
+    <string name="home_daily_done">Défi du jour gagné</string>
+    <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d défi</item>
+        <item quantity="other">Coffre dans %1$d défis</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">La cour</string>
+    <string name="stage_1">Le marché</string>
+    <string name="stage_2">Au bord du fleuve</string>
+    <string name="stage_3">La place du quartier</string>
+    <string name="stage_4">La saison sèche</string>
+    <string name="stage_5">Le grand tournoi</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">les problèmes en deux coups</string>
+    <string name="feature_two_moves_text">Deux coups pour prendre : prépare la ligne, puis ferme-la.</string>
+    <string name="feature_awa">Awa</string>
+    <string name="feature_awa_text">Awa s’assoit en face : elle prend dès qu’elle peut.</string>
+    <string name="feature_finish">les fins de partie</string>
+    <string name="feature_finish_text">Gagner la partie : laisse l’autre à deux pions, ou sans coup.</string>
+    <string name="feature_seydou">Tonton Seydou</string>
+    <string name="feature_seydou_text">Tonton Seydou voit deux coups d’avance et pare tes menaces.</string>
+    <string name="feature_three_moves">les problèmes en trois coups</string>
+    <string name="feature_three_moves_text">Trois coups pour conclure, face à une défense qui ne pardonne pas.</string>
+    <string name="feature_mariama">Mama Mariama</string>
+    <string name="feature_mariama_text">La finale du tournoi, contre la championne du quartier.</string>
 
-    <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <!-- Barre de partie -->
+    <string name="game_challenge">Défi %1$d</string>
+    <string name="game_daily">Défi du jour</string>
+    <string name="game_free">Partie libre</string>
+    <string name="game_duo">À deux</string>
+    <string name="game_hard">Défi corsé</string>
+    <string name="game_beyond">Au-delà du tournoi</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
-    </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
-    <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="game_vs">Contre %1$s</string>
+    <string name="goal_capture">Prends un pion · %1$d coups</string>
+    <string name="goal_capture_one">Prends un pion · 1 coup</string>
+    <string name="goal_win">Gagne la partie · %1$d coups</string>
+    <string name="goal_win_one">Gagne la partie · 1 coup</string>
 
-    <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <!-- Outils -->
+    <string name="tool_hint">Indice</string>
+    <string name="tool_undo">Annuler</string>
+    <string name="tool_restart">Recommencer</string>
+
+    <!-- Plateau -->
+    <string name="board_label">Plateau du dara, 5 rangées de 6 trous</string>
+    <string name="cell_label">Rangée %1$d, colonne %2$d : %3$s</string>
+    <string name="cell_empty">trou libre</string>
+    <string name="cell_mine">%1$s, pion rond</string>
+    <string name="cell_theirs">%1$s, pion carré</string>
+    <string name="cell_target">tu peux y aller</string>
+    <string name="cell_forbidden">interdit : trois alignés</string>
+    <string name="cell_selected">choisi</string>
+    <string name="cell_prey">à prendre</string>
+    <string name="player_name">Joueur %1$d</string>
+    <string name="camp_me">Toi</string>
+    <string name="reserve_label">%1$s : %2$d à poser, %3$d pris</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">Issa</string>
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_seydou">Tonton Seydou</string>
+    <string name="opponent_mariama">Mama Mariama</string>
+    <string name="opponent_issa_text">Il apprend : il pousse ses pions un peu au hasard.</string>
+    <string name="opponent_awa_text">Elle prend dès qu’elle peut, sans trop regarder plus loin.</string>
+    <string name="opponent_seydou_text">Il voit deux coups d’avance et pare tes menaces.</string>
+    <string name="opponent_mariama_text">Championne du quartier : elle prépare deux lignes à la fois.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">À toi : pose un pion dans un trou libre</string>
+    <string name="status_move">À toi : fais glisser un pion d’un trou, sans diagonale</string>
+    <string name="status_targets">Touche le trou où il va (les points verts)</string>
+    <string name="status_capture">Trois alignés ! Touche le pion à prendre</string>
+    <string name="status_thinking">%1$s réfléchit…</string>
+    <string name="status_turn_of">Au tour de %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">La partie est finie</string>
+    <string name="refused_not_your_turn">Attends ton tour</string>
+    <string name="refused_must_place">Il reste des pions à poser : touche un trou libre</string>
+    <string name="refused_occupied">Ce trou est déjà pris</string>
+    <string name="refused_three_at_placement">À la pose, on n’aligne jamais trois</string>
+    <string name="refused_not_yours">Choisis un de tes pions</string>
+    <string name="refused_not_adjacent">Un seul trou à la fois, sans diagonale</string>
+    <string name="refused_stuck">Ce pion est bloqué : choisis-en un autre</string>
+    <string name="refused_capture_required">Tu as aligné trois : prends un pion</string>
+    <string name="refused_bad_capture">Prends un pion de l’autre camp</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">Fais glisser ton pion pour aligner trois : tu prends un pion d’en face.</string>
+    <string name="lesson_exactly_three">Seulement trois, pas quatre : choisis le pion qui ferme une ligne de trois.</string>
+    <string name="lesson_placement">À la pose, trois alignés sont interdits. Pose pour préparer deux lignes.</string>
+    <string name="lesson_full_game">Une vraie partie : pose tes douze pions, puis déplace-les.</string>
+    <string name="lesson_two_moves">Deux coups : prépare ta ligne, l’autre ne pourra pas tout parer.</string>
+    <string name="lesson_finish">À deux pions, on a perdu : finis la partie.</string>
+    <string name="lesson_three_moves">Trois coups : menace deux lignes à la fois.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">Ce pion ferme une ligne de trois tout de suite : prends.</string>
+    <string name="hint_block">L’autre menace d’aligner trois ici : bouche ce trou.</string>
+    <string name="hint_fork">Ici, tu menaces deux lignes à la fois : on ne peut pas tout parer.</string>
+    <string name="hint_prepare">Avance ici : ta ligne de trois sera prête au coup suivant.</string>
+    <string name="hint_place_build">Pose ici : deux de tes pions côte à côte préparent une ligne.</string>
+    <string name="hint_place_deny">Pose ici : tu casses la ligne que l’autre prépare.</string>
+    <string name="hint_wait">Rien de pressé : ce coup garde tes pions groupés et mobiles.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">Quatre alignés ne comptent pas : il faut exactement trois.</string>
+    <string name="tip_two_threats">Deux menaces à la fois, on n’en pare qu’une : prépare deux lignes.</string>
+    <string name="tip_missed">Il y avait une ligne à fermer : cherche le pion qui complète trois.</string>
+    <string name="tip_lost_pieces">À deux pions, on a perdu : surveille les lignes de l’autre.</string>
+    <string name="tip_blocked">Sans coup possible, on a perdu : garde des trous libres autour de tes pions.</string>
+    <string name="tip_draw">Soixante coups sans prise : partie nulle. Ose ouvrir une ligne.</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">La partie est gardée : tu la retrouveras telle quelle.</string>
+    <string name="pause_rules">Les règles du dara</string>
+    <string name="rule_place">Pose : chacun son tour, un pion dans un trou libre, sans jamais aligner trois.</string>
+    <string name="rule_move">Puis on déplace : un pion glisse d’un trou, en haut, en bas, à gauche ou à droite.</string>
+    <string name="rule_capture">Trois pions alignés, exactement trois : tu prends un pion de l’autre camp.</string>
+    <string name="rule_end">À deux pions, ou sans coup possible, on a perdu. Soixante coups sans prise : partie nulle.</string>
+    <string name="rule_goal">Ce problème : %1$s</string>
     <string name="pause_resume">Reprendre</string>
-    <string name="pause_restart">Recommencer</string>
+    <string name="pause_restart">Recommencer la partie</string>
     <string name="pause_home">Accueil</string>
 
-    <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
+    <!-- Issue -->
+    <string name="seed_line">Partie n° %1$s</string>
+    <string name="lost_title">%1$s gagne cette partie</string>
+    <string name="lost_puzzle">Le problème n’est pas résolu</string>
+    <string name="draw_title">Partie nulle</string>
+    <string name="lost_replay">Rejouer la même partie</string>
+    <string name="win_title_0">Trois alignés !</string>
+    <string name="win_title_1">Bien joué !</string>
+    <string name="win_title_2">Chapeau !</string>
+    <string name="win_title_3">Trop fort !</string>
+    <string name="win_title_4">Imbattable !</string>
+    <string name="win_title_5">Quelle partie !</string>
+    <string name="win_title_6">Le patron !</string>
+    <string name="win_title_7">Champion !</string>
+    <string name="win_praise_puzzle">Résolu en %1$d coups, sans indice ni retour.</string>
+    <string name="win_praise_puzzle_one">Résolu d’un seul coup, sans indice.</string>
+    <string name="win_praise_help">Résolu en %1$d coups, avec un coup de pouce.</string>
+    <string name="win_praise_match">%1$d pions sauvés, %2$d pris.</string>
     <string name="win_continue">Continuer</string>
+    <string name="win_new_game">Nouvelle partie</string>
+    <string name="win_duo">Bravo, joueur %1$d ! %2$d pions sauvés.</string>
+    <string name="win_chest_open">Coffre de l’étape « %1$s » ouvert : un nouveau plateau !</string>
+    <string name="win_unlock">Au prochain défi : %1$s</string>
 
-    <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Deux joueurs sur le même téléphone : celui du bas joue les pions ronds, celui du haut les pions carrés.</string>
+    <string name="setup_opponent">Ton adversaire</string>
+    <string name="setup_starter">Qui commence</string>
+    <string name="setup_starter_me">Moi</string>
+    <string name="setup_starter_them">L’autre</string>
+    <string name="setup_starter_draw">Tirage</string>
+    <string name="setup_starter_duo_me">Joueur 1</string>
+    <string name="setup_starter_duo_them">Joueur 2</string>
+    <string name="setup_play">Jouer</string>
+    <string name="setup_resume">Reprendre la partie en cours</string>
+    <string name="setup_score">Parties libres : %1$d gagnées sur %2$d</string>
+    <string name="setup_beaten">Battu %1$d fois</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,27 +189,31 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Pose tes douze pions, chacun son tour, sans jamais en aligner trois.</string>
+    <string name="how_2">Puis fais glisser un pion d’un trou, sans diagonale : glisse du doigt, ou touche le pion puis le trou.</string>
+    <string name="how_3">Aligne exactement trois pions : tu prends un pion d’en face. À deux pions, on a perdu.</string>
+    <string name="how_4">Chaque partie a son numéro : le même numéro redonne exactement la même partie.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet</string>
+    <string name="album_progress">%1$d / %2$d défis</string>
+    <string name="album_locked">S’ouvre au défi %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_boards">Plateaux</string>
+    <string name="album_boards_text">Chaque coffre ouvre un nouveau plateau. Touche celui que tu veux.</string>
+    <string name="album_board">Plateau n° %1$d</string>
+    <string name="album_board_locked">Plateau n° %1$d, encore fermé</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">%1$d défi gagné au-delà du tournoi</item>
+        <item quantity="other">%1$d défis gagnés au-delà du tournoi</item>
     </plurals>
 </resources>

@@ -44,4 +44,11 @@ object Dimens {
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Cible tactile minimale (44 dp au moins). */
+    val minTarget = 46.dp
+    val portrait = 64.dp
+    val portraitSmall = 52.dp
+    val backSwatch = 54.dp
+    val modeIcon = 60.dp
 }

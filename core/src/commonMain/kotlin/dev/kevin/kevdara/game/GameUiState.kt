@@ -1,20 +1,30 @@
 package dev.kevin.kevdara.game
 
+import dev.kevin.kevdara.domain.ai.Advice
 import dev.kevin.kevdara.domain.campaign.Feature
 import dev.kevin.kevdara.domain.campaign.Lesson
-import dev.kevin.kevdara.domain.model.Blocker
-import dev.kevin.kevdara.domain.model.GameState
-import dev.kevin.kevdara.domain.model.LossReason
-import dev.kevin.kevdara.domain.session.Hint
+import dev.kevin.kevdara.domain.model.Goal
+import dev.kevin.kevdara.domain.model.Move
+import dev.kevin.kevdara.domain.model.Opponent
+import dev.kevin.kevdara.domain.model.Position
+import dev.kevin.kevdara.domain.model.Refusal
+import dev.kevin.kevdara.domain.model.TableSetup
+import dev.kevin.kevdara.domain.session.Tip
+import dev.kevin.kevdara.scene.CueKind
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un défi de la campagne, le problème du jour, ou une partie libre (seul ou à deux). */
 sealed interface GameMode {
-    data class Route(
+    data class Challenge(
         val number: Int,
     ) : GameMode
 
     data class Daily(
         val day: Long,
+    ) : GameMode
+
+    data class Table(
+        val setup: TableSetup,
+        val seed: Long,
     ) : GameMode
 }
 
@@ -28,53 +38,113 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** Défis restants avant le prochain coffre (campagne seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Étape dont le coffre vient de s'ouvrir (avec un nouveau plateau), ou -1. */
         val chest: Int,
-        /** Nouveauté qui arrive au niveau suivant. */
+        /** Nouveauté qui arrive au défi suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après ce problème du jour, ou 0. */
         val streak: Int,
+        /** Camp gagnant (0 en bas, 1 en haut : à deux sur le même écran). */
+        val camp: Int,
+        /** Problème : coups joués ; partie : pions restants et prises. */
+        val puzzle: Boolean,
+        val moves: Int,
+        val piecesLeft: Int,
+        val captures: Int,
+        val hints: Int,
+        val undos: Int,
+        val seed: Long,
     ) : Overlay
 
     data class Lost(
-        val reason: LossReason,
+        /** La règle à retenir. */
+        val tip: Tip,
+        val rival: Opponent?,
+        val draw: Boolean,
+        val seed: Long,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+/** Ce que la main fantôme montre pendant une leçon. */
+sealed interface Pointer {
+    /** Toucher ce trou (pose, ou prise). */
+    data class Tap(
+        val cell: Int,
+    ) : Pointer
+
+    /** Faire glisser ce pion jusqu'à ce trou. */
+    data class Slide(
+        val from: Int,
+        val to: Int,
+    ) : Pointer
+}
+
+/** Un coup refusé : l'écran dit pourquoi, le pion tremble. */
+data class Refused(
+    val reason: Refusal,
+    val cell: Int,
+    /** Change à chaque refus, pour rejouer l'effet. */
     val stamp: Int,
+)
+
+/** Un déplacement qui aligne trois et attend que le joueur choisisse le pion à prendre. */
+data class Pending(
+    val from: Int,
+    val to: Int,
+    /** Les pions adverses que l'on peut prendre. */
+    val prey: List<Int>,
 )
 
 data class GameUiState(
     val mode: GameMode,
-    val game: GameState,
+    /** La position montrée (pendant le choix d'une prise : le pion déjà glissé). */
+    val position: Position,
+    /** Adversaire du camp du haut, ou `null` à deux. */
+    val rival: Opponent? = null,
+    val goal: Goal? = null,
+    /** Problème : coups qu'il reste au joueur. */
+    val movesLeft: Int? = null,
+    /** Un joueur humain est au trait. */
+    val myTurn: Boolean = false,
+    /** L'adversaire réfléchit. */
+    val thinking: Boolean = false,
+    /** Pion choisi (-1 : aucun) et trous où il peut aller. */
+    val selected: Int = -1,
+    val targets: List<Int> = emptyList(),
+    /** Pendant la pose : trous interdits (ils aligneraient trois). */
+    val forbidden: List<Int> = emptyList(),
+    val pending: Pending? = null,
+    /** Le dernier coup joué, pour le repérer d'un coup d'œil. */
+    val lastMove: Move? = null,
+    /** Pions pris par chaque camp. */
+    val taken: List<Int> = listOf(0, 0),
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
-    val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
+    val hint: Advice? = null,
+    val refused: Refused? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    val pointer: Pointer? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la route, annoncée sous le plateau. */
+    /** Prochaine nouveauté de la campagne, annoncée sous le plateau. */
     val upcoming: Feature? = null,
+    val seed: Long = 0,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    data class CellTapped(
+        val cell: Int,
     ) : GameEvent
 
-    data object UndoClicked : GameEvent
+    /** Un pion glissé du doigt de [from] à [to]. */
+    data class Dragged(
+        val from: Int,
+        val to: Int,
+    ) : GameEvent
 
     data object HintClicked : GameEvent
+
+    data object UndoClicked : GameEvent
 
     data object RestartClicked : GameEvent
 
@@ -82,9 +152,7 @@ sealed interface GameEvent {
 
     data object ResumeClicked : GameEvent
 
-    data object HintDismissed : GameEvent
-
-    /** Gérés par l'écran (navigation) : niveau suivant et retour à l'accueil. */
+    /** Gérés par l'écran (navigation) : défi suivant ou nouvelle partie, et retour à l'accueil. */
     data object NextClicked : GameEvent
 
     data object HomeClicked : GameEvent
@@ -92,35 +160,26 @@ sealed interface GameEvent {
 
 /** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    fun cue(kind: CueKind)
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
-
-    fun depart()
-
-    fun blocked()
-
-    fun undo()
+    fun refused()
 
     fun hint()
+
+    fun select()
 
     fun win()
 
     fun lose()
 
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun cue(kind: CueKind) = Unit
 
-        override fun hop(step: Int) = Unit
-
-        override fun depart() = Unit
-
-        override fun blocked() = Unit
-
-        override fun undo() = Unit
+        override fun refused() = Unit
 
         override fun hint() = Unit
+
+        override fun select() = Unit
 
         override fun win() = Unit
 
