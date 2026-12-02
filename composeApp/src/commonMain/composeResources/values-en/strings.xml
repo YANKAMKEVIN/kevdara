@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume challenge %1$d</string>
+    <string name="home_daily_locked">Challenge of the day after %1$d challenges</string>
+    <string name="home_daily_done">Challenge of the day won</string>
+    <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d challenge</item>
+        <item quantity="other">Chest in %1$d challenges</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">The Yard</string>
+    <string name="stage_1">The Market</string>
+    <string name="stage_2">By the River</string>
+    <string name="stage_3">The Village Square</string>
+    <string name="stage_4">The Dry Season</string>
+    <string name="stage_5">The Grand Tournament</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">two-move puzzles</string>
+    <string name="feature_two_moves_text">Two moves to capture: set up the line, then close it.</string>
+    <string name="feature_awa">Awa</string>
+    <string name="feature_awa_text">Awa sits across from you: she captures whenever she can.</string>
+    <string name="feature_finish">endgames</string>
+    <string name="feature_finish_text">Win the game: leave the other side with two pieces, or with no move.</string>
+    <string name="feature_seydou">Uncle Seydou</string>
+    <string name="feature_seydou_text">Uncle Seydou sees two moves ahead and blocks your threats.</string>
+    <string name="feature_three_moves">three-move puzzles</string>
+    <string name="feature_three_moves_text">Three moves to finish, against a defence that forgives nothing.</string>
+    <string name="feature_mariama">Mama Mariama</string>
+    <string name="feature_mariama_text">The tournament final, against the neighbourhood champion.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Challenge %1$d</string>
+    <string name="game_daily">Challenge of the day</string>
+    <string name="game_free">Free game</string>
+    <string name="game_duo">Two players</string>
+    <string name="game_hard">Tough challenge</string>
+    <string name="game_beyond">Beyond the tournament</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_vs">Against %1$s</string>
+    <string name="goal_capture">Capture a piece · %1$d moves</string>
+    <string name="goal_capture_one">Capture a piece · 1 move</string>
+    <string name="goal_win">Win the game · %1$d moves</string>
+    <string name="goal_win_one">Win the game · 1 move</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Hint</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_restart">Start over</string>
+
+    <!-- Plateau -->
+    <string name="board_label">Dara board, 5 rows of 6 holes</string>
+    <string name="cell_label">Row %1$d, column %2$d: %3$s</string>
+    <string name="cell_empty">empty hole</string>
+    <string name="cell_mine">%1$s, round piece</string>
+    <string name="cell_theirs">%1$s, square piece</string>
+    <string name="cell_target">you can go here</string>
+    <string name="cell_forbidden">not allowed: three in a row</string>
+    <string name="cell_selected">selected</string>
+    <string name="cell_prey">can be captured</string>
+    <string name="player_name">Player %1$d</string>
+    <string name="camp_me">You</string>
+    <string name="reserve_label">%1$s: %2$d to place, %3$d captured</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">Issa</string>
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_seydou">Uncle Seydou</string>
+    <string name="opponent_mariama">Mama Mariama</string>
+    <string name="opponent_issa_text">He's still learning: he pushes his pieces around a bit at random.</string>
+    <string name="opponent_awa_text">She captures whenever she can, without looking much further ahead.</string>
+    <string name="opponent_seydou_text">He sees two moves ahead and blocks your threats.</string>
+    <string name="opponent_mariama_text">Neighbourhood champion: she sets up two lines at once.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">Your turn: place a piece in an empty hole</string>
+    <string name="status_move">Your turn: slide a piece one hole, no diagonals</string>
+    <string name="status_targets">Tap the hole where it goes (the green dots)</string>
+    <string name="status_capture">Three in a row! Tap the piece to capture</string>
+    <string name="status_thinking">%1$s is thinking…</string>
+    <string name="status_turn_of">%1$s's turn</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">The game is over</string>
+    <string name="refused_not_your_turn">Wait for your turn</string>
+    <string name="refused_must_place">There are still pieces to place: tap an empty hole</string>
+    <string name="refused_occupied">That hole is already taken</string>
+    <string name="refused_three_at_placement">While placing, you can never line up three</string>
+    <string name="refused_not_yours">Choose one of your own pieces</string>
+    <string name="refused_not_adjacent">One hole at a time, no diagonals</string>
+    <string name="refused_stuck">That piece is blocked: choose another one</string>
+    <string name="refused_capture_required">You lined up three: capture a piece</string>
+    <string name="refused_bad_capture">Capture a piece from the other side</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">Slide your piece to line up three: you capture a piece from across the board.</string>
+    <string name="lesson_exactly_three">Exactly three, not four: choose the piece that closes a line of three.</string>
+    <string name="lesson_placement">While placing, three in a row is not allowed. Place pieces to set up two lines.</string>
+    <string name="lesson_full_game">A real game: place your twelve pieces, then move them.</string>
+    <string name="lesson_two_moves">Two moves: set up your line, the other side can't block everything.</string>
+    <string name="lesson_finish">With two pieces left, you've lost: finish the game.</string>
+    <string name="lesson_three_moves">Three moves: threaten two lines at once.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">This piece closes a line of three right away: capture.</string>
+    <string name="hint_block">The other side is threatening three in a row here: fill this hole.</string>
+    <string name="hint_fork">Here you threaten two lines at once: they can't block both.</string>
+    <string name="hint_prepare">Move here: your line of three will be ready next move.</string>
+    <string name="hint_place_build">Place here: two of your pieces side by side set up a line.</string>
+    <string name="hint_place_deny">Place here: you break the line the other side is building.</string>
+    <string name="hint_wait">Nothing urgent: this move keeps your pieces together and free to move.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">Four in a row doesn't count: it has to be exactly three.</string>
+    <string name="tip_two_threats">With two threats at once, only one can be blocked: set up two lines.</string>
+    <string name="tip_missed">There was a line to close: look for the piece that completes three.</string>
+    <string name="tip_lost_pieces">With two pieces left, you've lost: keep an eye on the other side's lines.</string>
+    <string name="tip_blocked">With no move left, you've lost: keep empty holes around your pieces.</string>
+    <string name="tip_draw">Sixty moves without a capture: it's a draw. Dare to open a line.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved: you'll find it just as you left it.</string>
+    <string name="pause_rules">The rules of dara</string>
+    <string name="rule_place">Placing: take turns putting a piece in an empty hole, never lining up three.</string>
+    <string name="rule_move">Then you move: a piece slides one hole up, down, left or right.</string>
+    <string name="rule_capture">Three pieces in a row, exactly three: you capture a piece from the other side.</string>
+    <string name="rule_end">With two pieces left, or no move possible, you've lost. Sixty moves without a capture: it's a draw.</string>
+    <string name="rule_goal">This puzzle: %1$s</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Restart the game</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Game no. %1$s</string>
+    <string name="lost_title">%1$s wins this game</string>
+    <string name="lost_puzzle">The puzzle isn't solved</string>
+    <string name="draw_title">It's a draw</string>
+    <string name="lost_replay">Replay the same game</string>
+    <string name="win_title_0">Three in a row!</string>
+    <string name="win_title_1">Well played!</string>
+    <string name="win_title_2">Hats off!</string>
+    <string name="win_title_3">Too good!</string>
+    <string name="win_title_4">Unbeatable!</string>
+    <string name="win_title_5">What a game!</string>
+    <string name="win_title_6">The boss!</string>
+    <string name="win_title_7">Champion!</string>
+    <string name="win_praise_puzzle">Solved in %1$d moves, with no hints or undos.</string>
+    <string name="win_praise_puzzle_one">Solved in a single move, with no hints.</string>
+    <string name="win_praise_help">Solved in %1$d moves, with a little help.</string>
+    <string name="win_praise_match">Pieces saved: %1$d, captured: %2$d.</string>
+    <string name="win_continue">Continue</string>
+    <string name="win_new_game">New game</string>
+    <string name="win_duo">Well done, player %1$d! Pieces saved: %2$d.</string>
+    <string name="win_chest_open">Chest of “%1$s” opened: a new board!</string>
+    <string name="win_unlock">Next challenge: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Two players on the same phone: the one at the bottom plays the round pieces, the one at the top plays the square pieces.</string>
+    <string name="setup_opponent">Your opponent</string>
+    <string name="setup_starter">Who starts</string>
+    <string name="setup_starter_me">Me</string>
+    <string name="setup_starter_them">The other side</string>
+    <string name="setup_starter_draw">Random</string>
+    <string name="setup_starter_duo_me">Player 1</string>
+    <string name="setup_starter_duo_them">Player 2</string>
+    <string name="setup_play">Play</string>
+    <string name="setup_resume">Resume the current game</string>
+    <string name="setup_score">Free games: %1$d won out of %2$d</string>
+    <string name="setup_beaten">Times beaten: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Place your twelve pieces, taking turns, without ever lining up three.</string>
+    <string name="how_2">Then slide a piece one hole, no diagonals: swipe with your finger, or tap the piece and then the hole.</string>
+    <string name="how_3">Line up exactly three pieces: you capture a piece from across the board. With two pieces left, you've lost.</string>
+    <string name="how_4">Every game has its own number: the same number gives you exactly the same game again.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Notebook</string>
+    <string name="album_progress">%1$d / %2$d challenges</string>
+    <string name="album_locked">Opens at challenge %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <string name="album_boards">Boards</string>
+    <string name="album_boards_text">Each chest unlocks a new board. Tap the one you want.</string>
+    <string name="album_board">Board no. %1$d</string>
+    <string name="album_board_locked">Board no. %1$d, still locked</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d challenge won beyond the tournament</item>
+        <item quantity="other">%1$d challenges won beyond the tournament</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

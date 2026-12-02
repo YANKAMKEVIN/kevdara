@@ -33,6 +33,7 @@ import dev.kevin.kevdara.presentation.navigation.AppNavigator
 import dev.kevin.kevdara.presentation.settings.SettingsViewModel
 import dev.kevin.kevdara.presentation.setup.SetupViewModel
 import dev.kevin.kevdara.scene.Timing
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.ui.PlatformServices
 import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
@@ -47,6 +48,7 @@ fun platformModule(
     module {
         single { services }
         single { services.store }
+        single { LanguagePreference(services.store) }
         single { services.haptics }
         single { services.sounds }
         single { config }

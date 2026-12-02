@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة التحدي %1$d</string>
+    <string name="home_daily_locked">تحدي اليوم بعد الفوز بـ%1$d من التحديات</string>
+    <string name="home_daily_done">فزت بتحدي اليوم</string>
+    <string name="upcoming">قريبًا: %1$s (التحدي %2$d)</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d تحدٍّ</item>
+        <item quantity="one">صندوق بعد تحدٍّ واحد</item>
+        <item quantity="two">صندوق بعد تحدّيين</item>
+        <item quantity="few">صندوق بعد %1$d تحديات</item>
+        <item quantity="many">صندوق بعد %1$d تحديًا</item>
+        <item quantity="other">صندوق بعد %1$d تحدٍّ</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">الفناء</string>
+    <string name="stage_1">السوق</string>
+    <string name="stage_2">على ضفة النهر</string>
+    <string name="stage_3">ساحة الحيّ</string>
+    <string name="stage_4">موسم الجفاف</string>
+    <string name="stage_5">البطولة الكبرى</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">ألغاز النقلتين</string>
+    <string name="feature_two_moves_text">نقلتان للأخذ: جهّز الصف، ثم أغلقه.</string>
+    <string name="feature_awa">أوا</string>
+    <string name="feature_awa_text">تجلس أوا قبالتك: تأخذ متى استطاعت.</string>
+    <string name="feature_finish">نهايات اللعب</string>
+    <string name="feature_finish_text">فُز باللعبة: اترك خصمك بقطعتين، أو بلا نقلة.</string>
+    <string name="feature_seydou">العم سيدو</string>
+    <string name="feature_seydou_text">يرى العم سيدو نقلتين إلى الأمام ويصدّ تهديداتك.</string>
+    <string name="feature_three_moves">ألغاز الثلاث نقلات</string>
+    <string name="feature_three_moves_text">ثلاث نقلات للحسم، أمام دفاع لا يغفر شيئًا.</string>
+    <string name="feature_mariama">ماما مارياما</string>
+    <string name="feature_mariama_text">نهائي البطولة، في مواجهة بطلة الحيّ.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">التحدي %1$d</string>
+    <string name="game_daily">تحدي اليوم</string>
+    <string name="game_free">لعبة حرّة</string>
+    <string name="game_duo">لاعبان</string>
+    <string name="game_hard">تحدٍّ صعب</string>
+    <string name="game_beyond">ما بعد البطولة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_vs">ضد %1$s</string>
+    <string name="goal_capture">خذ قطعة · عدد النقلات: %1$d</string>
+    <string name="goal_capture_one">خذ قطعة · نقلة واحدة</string>
+    <string name="goal_win">فُز باللعبة · عدد النقلات: %1$d</string>
+    <string name="goal_win_one">فُز باللعبة · نقلة واحدة</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_restart">من جديد</string>
+
+    <!-- Plateau -->
+    <string name="board_label">لوحة الدارا، 5 صفوف في كل منها 6 حفر</string>
+    <string name="cell_label">الصف %1$d، العمود %2$d: %3$s</string>
+    <string name="cell_empty">حفرة فارغة</string>
+    <string name="cell_mine">%1$s، قطعة مستديرة</string>
+    <string name="cell_theirs">%1$s، قطعة مربعة</string>
+    <string name="cell_target">يمكنك الذهاب إلى هنا</string>
+    <string name="cell_forbidden">ممنوع: ثلاث في صف</string>
+    <string name="cell_selected">مختارة</string>
+    <string name="cell_prey">يمكن أخذها</string>
+    <string name="player_name">اللاعب %1$d</string>
+    <string name="camp_me">أنت</string>
+    <string name="reserve_label">%1$s: للوضع %2$d، مأخوذة %3$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">عيسى</string>
+    <string name="opponent_awa">أوا</string>
+    <string name="opponent_seydou">العم سيدو</string>
+    <string name="opponent_mariama">ماما مارياما</string>
+    <string name="opponent_issa_text">ما زال يتعلّم: يحرّك قطعه بشيء من العشوائية.</string>
+    <string name="opponent_awa_text">تأخذ متى استطاعت، دون أن تنظر بعيدًا.</string>
+    <string name="opponent_seydou_text">يرى نقلتين إلى الأمام ويصدّ تهديداتك.</string>
+    <string name="opponent_mariama_text">بطلة الحيّ: تجهّز صفّين في آن واحد.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">دورك: ضع قطعة في حفرة فارغة</string>
+    <string name="status_move">دورك: حرّك قطعة حفرة واحدة، بلا أقطار</string>
+    <string name="status_targets">المس الحفرة التي ستذهب إليها (النقاط الخضراء)</string>
+    <string name="status_capture">ثلاث في صف! المس القطعة التي ستأخذها</string>
+    <string name="status_thinking">دور %1$s، لحظة تفكير…</string>
+    <string name="status_turn_of">دور %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">انتهت اللعبة</string>
+    <string name="refused_not_your_turn">انتظر دورك</string>
+    <string name="refused_must_place">ما زالت هناك قطع للوضع: المس حفرة فارغة</string>
+    <string name="refused_occupied">هذه الحفرة مشغولة</string>
+    <string name="refused_three_at_placement">عند الوضع، لا تُصفّ ثلاث قطع أبدًا</string>
+    <string name="refused_not_yours">اختر إحدى قطعك</string>
+    <string name="refused_not_adjacent">حفرة واحدة في كل مرة، بلا أقطار</string>
+    <string name="refused_stuck">هذه القطعة محاصرة: اختر غيرها</string>
+    <string name="refused_capture_required">صففت ثلاثًا: خذ قطعة</string>
+    <string name="refused_bad_capture">خذ قطعة من الطرف الآخر</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">حرّك قطعتك لتصفّ ثلاثًا: تأخذ قطعة من خصمك.</string>
+    <string name="lesson_exactly_three">ثلاث فقط، لا أربع: اختر القطعة التي تُغلق صفًّا من ثلاث.</string>
+    <string name="lesson_placement">عند الوضع، يُمنع صفّ ثلاث. ضع قطعك لتجهّز صفّين.</string>
+    <string name="lesson_full_game">لعبة حقيقية: ضع قطعك الاثنتي عشرة، ثم حرّكها.</string>
+    <string name="lesson_two_moves">نقلتان: جهّز صفّك، ولن يستطيع خصمك صدّ كل شيء.</string>
+    <string name="lesson_finish">من بقيت له قطعتان خسر: أنهِ اللعبة.</string>
+    <string name="lesson_three_moves">ثلاث نقلات: هدّد صفّين في آن واحد.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">هذه القطعة تُغلق صفًّا من ثلاث فورًا: خذ.</string>
+    <string name="hint_block">خصمك يهدّد بصفّ ثلاث هنا: سُدّ هذه الحفرة.</string>
+    <string name="hint_fork">هنا تهدّد صفّين في آن واحد: لا يمكن صدّهما معًا.</string>
+    <string name="hint_prepare">تقدّم إلى هنا: سيكون صفّك الثلاثي جاهزًا في النقلة التالية.</string>
+    <string name="hint_place_build">ضع هنا: قطعتان لك متجاورتان تجهّزان صفًّا.</string>
+    <string name="hint_place_deny">ضع هنا: تكسر الصف الذي يجهّزه خصمك.</string>
+    <string name="hint_wait">لا عجلة: هذه النقلة تبقي قطعك متقاربة وحرّة الحركة.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">أربع في صف لا تُحسب: يجب أن تكون ثلاثًا بالضبط.</string>
+    <string name="tip_two_threats">أمام تهديدين معًا لا يُصدّ إلا واحد: جهّز صفّين.</string>
+    <string name="tip_missed">كان هناك صفّ يمكن إغلاقه: ابحث عن القطعة التي تُكمل الثلاث.</string>
+    <string name="tip_lost_pieces">من بقيت له قطعتان خسر: راقب صفوف خصمك.</string>
+    <string name="tip_blocked">من لم تبقَ له نقلة خسر: اترك حفرًا فارغة حول قطعك.</string>
+    <string name="tip_draw">ستون نقلة بلا أخذ: تعادل. تجرّأ وافتح صفًّا.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة: ستجدها كما تركتها تمامًا.</string>
+    <string name="pause_rules">قواعد الدارا</string>
+    <string name="rule_place">الوضع: بالتناوب، قطعة في حفرة فارغة، دون صفّ ثلاث أبدًا.</string>
+    <string name="rule_move">ثم التحريك: تنزلق القطعة حفرة واحدة إلى الأعلى أو الأسفل أو اليسار أو اليمين.</string>
+    <string name="rule_capture">ثلاث قطع في صف، ثلاث بالضبط: تأخذ قطعة من الطرف الآخر.</string>
+    <string name="rule_end">من بقيت له قطعتان أو لم تبقَ له نقلة خسر. ستون نقلة بلا أخذ: تعادل.</string>
+    <string name="rule_goal">هذا اللغز: %1$s</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">إعادة اللعبة من البداية</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Issue -->
+    <string name="seed_line">اللعبة رقم %1$s</string>
+    <string name="lost_title">الفوز في هذه اللعبة لـ%1$s</string>
+    <string name="lost_puzzle">لم يُحلّ اللغز</string>
+    <string name="draw_title">تعادل</string>
+    <string name="lost_replay">إعادة اللعبة نفسها</string>
+    <string name="win_title_0">ثلاث في صف!</string>
+    <string name="win_title_1">لعب رائع!</string>
+    <string name="win_title_2">أرفع لك القبعة!</string>
+    <string name="win_title_3">قوي جدًا!</string>
+    <string name="win_title_4">لا يُقهر!</string>
+    <string name="win_title_5">يا لها من لعبة!</string>
+    <string name="win_title_6">سيّد اللوحة!</string>
+    <string name="win_title_7">بطل!</string>
+    <string name="win_praise_puzzle">حُلّ اللغز، وعدد النقلات: %1$d، بلا تلميح ولا تراجع.</string>
+    <string name="win_praise_puzzle_one">حُلّ اللغز بنقلة واحدة، بلا تلميح.</string>
+    <string name="win_praise_help">حُلّ اللغز، وعدد النقلات: %1$d، مع قليل من المساعدة.</string>
+    <string name="win_praise_match">قطع ناجية: %1$d، وقطع مأخوذة: %2$d.</string>
+    <string name="win_continue">متابعة</string>
+    <string name="win_new_game">لعبة جديدة</string>
+    <string name="win_duo">أحسنت يا لاعب %1$d! قطع ناجية: %2$d.</string>
+    <string name="win_chest_open">فُتح صندوق مرحلة «%1$s»: لوحة جديدة!</string>
+    <string name="win_unlock">في التحدي القادم: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">لاعبان على الهاتف نفسه: من في الأسفل يلعب بالقطع المستديرة، ومن في الأعلى بالقطع المربعة.</string>
+    <string name="setup_opponent">خصمك</string>
+    <string name="setup_starter">من يبدأ</string>
+    <string name="setup_starter_me">أنا</string>
+    <string name="setup_starter_them">الخصم</string>
+    <string name="setup_starter_draw">قرعة</string>
+    <string name="setup_starter_duo_me">اللاعب 1</string>
+    <string name="setup_starter_duo_them">اللاعب 2</string>
+    <string name="setup_play">العب</string>
+    <string name="setup_resume">متابعة اللعبة الجارية</string>
+    <string name="setup_score">الألعاب الحرّة: فزت بـ%1$d من %2$d</string>
+    <string name="setup_beaten">عدد انتصاراتك: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">ضع قطعك الاثنتي عشرة بالتناوب، دون أن تصفّ ثلاثًا أبدًا.</string>
+    <string name="how_2">ثم حرّك قطعة حفرة واحدة، بلا أقطار: اسحب بإصبعك، أو المس القطعة ثم الحفرة.</string>
+    <string name="how_3">صُفّ ثلاث قطع بالضبط: تأخذ قطعة من خصمك. من بقيت له قطعتان خسر.</string>
+    <string name="how_4">لكل لعبة رقمها: الرقم نفسه يعطي اللعبة نفسها تمامًا.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">الدفتر</string>
+    <string name="album_progress">%1$d / %2$d من التحديات</string>
+    <string name="album_locked">يُفتح في التحدي %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم ينتظرك</string>
+    <string name="album_boards">اللوحات</string>
+    <string name="album_boards_text">كل صندوق يفتح لوحة جديدة. المس اللوحة التي تريدها.</string>
+    <string name="album_board">اللوحة رقم %1$d</string>
+    <string name="album_board_locked">اللوحة رقم %1$d، ما زالت مقفلة</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">%1$d تحدٍّ فزت به بعد البطولة</item>
+        <item quantity="one">تحدٍّ واحد فزت به بعد البطولة</item>
+        <item quantity="two">تحدّيان فزت بهما بعد البطولة</item>
+        <item quantity="few">%1$d تحديات فزت بها بعد البطولة</item>
+        <item quantity="many">%1$d تحديًا فزت به بعد البطولة</item>
+        <item quantity="other">%1$d تحدٍّ فزت به بعد البطولة</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">چیلنج %1$d جاری رکھیں</string>
+    <string name="home_daily_locked">%1$d چیلنجوں کے بعد آج کا چیلنج</string>
+    <string name="home_daily_done">آج کا چیلنج جیت لیا</string>
+    <string name="upcoming">جلد آ رہا ہے: %1$s (چیلنج %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d چیلنج بعد صندوق</item>
+        <item quantity="other">%1$d چیلنج بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">آنگن</string>
+    <string name="stage_1">بازار</string>
+    <string name="stage_2">دریا کنارے</string>
+    <string name="stage_3">محلے کا چوک</string>
+    <string name="stage_4">خشک موسم</string>
+    <string name="stage_5">بڑا ٹورنامنٹ</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">دو چالوں والی پہیلیاں</string>
+    <string name="feature_two_moves_text">مارنے کے لیے دو چالیں: پہلے قطار تیار کریں، پھر اسے پورا کریں۔</string>
+    <string name="feature_awa">آوا</string>
+    <string name="feature_awa_text">آوا سامنے بیٹھتی ہے: موقع ملتے ہی گوٹی مارتی ہے۔</string>
+    <string name="feature_finish">بازی کا انجام</string>
+    <string name="feature_finish_text">بازی جیتیں: دوسرے کے پاس بس دو گوٹیاں چھوڑیں، یا اس کی کوئی چال نہ بچے۔</string>
+    <string name="feature_seydou">سیدو چچا</string>
+    <string name="feature_seydou_text">سیدو چچا دو چالیں آگے دیکھتے ہیں اور آپ کے خطرے ٹال دیتے ہیں۔</string>
+    <string name="feature_three_moves">تین چالوں والی پہیلیاں</string>
+    <string name="feature_three_moves_text">ختم کرنے کے لیے تین چالیں، ایسے دفاع کے سامنے جو کوئی غلطی معاف نہیں کرتا۔</string>
+    <string name="feature_mariama">مریاما اماں</string>
+    <string name="feature_mariama_text">ٹورنامنٹ کا فائنل، محلے کی چیمپئن کے سامنے۔</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">چیلنج %1$d</string>
+    <string name="game_daily">آج کا چیلنج</string>
+    <string name="game_free">کھلی بازی</string>
+    <string name="game_duo">دو کھلاڑی</string>
+    <string name="game_hard">کڑا چیلنج</string>
+    <string name="game_beyond">ٹورنامنٹ سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_vs">مقابلہ: %1$s</string>
+    <string name="goal_capture">ایک گوٹی ماریں · %1$d چالیں</string>
+    <string name="goal_capture_one">ایک گوٹی ماریں · 1 چال</string>
+    <string name="goal_win">بازی جیتیں · %1$d چالیں</string>
+    <string name="goal_win_one">بازی جیتیں · 1 چال</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_restart">دوبارہ شروع</string>
+
+    <!-- Plateau -->
+    <string name="board_label">دارا کی بساط، 6 گڑھوں والی 5 قطاریں</string>
+    <string name="cell_label">قطار %1$d، کالم %2$d: %3$s</string>
+    <string name="cell_empty">خالی گڑھا</string>
+    <string name="cell_mine">%1$s، گول گوٹی</string>
+    <string name="cell_theirs">%1$s، چوکور گوٹی</string>
+    <string name="cell_target">یہاں جا سکتے ہیں</string>
+    <string name="cell_forbidden">منع ہے: تین ایک قطار میں</string>
+    <string name="cell_selected">چنی ہوئی</string>
+    <string name="cell_prey">ماری جا سکتی ہے</string>
+    <string name="player_name">کھلاڑی %1$d</string>
+    <string name="camp_me">آپ</string>
+    <string name="reserve_label">%1$s: رکھنی باقی %2$d، مری %3$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">عیسیٰ</string>
+    <string name="opponent_awa">آوا</string>
+    <string name="opponent_seydou">سیدو چچا</string>
+    <string name="opponent_mariama">مریاما اماں</string>
+    <string name="opponent_issa_text">وہ سیکھ رہا ہے: اپنی گوٹیاں کچھ بے ترتیبی سے کھسکاتا ہے۔</string>
+    <string name="opponent_awa_text">وہ موقع ملتے ہی گوٹی مارتی ہے، آگے زیادہ نہیں دیکھتی۔</string>
+    <string name="opponent_seydou_text">وہ دو چالیں آگے دیکھتے ہیں اور آپ کے خطرے ٹال دیتے ہیں۔</string>
+    <string name="opponent_mariama_text">محلے کی چیمپئن: ایک ساتھ دو قطاریں تیار کرتی ہیں۔</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">آپ کی باری: کسی خالی گڑھے میں گوٹی رکھیں</string>
+    <string name="status_move">آپ کی باری: گوٹی کو ایک گڑھا کھسکائیں، ترچھا نہیں</string>
+    <string name="status_targets">وہ گڑھا چھوئیں جہاں گوٹی جائے گی (سبز نقطے)</string>
+    <string name="status_capture">تین ایک قطار میں! مارنے والی گوٹی چھوئیں</string>
+    <string name="status_thinking">%1$s سوچ رہے ہیں…</string>
+    <string name="status_turn_of">%1$s کی باری</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">بازی ختم ہو گئی</string>
+    <string name="refused_not_your_turn">اپنی باری کا انتظار کریں</string>
+    <string name="refused_must_place">ابھی گوٹیاں رکھنی باقی ہیں: کوئی خالی گڑھا چھوئیں</string>
+    <string name="refused_occupied">یہ گڑھا پہلے سے بھرا ہے</string>
+    <string name="refused_three_at_placement">رکھتے وقت کبھی تین ایک قطار میں نہیں ہوتیں</string>
+    <string name="refused_not_yours">اپنی کوئی گوٹی چنیں</string>
+    <string name="refused_not_adjacent">ایک وقت میں ایک ہی گڑھا، ترچھا نہیں</string>
+    <string name="refused_stuck">یہ گوٹی پھنسی ہوئی ہے: کوئی اور چنیں</string>
+    <string name="refused_capture_required">آپ نے تین ایک قطار میں کر دیں: ایک گوٹی ماریں</string>
+    <string name="refused_bad_capture">دوسرے فریق کی گوٹی ماریں</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">اپنی گوٹی کھسکا کر تین ایک قطار میں کریں: آپ سامنے والے کی ایک گوٹی ماریں گے۔</string>
+    <string name="lesson_exactly_three">صرف تین، چار نہیں: وہ گوٹی چنیں جو تین کی قطار پوری کرے۔</string>
+    <string name="lesson_placement">رکھتے وقت تین ایک قطار میں کرنا منع ہے۔ دو قطاریں تیار کرنے کے لیے رکھیں۔</string>
+    <string name="lesson_full_game">اصل بازی: اپنی بارہ گوٹیاں رکھیں، پھر انہیں چلائیں۔</string>
+    <string name="lesson_two_moves">دو چالیں: اپنی قطار تیار کریں، دوسرا سب کچھ نہیں روک پائے گا۔</string>
+    <string name="lesson_finish">دو گوٹیاں بچیں تو ہار: بازی پوری کریں۔</string>
+    <string name="lesson_three_moves">تین چالیں: ایک ساتھ دو قطاروں کا خطرہ بنائیں۔</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">یہ گوٹی ابھی تین کی قطار پوری کرتی ہے: ماریں۔</string>
+    <string name="hint_block">دوسرا یہاں تین ایک قطار میں کرنے والا ہے: یہ گڑھا بھر دیں۔</string>
+    <string name="hint_fork">یہاں آپ ایک ساتھ دو قطاروں کا خطرہ بناتے ہیں: دونوں کو روکا نہیں جا سکتا۔</string>
+    <string name="hint_prepare">یہاں بڑھیں: اگلی چال میں آپ کی تین کی قطار تیار ہوگی۔</string>
+    <string name="hint_place_build">یہاں رکھیں: آپ کی دو گوٹیاں ساتھ ساتھ ایک قطار تیار کرتی ہیں۔</string>
+    <string name="hint_place_deny">یہاں رکھیں: دوسرا جو قطار بنا رہا ہے، وہ ٹوٹ جائے گی۔</string>
+    <string name="hint_wait">کوئی جلدی نہیں: یہ چال آپ کی گوٹیوں کو ساتھ اور چلنے کے قابل رکھتی ہے۔</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">چار ایک قطار میں نہیں گنی جاتیں: ٹھیک تین ہونی چاہییں۔</string>
+    <string name="tip_two_threats">ایک ساتھ دو خطرے ہوں تو ایک ہی رکتا ہے: دو قطاریں تیار کریں۔</string>
+    <string name="tip_missed">ایک قطار پوری کی جا سکتی تھی: وہ گوٹی ڈھونڈیں جو تین پوری کرے۔</string>
+    <string name="tip_lost_pieces">دو گوٹیاں بچیں تو ہار: دوسرے کی قطاروں پر نظر رکھیں۔</string>
+    <string name="tip_blocked">کوئی چال نہ بچے تو ہار: اپنی گوٹیوں کے آس پاس خالی گڑھے رکھیں۔</string>
+    <string name="tip_draw">بغیر مارے ساٹھ چالیں: بازی برابر۔ ہمت کر کے قطار کھولیں۔</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">بازی محفوظ ہے: واپس آنے پر سب ویسا ہی ملے گا۔</string>
+    <string name="pause_rules">دارا کے اصول</string>
+    <string name="rule_place">رکھنا: باری باری، کسی خالی گڑھے میں ایک گوٹی، کبھی تین ایک قطار میں نہیں۔</string>
+    <string name="rule_move">پھر چلنا: گوٹی ایک گڑھا اوپر، نیچے، بائیں یا دائیں کھسکتی ہے۔</string>
+    <string name="rule_capture">تین گوٹیاں ایک قطار میں، ٹھیک تین: آپ دوسرے فریق کی ایک گوٹی مارتے ہیں۔</string>
+    <string name="rule_end">دو گوٹیاں بچیں یا کوئی چال نہ بچے تو ہار۔ بغیر مارے ساٹھ چالیں: بازی برابر۔</string>
+    <string name="rule_goal">یہ پہیلی: %1$s</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">بازی دوبارہ شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Issue -->
+    <string name="seed_line">بازی نمبر %1$s</string>
+    <string name="lost_title">یہ بازی %1$s نے جیتی</string>
+    <string name="lost_puzzle">پہیلی حل نہیں ہوئی</string>
+    <string name="draw_title">بازی برابر</string>
+    <string name="lost_replay">یہی بازی دوبارہ کھیلیں</string>
+    <string name="win_title_0">تین ایک قطار میں!</string>
+    <string name="win_title_1">بہت خوب کھیلے!</string>
+    <string name="win_title_2">واہ، کمال!</string>
+    <string name="win_title_3">زبردست!</string>
+    <string name="win_title_4">کوئی مقابلہ نہیں!</string>
+    <string name="win_title_5">کیا بازی تھی!</string>
+    <string name="win_title_6">بساط کے استاد!</string>
+    <string name="win_title_7">چیمپئن!</string>
+    <string name="win_praise_puzzle">%1$d چالوں میں حل، بغیر اشارے اور بغیر چال واپس لیے۔</string>
+    <string name="win_praise_puzzle_one">ایک ہی چال میں حل، بغیر اشارے کے۔</string>
+    <string name="win_praise_help">%1$d چالوں میں حل، تھوڑی سی مدد کے ساتھ۔</string>
+    <string name="win_praise_match">بچی گوٹیاں: %1$d، ماریں: %2$d۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+    <string name="win_new_game">نئی بازی</string>
+    <string name="win_duo">شاباش، کھلاڑی %1$d! بچی گوٹیاں: %2$d۔</string>
+    <string name="win_chest_open">“%1$s” کا صندوق کھل گیا: نئی بساط!</string>
+    <string name="win_unlock">اگلے چیلنج میں: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">ایک ہی فون پر دو کھلاڑی: نیچے والا گول گوٹیوں سے کھیلتا ہے، اوپر والا چوکور گوٹیوں سے۔</string>
+    <string name="setup_opponent">آپ کا حریف</string>
+    <string name="setup_starter">کون شروع کرے</string>
+    <string name="setup_starter_me">میں</string>
+    <string name="setup_starter_them">دوسرا</string>
+    <string name="setup_starter_draw">ٹاس</string>
+    <string name="setup_starter_duo_me">کھلاڑی 1</string>
+    <string name="setup_starter_duo_them">کھلاڑی 2</string>
+    <string name="setup_play">کھیلیں</string>
+    <string name="setup_resume">جاری بازی دوبارہ شروع کریں</string>
+    <string name="setup_score">کھلی بازیاں: %2$d میں سے %1$d جیتیں</string>
+    <string name="setup_beaten">آپ کی جیت: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">باری باری اپنی بارہ گوٹیاں رکھیں، کبھی تین ایک قطار میں نہ کریں۔</string>
+    <string name="how_2">پھر گوٹی کو ایک گڑھا کھسکائیں، ترچھا نہیں: انگلی سے سرکائیں، یا گوٹی چھو کر پھر گڑھا چھوئیں۔</string>
+    <string name="how_3">ٹھیک تین گوٹیاں ایک قطار میں کریں: آپ سامنے والے کی ایک گوٹی مارتے ہیں۔ دو گوٹیاں بچیں تو ہار۔</string>
+    <string name="how_4">ہر بازی کا اپنا نمبر ہوتا ہے: وہی نمبر بالکل وہی بازی دوبارہ دیتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ جانیں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹا دیں</string>
+    <string name="settings_reset_confirm">سب کچھ مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">ڈائری</string>
+    <string name="album_progress">%1$d / %2$d چیلنج</string>
+    <string name="album_locked">چیلنج %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنا باقی</string>
+    <string name="album_boards">بساطیں</string>
+    <string name="album_boards_text">ہر صندوق ایک نئی بساط کھولتا ہے۔ جو پسند ہو، اسے چھوئیں۔</string>
+    <string name="album_board">بساط نمبر %1$d</string>
+    <string name="album_board_locked">بساط نمبر %1$d، ابھی بند</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">بہترین سلسلہ: %1$d دن</item>
+        <item quantity="other">بہترین سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">ٹورنامنٹ سے آگے %1$d چیلنج جیتا</item>
+        <item quantity="other">ٹورنامنٹ سے آگے %1$d چیلنج جیتے</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>
