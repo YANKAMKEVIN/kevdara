@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续挑战 %1$d</string>
+    <string name="home_daily_locked">完成 %1$d 个挑战后开启每日挑战</string>
+    <string name="home_daily_done">今日挑战已获胜</string>
+    <string name="upcoming">即将解锁：%1$s（挑战 %2$d）</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 个挑战开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">院子里</string>
+    <string name="stage_1">集市</string>
+    <string name="stage_2">河边</string>
+    <string name="stage_3">街区广场</string>
+    <string name="stage_4">旱季</string>
+    <string name="stage_5">大赛</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">两步题</string>
+    <string name="feature_two_moves_text">两步吃子：先做好一条线，再把它连上。</string>
+    <string name="feature_awa">阿娃</string>
+    <string name="feature_awa_text">阿娃坐在你对面：一有机会她就吃子。</string>
+    <string name="feature_finish">残局</string>
+    <string name="feature_finish_text">赢下整盘：让对方只剩两颗子，或者无路可走。</string>
+    <string name="feature_seydou">塞杜叔叔</string>
+    <string name="feature_seydou_text">塞杜叔叔能看两步棋，会化解你的威胁。</string>
+    <string name="feature_three_moves">三步题</string>
+    <string name="feature_three_moves_text">三步制胜，面对的是滴水不漏的防守。</string>
+    <string name="feature_mariama">玛丽亚玛妈妈</string>
+    <string name="feature_mariama_text">大赛决赛，对手是街区冠军。</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">挑战 %1$d</string>
+    <string name="game_daily">每日挑战</string>
+    <string name="game_free">自由对局</string>
+    <string name="game_duo">双人</string>
+    <string name="game_hard">高难挑战</string>
+    <string name="game_beyond">大赛之后</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_vs">对手：%1$s</string>
+    <string name="goal_capture">吃一颗子 · %1$d 步</string>
+    <string name="goal_capture_one">吃一颗子 · 1 步</string>
+    <string name="goal_win">赢下整盘 · %1$d 步</string>
+    <string name="goal_win_one">赢下整盘 · 1 步</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">提示</string>
+    <string name="tool_undo">悔棋</string>
+    <string name="tool_restart">重新开始</string>
+
+    <!-- Plateau -->
+    <string name="board_label">达拉棋盘，5 行，每行 6 个坑</string>
+    <string name="cell_label">第 %1$d 行，第 %2$d 列：%3$s</string>
+    <string name="cell_empty">空坑</string>
+    <string name="cell_mine">%1$s，圆形棋子</string>
+    <string name="cell_theirs">%1$s，方形棋子</string>
+    <string name="cell_target">可以走到这里</string>
+    <string name="cell_forbidden">不行：会连成三个</string>
+    <string name="cell_selected">已选中</string>
+    <string name="cell_prey">可以吃</string>
+    <string name="player_name">玩家 %1$d</string>
+    <string name="camp_me">你</string>
+    <string name="reserve_label">%1$s：还剩 %2$d 颗要放，被吃 %3$d 颗</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">伊萨</string>
+    <string name="opponent_awa">阿娃</string>
+    <string name="opponent_seydou">塞杜叔叔</string>
+    <string name="opponent_mariama">玛丽亚玛妈妈</string>
+    <string name="opponent_issa_text">他还在学：走子有点随意。</string>
+    <string name="opponent_awa_text">她一有机会就吃子，不怎么往远处看。</string>
+    <string name="opponent_seydou_text">他能看两步棋，会化解你的威胁。</string>
+    <string name="opponent_mariama_text">街区冠军：她能同时布置两条线。</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">轮到你：在空坑里放一颗子</string>
+    <string name="status_move">轮到你：把一颗子移动一格，不能斜走</string>
+    <string name="status_targets">点要去的那个坑（绿点）</string>
+    <string name="status_capture">连成三个！点要吃掉的子</string>
+    <string name="status_thinking">%1$s 正在思考…</string>
+    <string name="status_turn_of">轮到 %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">这盘棋已结束</string>
+    <string name="refused_not_your_turn">还没轮到你</string>
+    <string name="refused_must_place">还有子没放完：点一个空坑</string>
+    <string name="refused_occupied">这个坑已经有子了</string>
+    <string name="refused_three_at_placement">放子阶段，绝不能连成三个</string>
+    <string name="refused_not_yours">选你自己的子</string>
+    <string name="refused_not_adjacent">一次只走一格，不能斜走</string>
+    <string name="refused_stuck">这颗子被堵住了：换一颗</string>
+    <string name="refused_capture_required">你连成了三个：吃一颗子</string>
+    <string name="refused_bad_capture">要吃对方的子</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">移动你的子连成三个：就能吃掉对面一颗子。</string>
+    <string name="lesson_exactly_three">只能三个，不能四个：选那颗能连成三个的子。</string>
+    <string name="lesson_placement">放子阶段不能连成三个。放子时为两条线做准备。</string>
+    <string name="lesson_full_game">真正的对局：先放下你的十二颗子，再移动它们。</string>
+    <string name="lesson_two_moves">两步：先做好你的线，对方挡不住所有的。</string>
+    <string name="lesson_finish">只剩两颗子就输了：把这盘棋下完。</string>
+    <string name="lesson_three_moves">三步：同时威胁两条线。</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">这颗子马上就能连成三个：吃吧。</string>
+    <string name="hint_block">对方要在这里连成三个：堵住这个坑。</string>
+    <string name="hint_fork">在这里你同时威胁两条线：对方挡不住两条。</string>
+    <string name="hint_prepare">走到这里：下一步你的三连就准备好了。</string>
+    <string name="hint_place_build">放在这里：你的两颗子并排，为一条线做准备。</string>
+    <string name="hint_place_deny">放在这里：打断对方正在布置的线。</string>
+    <string name="hint_wait">不着急：这步让你的子保持集中又灵活。</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">四个连成一线不算：必须正好三个。</string>
+    <string name="tip_two_threats">两个威胁同时出现，只能挡一个：要布置两条线。</string>
+    <string name="tip_missed">刚才有一条线可以连上：找能凑成三个的那颗子。</string>
+    <string name="tip_lost_pieces">只剩两颗子就输了：注意对方的线。</string>
+    <string name="tip_blocked">无路可走就输了：在你的子周围留些空坑。</string>
+    <string name="tip_draw">六十步没有吃子：和棋。大胆去开一条线吧。</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">对局已保存：回来时一切照旧。</string>
+    <string name="pause_rules">达拉棋规则</string>
+    <string name="rule_place">放子：轮流把一颗子放进空坑，绝不能连成三个。</string>
+    <string name="rule_move">然后走子：一颗子向上、下、左、右移动一格。</string>
+    <string name="rule_capture">三颗子连成一线，正好三个：吃掉对方一颗子。</string>
+    <string name="rule_end">只剩两颗子或无路可走就输了。六十步没有吃子：和棋。</string>
+    <string name="rule_goal">本题：%1$s</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始这盘棋</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Issue -->
+    <string name="seed_line">对局编号 %1$s</string>
+    <string name="lost_title">%1$s 赢下了这盘棋</string>
+    <string name="lost_puzzle">这道题还没解出来</string>
+    <string name="draw_title">和棋</string>
+    <string name="lost_replay">重下同一盘</string>
+    <string name="win_title_0">连成三个！</string>
+    <string name="win_title_1">下得好！</string>
+    <string name="win_title_2">佩服！</string>
+    <string name="win_title_3">太厉害了！</string>
+    <string name="win_title_4">无人能敌！</string>
+    <string name="win_title_5">精彩对局！</string>
+    <string name="win_title_6">棋盘老大！</string>
+    <string name="win_title_7">冠军！</string>
+    <string name="win_praise_puzzle">%1$d 步解出，没用提示也没悔棋。</string>
+    <string name="win_praise_puzzle_one">一步解出，没用提示。</string>
+    <string name="win_praise_help">%1$d 步解出，靠了一点小帮助。</string>
+    <string name="win_praise_match">保住 %1$d 颗子，吃掉 %2$d 颗。</string>
+    <string name="win_continue">继续</string>
+    <string name="win_new_game">新对局</string>
+    <string name="win_duo">玩家 %1$d，干得好！保住了 %2$d 颗子。</string>
+    <string name="win_chest_open">“%1$s”的宝箱打开了：一块新棋盘！</string>
+    <string name="win_unlock">下一个挑战：%1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">两人共用一部手机：下方的人执圆形棋子，上方的人执方形棋子。</string>
+    <string name="setup_opponent">你的对手</string>
+    <string name="setup_starter">谁先走</string>
+    <string name="setup_starter_me">我</string>
+    <string name="setup_starter_them">对方</string>
+    <string name="setup_starter_draw">抽签</string>
+    <string name="setup_starter_duo_me">玩家 1</string>
+    <string name="setup_starter_duo_them">玩家 2</string>
+    <string name="setup_play">开始</string>
+    <string name="setup_resume">继续当前对局</string>
+    <string name="setup_score">自由对局：%2$d 场中赢了 %1$d 场</string>
+    <string name="setup_beaten">已战胜 %1$d 次</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">轮流放下你的十二颗子，绝不能连成三个。</string>
+    <string name="how_2">然后把一颗子移动一格，不能斜走：用手指滑动，或先点子再点坑。</string>
+    <string name="how_3">正好三颗子连成一线：吃掉对面一颗子。只剩两颗子就输了。</string>
+    <string name="how_4">每盘棋都有编号：同一个编号会给出完全相同的对局。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、不用等待、不用注册。一切都能离线玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即可全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">手账</string>
+    <string name="album_progress">%1$d / %2$d 个挑战</string>
+    <string name="album_locked">挑战 %1$d 时开启</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得的印章</string>
+    <string name="album_boards">棋盘</string>
+    <string name="album_boards_text">每个宝箱都会解锁一块新棋盘。点你喜欢的那块。</string>
+    <string name="album_board">棋盘 %1$d 号</string>
+    <string name="album_board_locked">棋盘 %1$d 号，尚未解锁</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最佳连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">大赛之后赢了 %1$d 个挑战</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

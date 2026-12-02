@@ -10,7 +10,7 @@ import dev.kevin.kevdara.ui.theme.DaraColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
 object DaraIcons {
-    val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
+    val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6", mirrored = true) }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
     val Hint: ImageVector by lazy {
         stroke("indice", "M9 18h6", "M10 21h4", "M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.5A6 6 0 0012 3z")
@@ -93,8 +93,9 @@ object DaraIcons {
     private fun stroke(
         name: String,
         vararg paths: String,
+        mirrored: Boolean = false,
     ): ImageVector {
-        val b = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+        val b = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = mirrored)
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),

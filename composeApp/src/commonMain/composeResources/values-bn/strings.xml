@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">চ্যালেঞ্জ %1$d চালিয়ে যান</string>
+    <string name="home_daily_locked">%1$dটি চ্যালেঞ্জের পর আজকের চ্যালেঞ্জ</string>
+    <string name="home_daily_done">আজকের চ্যালেঞ্জ জেতা হয়েছে</string>
+    <string name="upcoming">শিগগিরই: %1$s (চ্যালেঞ্জ %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">উঠোন</string>
+    <string name="stage_1">হাট</string>
+    <string name="stage_2">নদীর ধারে</string>
+    <string name="stage_3">পাড়ার চত্বর</string>
+    <string name="stage_4">শুকনো মৌসুম</string>
+    <string name="stage_5">বড় টুর্নামেন্ট</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">দুই চালের ধাঁধা</string>
+    <string name="feature_two_moves_text">খেতে দুই চাল: আগে সারি তৈরি করুন, তারপর সেটা পূর্ণ করুন।</string>
+    <string name="feature_awa">আওয়া</string>
+    <string name="feature_awa_text">আওয়া উল্টো দিকে বসে: সুযোগ পেলেই ঘুঁটি খায়।</string>
+    <string name="feature_finish">খেলার শেষ পর্ব</string>
+    <string name="feature_finish_text">খেলা জিতুন: অন্যজনকে দুটো ঘুঁটি নিয়ে, অথবা চালহীন অবস্থায় ফেলুন।</string>
+    <string name="feature_seydou">সেইদু চাচা</string>
+    <string name="feature_seydou_text">সেইদু চাচা দুই চাল আগে দেখেন আর আপনার হুমকি ঠেকান।</string>
+    <string name="feature_three_moves">তিন চালের ধাঁধা</string>
+    <string name="feature_three_moves_text">শেষ করতে তিন চাল, এমন রক্ষণের বিরুদ্ধে যা কিছুই ক্ষমা করে না।</string>
+    <string name="feature_mariama">মারিয়ামা খালা</string>
+    <string name="feature_mariama_text">টুর্নামেন্টের ফাইনাল, পাড়ার চ্যাম্পিয়নের বিরুদ্ধে।</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">চ্যালেঞ্জ %1$d</string>
+    <string name="game_daily">আজকের চ্যালেঞ্জ</string>
+    <string name="game_free">মুক্ত খেলা</string>
+    <string name="game_duo">দুজনে</string>
+    <string name="game_hard">কঠিন চ্যালেঞ্জ</string>
+    <string name="game_beyond">টুর্নামেন্টের পরে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_vs">প্রতিপক্ষ: %1$s</string>
+    <string name="goal_capture">একটা ঘুঁটি খান · %1$d চাল</string>
+    <string name="goal_capture_one">একটা ঘুঁটি খান · ১ চাল</string>
+    <string name="goal_win">খেলা জিতুন · %1$d চাল</string>
+    <string name="goal_win_one">খেলা জিতুন · ১ চাল</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_undo">ফিরিয়ে নিন</string>
+    <string name="tool_restart">আবার শুরু</string>
+
+    <!-- Plateau -->
+    <string name="board_label">দারার ছক, ৬টি গর্তের ৫টি সারি</string>
+    <string name="cell_label">সারি %1$d, কলাম %2$d: %3$s</string>
+    <string name="cell_empty">খালি গর্ত</string>
+    <string name="cell_mine">%1$s, গোল ঘুঁটি</string>
+    <string name="cell_theirs">%1$s, চৌকো ঘুঁটি</string>
+    <string name="cell_target">এখানে যাওয়া যায়</string>
+    <string name="cell_forbidden">নিষেধ: তিনটি এক সারিতে</string>
+    <string name="cell_selected">বাছাই করা</string>
+    <string name="cell_prey">খাওয়া যায়</string>
+    <string name="player_name">খেলোয়াড় %1$d</string>
+    <string name="camp_me">আপনি</string>
+    <string name="reserve_label">%1$s: বসানো বাকি %2$d, খাওয়া গেছে %3$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">ঈসা</string>
+    <string name="opponent_awa">আওয়া</string>
+    <string name="opponent_seydou">সেইদু চাচা</string>
+    <string name="opponent_mariama">মারিয়ামা খালা</string>
+    <string name="opponent_issa_text">সে শিখছে: ঘুঁটিগুলো একটু এলোমেলো ঠেলে।</string>
+    <string name="opponent_awa_text">সে সুযোগ পেলেই ঘুঁটি খায়, বেশি দূর ভাবে না।</string>
+    <string name="opponent_seydou_text">তিনি দুই চাল আগে দেখেন আর আপনার হুমকি ঠেকান।</string>
+    <string name="opponent_mariama_text">পাড়ার চ্যাম্পিয়ন: একসঙ্গে দুটো সারি তৈরি করেন।</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">আপনার পালা: একটা খালি গর্তে ঘুঁটি বসান</string>
+    <string name="status_move">আপনার পালা: একটা ঘুঁটি এক গর্ত সরান, কোনাকুনি নয়</string>
+    <string name="status_targets">যে গর্তে যাবে সেটা ছুঁয়ে দিন (সবুজ বিন্দু)</string>
+    <string name="status_capture">তিনটি এক সারিতে! যে ঘুঁটি খাবেন সেটা ছুঁয়ে দিন</string>
+    <string name="status_thinking">%1$s ভাবছে…</string>
+    <string name="status_turn_of">%1$s-এর পালা</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">খেলা শেষ</string>
+    <string name="refused_not_your_turn">আপনার পালার অপেক্ষা করুন</string>
+    <string name="refused_must_place">এখনো ঘুঁটি বসানো বাকি: একটা খালি গর্ত ছুঁয়ে দিন</string>
+    <string name="refused_occupied">এই গর্তে আগে থেকেই ঘুঁটি আছে</string>
+    <string name="refused_three_at_placement">বসানোর সময় কখনো তিনটি এক সারিতে নয়</string>
+    <string name="refused_not_yours">আপনার নিজের একটা ঘুঁটি বেছে নিন</string>
+    <string name="refused_not_adjacent">একবারে এক গর্ত, কোনাকুনি নয়</string>
+    <string name="refused_stuck">এই ঘুঁটি আটকে আছে: অন্য একটা বেছে নিন</string>
+    <string name="refused_capture_required">আপনি তিনটি এক সারিতে এনেছেন: একটা ঘুঁটি খান</string>
+    <string name="refused_bad_capture">অন্য পক্ষের ঘুঁটি খান</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">ঘুঁটি সরিয়ে তিনটি এক সারিতে আনুন: উল্টো দিকের একটা ঘুঁটি খাবেন।</string>
+    <string name="lesson_exactly_three">শুধু তিনটি, চারটি নয়: যে ঘুঁটি তিনের সারি পূর্ণ করে সেটা বেছে নিন।</string>
+    <string name="lesson_placement">বসানোর সময় তিনটি এক সারিতে আনা নিষেধ। দুটো সারির প্রস্তুতি নিয়ে বসান।</string>
+    <string name="lesson_full_game">আসল খেলা: আপনার বারোটি ঘুঁটি বসান, তারপর সেগুলো চালান।</string>
+    <string name="lesson_two_moves">দুই চাল: নিজের সারি তৈরি করুন, অন্যজন সব ঠেকাতে পারবে না।</string>
+    <string name="lesson_finish">দুটো ঘুঁটি থাকলে হার: খেলাটা শেষ করুন।</string>
+    <string name="lesson_three_moves">তিন চাল: একসঙ্গে দুটো সারির হুমকি দিন।</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">এই ঘুঁটি এখনই তিনের সারি পূর্ণ করে: খান।</string>
+    <string name="hint_block">অন্যজন এখানে তিনটি এক সারিতে আনতে চলেছে: গর্তটা বন্ধ করুন।</string>
+    <string name="hint_fork">এখানে আপনি একসঙ্গে দুটো সারির হুমকি দেন: দুটোই ঠেকানো যায় না।</string>
+    <string name="hint_prepare">এখানে এগোন: পরের চালে আপনার তিনের সারি তৈরি হবে।</string>
+    <string name="hint_place_build">এখানে বসান: পাশাপাশি আপনার দুটো ঘুঁটি একটা সারি তৈরি করে।</string>
+    <string name="hint_place_deny">এখানে বসান: অন্যজনের তৈরি হতে থাকা সারি ভেঙে যাবে।</string>
+    <string name="hint_wait">তাড়া নেই: এই চাল আপনার ঘুঁটিগুলোকে একসঙ্গে আর চলনক্ষম রাখে।</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">চারটি এক সারিতে গোনা হয় না: ঠিক তিনটি হতে হবে।</string>
+    <string name="tip_two_threats">একসঙ্গে দুটো হুমকি এলে একটাই ঠেকানো যায়: দুটো সারি তৈরি করুন।</string>
+    <string name="tip_missed">একটা সারি পূর্ণ করা যেত: যে ঘুঁটি তিনটি পূর্ণ করে সেটা খুঁজুন।</string>
+    <string name="tip_lost_pieces">দুটো ঘুঁটি থাকলে হার: অন্যজনের সারির দিকে নজর রাখুন।</string>
+    <string name="tip_blocked">কোনো চাল না থাকলে হার: ঘুঁটির চারপাশে খালি গর্ত রাখুন।</string>
+    <string name="tip_draw">না খেয়ে ষাট চাল: খেলা ড্র। সাহস করে একটা সারি খুলুন।</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">খেলা সংরক্ষিত: ফিরে এসে ঠিক যেমন ছিল তেমনই পাবেন।</string>
+    <string name="pause_rules">দারার নিয়ম</string>
+    <string name="rule_place">বসানো: পালা করে, একটা খালি গর্তে একটা ঘুঁটি, কখনো তিনটি এক সারিতে নয়।</string>
+    <string name="rule_move">তারপর চালানো: একটা ঘুঁটি এক গর্ত ওপরে, নিচে, বাঁয়ে বা ডানে সরে।</string>
+    <string name="rule_capture">তিনটি ঘুঁটি এক সারিতে, ঠিক তিনটি: আপনি অন্য পক্ষের একটা ঘুঁটি খান।</string>
+    <string name="rule_end">দুটো ঘুঁটি থাকলে বা কোনো চাল না থাকলে হার। না খেয়ে ষাট চাল: খেলা ড্র।</string>
+    <string name="rule_goal">এই ধাঁধা: %1$s</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">খেলা আবার শুরু করুন</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Issue -->
+    <string name="seed_line">খেলা নং %1$s</string>
+    <string name="lost_title">এই খেলা জিতল %1$s</string>
+    <string name="lost_puzzle">ধাঁধার সমাধান হয়নি</string>
+    <string name="draw_title">খেলা ড্র</string>
+    <string name="lost_replay">একই খেলা আবার খেলুন</string>
+    <string name="win_title_0">তিনটি এক সারিতে!</string>
+    <string name="win_title_1">দারুণ খেলেছেন!</string>
+    <string name="win_title_2">কুর্নিশ!</string>
+    <string name="win_title_3">অসাধারণ!</string>
+    <string name="win_title_4">অপরাজেয়!</string>
+    <string name="win_title_5">কী খেলা!</string>
+    <string name="win_title_6">ছকের ওস্তাদ!</string>
+    <string name="win_title_7">চ্যাম্পিয়ন!</string>
+    <string name="win_praise_puzzle">%1$d চালে সমাধান, কোনো ইঙ্গিত বা চাল ফেরানো ছাড়াই।</string>
+    <string name="win_praise_puzzle_one">এক চালেই সমাধান, কোনো ইঙ্গিত ছাড়া।</string>
+    <string name="win_praise_help">%1$d চালে সমাধান, একটু সাহায্য নিয়ে।</string>
+    <string name="win_praise_match">বাঁচানো ঘুঁটি: %1$d, খাওয়া: %2$d।</string>
+    <string name="win_continue">এগিয়ে চলুন</string>
+    <string name="win_new_game">নতুন খেলা</string>
+    <string name="win_duo">সাবাশ, খেলোয়াড় %1$d! বাঁচানো ঘুঁটি: %2$d।</string>
+    <string name="win_chest_open">“%1$s” ধাপের সিন্দুক খুলেছে: নতুন ছক!</string>
+    <string name="win_unlock">পরের চ্যালেঞ্জে: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">একই ফোনে দুজন: নিচের জন গোল ঘুঁটি নিয়ে খেলেন, ওপরের জন চৌকো ঘুঁটি নিয়ে।</string>
+    <string name="setup_opponent">আপনার প্রতিপক্ষ</string>
+    <string name="setup_starter">কে শুরু করবে</string>
+    <string name="setup_starter_me">আমি</string>
+    <string name="setup_starter_them">অন্যজন</string>
+    <string name="setup_starter_draw">টস</string>
+    <string name="setup_starter_duo_me">খেলোয়াড় ১</string>
+    <string name="setup_starter_duo_them">খেলোয়াড় ২</string>
+    <string name="setup_play">খেলুন</string>
+    <string name="setup_resume">চলতি খেলা চালিয়ে যান</string>
+    <string name="setup_score">মুক্ত খেলা: %2$dটির মধ্যে %1$dটি জয়</string>
+    <string name="setup_beaten">আপনার জয়: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">পালা করে আপনার বারোটি ঘুঁটি বসান, কখনো তিনটি এক সারিতে নয়।</string>
+    <string name="how_2">তারপর একটা ঘুঁটি এক গর্ত সরান, কোনাকুনি নয়: আঙুল দিয়ে টানুন, অথবা ঘুঁটি ছুঁয়ে তারপর গর্ত ছুঁয়ে দিন।</string>
+    <string name="how_3">ঠিক তিনটি ঘুঁটি এক সারিতে আনুন: উল্টো দিকের একটা ঘুঁটি খাবেন। দুটো ঘুঁটি থাকলে হার।</string>
+    <string name="how_4">প্রতিটি খেলার নিজস্ব নম্বর আছে: একই নম্বর হুবহু একই খেলা আবার দেয়।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে ফেলুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">খাতা</string>
+    <string name="album_progress">%1$d / %2$dটি চ্যালেঞ্জ</string>
+    <string name="album_locked">চ্যালেঞ্জ %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল পাওয়া বাকি</string>
+    <string name="album_boards">ছক</string>
+    <string name="album_boards_text">প্রতিটি সিন্দুক একটা নতুন ছক খোলে। যেটা পছন্দ, সেটা ছুঁয়ে দিন।</string>
+    <string name="album_board">ছক নং %1$d</string>
+    <string name="album_board_locked">ছক নং %1$d, এখনো বন্ধ</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+        <item quantity="other">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

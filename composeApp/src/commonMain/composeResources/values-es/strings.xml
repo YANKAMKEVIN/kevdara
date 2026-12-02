@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir con el reto %1$d</string>
+    <string name="home_daily_locked">Reto del día tras %1$d retos</string>
+    <string name="home_daily_done">Reto del día ganado</string>
+    <string name="upcoming">Próximamente: %1$s (reto %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d reto</item>
+        <item quantity="other">Cofre en %1$d retos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">El patio</string>
+    <string name="stage_1">El mercado</string>
+    <string name="stage_2">A orillas del río</string>
+    <string name="stage_3">La plaza del barrio</string>
+    <string name="stage_4">La estación seca</string>
+    <string name="stage_5">El gran torneo</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">los problemas en dos jugadas</string>
+    <string name="feature_two_moves_text">Dos jugadas para capturar: prepara la línea y luego ciérrala.</string>
+    <string name="feature_awa">Awa</string>
+    <string name="feature_awa_text">Awa se sienta enfrente: captura en cuanto puede.</string>
+    <string name="feature_finish">los finales de partida</string>
+    <string name="feature_finish_text">Gana la partida: deja al otro con dos fichas o sin jugada.</string>
+    <string name="feature_seydou">Tío Seydou</string>
+    <string name="feature_seydou_text">El tío Seydou ve dos jugadas por delante y para tus amenazas.</string>
+    <string name="feature_three_moves">los problemas en tres jugadas</string>
+    <string name="feature_three_moves_text">Tres jugadas para rematar, ante una defensa que no perdona.</string>
+    <string name="feature_mariama">Mamá Mariama</string>
+    <string name="feature_mariama_text">La final del torneo, contra la campeona del barrio.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Reto %1$d</string>
+    <string name="game_daily">Reto del día</string>
+    <string name="game_free">Partida libre</string>
+    <string name="game_duo">Dos jugadores</string>
+    <string name="game_hard">Reto difícil</string>
+    <string name="game_beyond">Más allá del torneo</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_vs">Contra %1$s</string>
+    <string name="goal_capture">Captura una ficha · %1$d jugadas</string>
+    <string name="goal_capture_one">Captura una ficha · 1 jugada</string>
+    <string name="goal_win">Gana la partida · %1$d jugadas</string>
+    <string name="goal_win_one">Gana la partida · 1 jugada</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Pista</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_restart">Empezar de nuevo</string>
+
+    <!-- Plateau -->
+    <string name="board_label">Tablero de dara, 5 filas de 6 hoyos</string>
+    <string name="cell_label">Fila %1$d, columna %2$d: %3$s</string>
+    <string name="cell_empty">hoyo libre</string>
+    <string name="cell_mine">%1$s, ficha redonda</string>
+    <string name="cell_theirs">%1$s, ficha cuadrada</string>
+    <string name="cell_target">puedes ir aquí</string>
+    <string name="cell_forbidden">prohibido: tres en raya</string>
+    <string name="cell_selected">elegida</string>
+    <string name="cell_prey">se puede capturar</string>
+    <string name="player_name">Jugador %1$d</string>
+    <string name="camp_me">Tú</string>
+    <string name="reserve_label">%1$s: %2$d por colocar, %3$d capturadas</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">Issa</string>
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_seydou">Tío Seydou</string>
+    <string name="opponent_mariama">Mamá Mariama</string>
+    <string name="opponent_issa_text">Está aprendiendo: mueve sus fichas un poco al azar.</string>
+    <string name="opponent_awa_text">Captura en cuanto puede, sin mirar mucho más allá.</string>
+    <string name="opponent_seydou_text">Ve dos jugadas por delante y para tus amenazas.</string>
+    <string name="opponent_mariama_text">Campeona del barrio: prepara dos líneas a la vez.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">Te toca: pon una ficha en un hoyo libre</string>
+    <string name="status_move">Te toca: desliza una ficha un hoyo, sin diagonales</string>
+    <string name="status_targets">Toca el hoyo adonde va (los puntos verdes)</string>
+    <string name="status_capture">¡Tres en raya! Toca la ficha que vas a capturar</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+    <string name="status_turn_of">Turno de %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">La partida ha terminado</string>
+    <string name="refused_not_your_turn">Espera tu turno</string>
+    <string name="refused_must_place">Aún quedan fichas por colocar: toca un hoyo libre</string>
+    <string name="refused_occupied">Ese hoyo ya está ocupado</string>
+    <string name="refused_three_at_placement">Al colocar, nunca se alinean tres</string>
+    <string name="refused_not_yours">Elige una de tus fichas</string>
+    <string name="refused_not_adjacent">Un solo hoyo cada vez, sin diagonales</string>
+    <string name="refused_stuck">Esa ficha está bloqueada: elige otra</string>
+    <string name="refused_capture_required">Has alineado tres: captura una ficha</string>
+    <string name="refused_bad_capture">Captura una ficha del otro bando</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">Desliza tu ficha para alinear tres: capturas una ficha del rival.</string>
+    <string name="lesson_exactly_three">Solo tres, no cuatro: elige la ficha que cierra una línea de tres.</string>
+    <string name="lesson_placement">Al colocar, está prohibido alinear tres. Coloca para preparar dos líneas.</string>
+    <string name="lesson_full_game">Una partida de verdad: coloca tus doce fichas y luego muévelas.</string>
+    <string name="lesson_two_moves">Dos jugadas: prepara tu línea, el otro no podrá pararlo todo.</string>
+    <string name="lesson_finish">Con dos fichas, se pierde: termina la partida.</string>
+    <string name="lesson_three_moves">Tres jugadas: amenaza dos líneas a la vez.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">Esta ficha cierra una línea de tres ya mismo: captura.</string>
+    <string name="hint_block">El otro amenaza con alinear tres aquí: tapa este hoyo.</string>
+    <string name="hint_fork">Aquí amenazas dos líneas a la vez: no se pueden parar las dos.</string>
+    <string name="hint_prepare">Avanza aquí: tu línea de tres estará lista en la próxima jugada.</string>
+    <string name="hint_place_build">Coloca aquí: dos fichas tuyas juntas preparan una línea.</string>
+    <string name="hint_place_deny">Coloca aquí: rompes la línea que prepara el otro.</string>
+    <string name="hint_wait">Nada urgente: esta jugada mantiene tus fichas juntas y con movimiento.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">Cuatro en línea no cuentan: tienen que ser exactamente tres.</string>
+    <string name="tip_two_threats">Ante dos amenazas a la vez, solo se para una: prepara dos líneas.</string>
+    <string name="tip_missed">Había una línea por cerrar: busca la ficha que completa las tres.</string>
+    <string name="tip_lost_pieces">Con dos fichas, se pierde: vigila las líneas del otro.</string>
+    <string name="tip_blocked">Sin jugada posible, se pierde: deja hoyos libres alrededor de tus fichas.</string>
+    <string name="tip_draw">Sesenta jugadas sin captura: tablas. Atrévete a abrir una línea.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">La partida está guardada: la encontrarás tal como la dejaste.</string>
+    <string name="pause_rules">Las reglas del dara</string>
+    <string name="rule_place">Colocación: por turnos, una ficha en un hoyo libre, sin alinear nunca tres.</string>
+    <string name="rule_move">Luego se mueve: una ficha se desliza un hoyo, arriba, abajo, a la izquierda o a la derecha.</string>
+    <string name="rule_capture">Tres fichas en línea, exactamente tres: capturas una ficha del otro bando.</string>
+    <string name="rule_end">Con dos fichas, o sin jugada posible, se pierde. Sesenta jugadas sin captura: tablas.</string>
+    <string name="rule_goal">Este problema: %1$s</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Reiniciar la partida</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Partida n.º %1$s</string>
+    <string name="lost_title">%1$s gana esta partida</string>
+    <string name="lost_puzzle">El problema no está resuelto</string>
+    <string name="draw_title">Tablas</string>
+    <string name="lost_replay">Volver a jugar la misma partida</string>
+    <string name="win_title_0">¡Tres en raya!</string>
+    <string name="win_title_1">¡Bien jugado!</string>
+    <string name="win_title_2">¡Chapó!</string>
+    <string name="win_title_3">¡Qué crack!</string>
+    <string name="win_title_4">¡Imbatible!</string>
+    <string name="win_title_5">¡Vaya partida!</string>
+    <string name="win_title_6">¡El jefe!</string>
+    <string name="win_title_7">¡Campeón!</string>
+    <string name="win_praise_puzzle">Resuelto en %1$d jugadas, sin pistas ni vuelta atrás.</string>
+    <string name="win_praise_puzzle_one">Resuelto de una sola jugada, sin pistas.</string>
+    <string name="win_praise_help">Resuelto en %1$d jugadas, con una ayudita.</string>
+    <string name="win_praise_match">Fichas salvadas: %1$d; capturadas: %2$d.</string>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_game">Nueva partida</string>
+    <string name="win_duo">¡Bravo, jugador %1$d! Fichas salvadas: %2$d.</string>
+    <string name="win_chest_open">Cofre de la etapa «%1$s» abierto: ¡un tablero nuevo!</string>
+    <string name="win_unlock">En el próximo reto: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dos jugadores en el mismo teléfono: el de abajo juega las fichas redondas, el de arriba las cuadradas.</string>
+    <string name="setup_opponent">Tu rival</string>
+    <string name="setup_starter">Quién empieza</string>
+    <string name="setup_starter_me">Yo</string>
+    <string name="setup_starter_them">El otro</string>
+    <string name="setup_starter_draw">Sorteo</string>
+    <string name="setup_starter_duo_me">Jugador 1</string>
+    <string name="setup_starter_duo_them">Jugador 2</string>
+    <string name="setup_play">Jugar</string>
+    <string name="setup_resume">Seguir con la partida en curso</string>
+    <string name="setup_score">Partidas libres: %1$d ganadas de %2$d</string>
+    <string name="setup_beaten">Veces vencido: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Coloca tus doce fichas, por turnos, sin alinear nunca tres.</string>
+    <string name="how_2">Luego desliza una ficha un hoyo, sin diagonales: arrastra con el dedo, o toca la ficha y después el hoyo.</string>
+    <string name="how_3">Alinea exactamente tres fichas: capturas una ficha del rival. Con dos fichas, se pierde.</string>
+    <string name="how_4">Cada partida tiene su número: el mismo número da exactamente la misma partida.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Libreta</string>
+    <string name="album_progress">%1$d / %2$d retos</string>
+    <string name="album_locked">Se abre en el reto %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <string name="album_boards">Tableros</string>
+    <string name="album_boards_text">Cada cofre abre un tablero nuevo. Toca el que quieras.</string>
+    <string name="album_board">Tablero n.º %1$d</string>
+    <string name="album_board_locked">Tablero n.º %1$d, aún cerrado</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d reto ganado más allá del torneo</item>
+        <item quantity="other">%1$d retos ganados más allá del torneo</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

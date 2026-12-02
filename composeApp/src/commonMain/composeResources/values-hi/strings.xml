@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">चुनौती %1$d जारी रखें</string>
+    <string name="home_daily_locked">%1$d चुनौतियों के बाद आज की चुनौती</string>
+    <string name="home_daily_done">आज की चुनौती जीत ली</string>
+    <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d चुनौती बाद संदूक</item>
+        <item quantity="other">%1$d चुनौतियों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">आँगन</string>
+    <string name="stage_1">बाज़ार</string>
+    <string name="stage_2">नदी किनारे</string>
+    <string name="stage_3">मोहल्ले का चौक</string>
+    <string name="stage_4">सूखा मौसम</string>
+    <string name="stage_5">बड़ा टूर्नामेंट</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">दो चालों वाली पहेलियाँ</string>
+    <string name="feature_two_moves_text">काटने के लिए दो चालें: पहले कतार तैयार करें, फिर उसे पूरा करें।</string>
+    <string name="feature_awa">आवा</string>
+    <string name="feature_awa_text">आवा सामने बैठती है: मौका मिलते ही गोटी काटती है।</string>
+    <string name="feature_finish">बाज़ी का अंत</string>
+    <string name="feature_finish_text">बाज़ी जीतें: दूसरे के पास बस दो गोटियाँ छोड़ें, या उसकी कोई चाल न बचे।</string>
+    <string name="feature_seydou">सेदू चाचा</string>
+    <string name="feature_seydou_text">सेदू चाचा दो चालें आगे देखते हैं और आपके खतरे टाल देते हैं।</string>
+    <string name="feature_three_moves">तीन चालों वाली पहेलियाँ</string>
+    <string name="feature_three_moves_text">खत्म करने के लिए तीन चालें, ऐसे बचाव के सामने जो कोई गलती माफ़ नहीं करता।</string>
+    <string name="feature_mariama">मरियामा अम्मा</string>
+    <string name="feature_mariama_text">टूर्नामेंट का फ़ाइनल, मोहल्ले की चैंपियन के सामने।</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">चुनौती %1$d</string>
+    <string name="game_daily">आज की चुनौती</string>
+    <string name="game_free">खुली बाज़ी</string>
+    <string name="game_duo">दो खिलाड़ी</string>
+    <string name="game_hard">कड़ी चुनौती</string>
+    <string name="game_beyond">टूर्नामेंट से आगे</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_vs">मुकाबला: %1$s</string>
+    <string name="goal_capture">एक गोटी काटें · %1$d चालें</string>
+    <string name="goal_capture_one">एक गोटी काटें · 1 चाल</string>
+    <string name="goal_win">बाज़ी जीतें · %1$d चालें</string>
+    <string name="goal_win_one">बाज़ी जीतें · 1 चाल</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_undo">वापस लें</string>
+    <string name="tool_restart">फिर से शुरू</string>
+
+    <!-- Plateau -->
+    <string name="board_label">दारा की बिसात, 6 गड्ढों वाली 5 पंक्तियाँ</string>
+    <string name="cell_label">पंक्ति %1$d, कॉलम %2$d: %3$s</string>
+    <string name="cell_empty">खाली गड्ढा</string>
+    <string name="cell_mine">%1$s, गोल गोटी</string>
+    <string name="cell_theirs">%1$s, चौकोर गोटी</string>
+    <string name="cell_target">यहाँ जा सकते हैं</string>
+    <string name="cell_forbidden">मना है: तीन एक कतार में</string>
+    <string name="cell_selected">चुनी हुई</string>
+    <string name="cell_prey">काटी जा सकती है</string>
+    <string name="player_name">खिलाड़ी %1$d</string>
+    <string name="camp_me">आप</string>
+    <string name="reserve_label">%1$s: रखनी बाकी %2$d, कटीं %3$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">ईसा</string>
+    <string name="opponent_awa">आवा</string>
+    <string name="opponent_seydou">सेदू चाचा</string>
+    <string name="opponent_mariama">मरियामा अम्मा</string>
+    <string name="opponent_issa_text">वह सीख रहा है: अपनी गोटियाँ थोड़ा बेतरतीब खिसकाता है।</string>
+    <string name="opponent_awa_text">वह मौका मिलते ही गोटी काटती है, आगे ज़्यादा नहीं देखती।</string>
+    <string name="opponent_seydou_text">वे दो चालें आगे देखते हैं और आपके खतरे टाल देते हैं।</string>
+    <string name="opponent_mariama_text">मोहल्ले की चैंपियन: एक साथ दो कतारें तैयार करती हैं।</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">आपकी बारी: किसी खाली गड्ढे में गोटी रखें</string>
+    <string name="status_move">आपकी बारी: गोटी को एक गड्ढा खिसकाएँ, तिरछा नहीं</string>
+    <string name="status_targets">वह गड्ढा छुएँ जहाँ गोटी जाएगी (हरे बिंदु)</string>
+    <string name="status_capture">तीन एक कतार में! काटने वाली गोटी छुएँ</string>
+    <string name="status_thinking">%1$s सोच रहे हैं…</string>
+    <string name="status_turn_of">%1$s की बारी</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">बाज़ी खत्म हो गई</string>
+    <string name="refused_not_your_turn">अपनी बारी का इंतज़ार करें</string>
+    <string name="refused_must_place">अभी गोटियाँ रखनी बाकी हैं: कोई खाली गड्ढा छुएँ</string>
+    <string name="refused_occupied">यह गड्ढा पहले से भरा है</string>
+    <string name="refused_three_at_placement">रखते समय कभी तीन एक कतार में नहीं होतीं</string>
+    <string name="refused_not_yours">अपनी कोई गोटी चुनें</string>
+    <string name="refused_not_adjacent">एक बार में एक ही गड्ढा, तिरछा नहीं</string>
+    <string name="refused_stuck">यह गोटी फँसी हुई है: कोई और चुनें</string>
+    <string name="refused_capture_required">आपने तीन एक कतार में कर दीं: एक गोटी काटें</string>
+    <string name="refused_bad_capture">दूसरे पक्ष की गोटी काटें</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">अपनी गोटी खिसकाकर तीन एक कतार में करें: आप सामने वाले की एक गोटी काटेंगे।</string>
+    <string name="lesson_exactly_three">सिर्फ़ तीन, चार नहीं: वह गोटी चुनें जो तीन की कतार पूरी करे।</string>
+    <string name="lesson_placement">रखते समय तीन एक कतार में करना मना है। दो कतारें तैयार करने के लिए रखें।</string>
+    <string name="lesson_full_game">असली बाज़ी: अपनी बारह गोटियाँ रखें, फिर उन्हें चलाएँ।</string>
+    <string name="lesson_two_moves">दो चालें: अपनी कतार तैयार करें, दूसरा सब कुछ नहीं रोक पाएगा।</string>
+    <string name="lesson_finish">दो गोटियाँ बचीं तो हार: बाज़ी पूरी करें।</string>
+    <string name="lesson_three_moves">तीन चालें: एक साथ दो कतारों का खतरा बनाएँ।</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">यह गोटी अभी तीन की कतार पूरी करती है: काटें।</string>
+    <string name="hint_block">दूसरा यहाँ तीन एक कतार में करने वाला है: यह गड्ढा भर दें।</string>
+    <string name="hint_fork">यहाँ आप एक साथ दो कतारों का खतरा बनाते हैं: दोनों को रोका नहीं जा सकता।</string>
+    <string name="hint_prepare">यहाँ बढ़ें: अगली चाल में आपकी तीन की कतार तैयार होगी।</string>
+    <string name="hint_place_build">यहाँ रखें: आपकी दो गोटियाँ साथ-साथ एक कतार तैयार करती हैं।</string>
+    <string name="hint_place_deny">यहाँ रखें: दूसरा जो कतार बना रहा है, वह टूट जाएगी।</string>
+    <string name="hint_wait">कोई जल्दी नहीं: यह चाल आपकी गोटियों को साथ और चलने लायक रखती है।</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">चार एक कतार में नहीं गिनी जातीं: ठीक तीन होनी चाहिए।</string>
+    <string name="tip_two_threats">एक साथ दो खतरे हों तो एक ही रुकता है: दो कतारें तैयार करें।</string>
+    <string name="tip_missed">एक कतार पूरी की जा सकती थी: वह गोटी ढूँढें जो तीन पूरी करे।</string>
+    <string name="tip_lost_pieces">दो गोटियाँ बचीं तो हार: दूसरे की कतारों पर नज़र रखें।</string>
+    <string name="tip_blocked">कोई चाल न बचे तो हार: अपनी गोटियों के आसपास खाली गड्ढे रखें।</string>
+    <string name="tip_draw">बिना काटे साठ चालें: बाज़ी बराबर। हिम्मत करके कतार खोलें।</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">बाज़ी सहेज ली गई है: लौटने पर सब वैसा ही मिलेगा।</string>
+    <string name="pause_rules">दारा के नियम</string>
+    <string name="rule_place">रखना: बारी-बारी से, किसी खाली गड्ढे में एक गोटी, कभी तीन एक कतार में नहीं।</string>
+    <string name="rule_move">फिर चलना: गोटी एक गड्ढा ऊपर, नीचे, बाएँ या दाएँ खिसकती है।</string>
+    <string name="rule_capture">तीन गोटियाँ एक कतार में, ठीक तीन: आप दूसरे पक्ष की एक गोटी काटते हैं।</string>
+    <string name="rule_end">दो गोटियाँ बचीं या कोई चाल नहीं बची तो हार। बिना काटे साठ चालें: बाज़ी बराबर।</string>
+    <string name="rule_goal">यह पहेली: %1$s</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">बाज़ी फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Issue -->
+    <string name="seed_line">बाज़ी नं. %1$s</string>
+    <string name="lost_title">यह बाज़ी %1$s ने जीती</string>
+    <string name="lost_puzzle">पहेली हल नहीं हुई</string>
+    <string name="draw_title">बाज़ी बराबर</string>
+    <string name="lost_replay">यही बाज़ी फिर से खेलें</string>
+    <string name="win_title_0">तीन एक कतार में!</string>
+    <string name="win_title_1">बढ़िया खेले!</string>
+    <string name="win_title_2">वाह, कमाल!</string>
+    <string name="win_title_3">ज़बरदस्त!</string>
+    <string name="win_title_4">कोई टक्कर नहीं!</string>
+    <string name="win_title_5">क्या बाज़ी थी!</string>
+    <string name="win_title_6">बिसात के उस्ताद!</string>
+    <string name="win_title_7">चैंपियन!</string>
+    <string name="win_praise_puzzle">%1$d चालों में हल, बिना संकेत और बिना चाल वापस लिए।</string>
+    <string name="win_praise_puzzle_one">एक ही चाल में हल, बिना संकेत।</string>
+    <string name="win_praise_help">%1$d चालों में हल, थोड़ी मदद के साथ।</string>
+    <string name="win_praise_match">बची गोटियाँ: %1$d, काटीं: %2$d।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+    <string name="win_new_game">नई बाज़ी</string>
+    <string name="win_duo">शाबाश, खिलाड़ी %1$d! बची गोटियाँ: %2$d।</string>
+    <string name="win_chest_open">“%1$s” का संदूक खुला: नई बिसात!</string>
+    <string name="win_unlock">अगली चुनौती में: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">एक ही फ़ोन पर दो खिलाड़ी: नीचे वाला गोल गोटियों से खेलता है, ऊपर वाला चौकोर गोटियों से।</string>
+    <string name="setup_opponent">आपका विरोधी</string>
+    <string name="setup_starter">कौन शुरू करे</string>
+    <string name="setup_starter_me">मैं</string>
+    <string name="setup_starter_them">दूसरा</string>
+    <string name="setup_starter_draw">टॉस</string>
+    <string name="setup_starter_duo_me">खिलाड़ी 1</string>
+    <string name="setup_starter_duo_them">खिलाड़ी 2</string>
+    <string name="setup_play">खेलें</string>
+    <string name="setup_resume">चल रही बाज़ी जारी रखें</string>
+    <string name="setup_score">खुली बाज़ियाँ: %2$d में से %1$d जीतीं</string>
+    <string name="setup_beaten">आपकी जीत: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">बारी-बारी से अपनी बारह गोटियाँ रखें, कभी तीन एक कतार में न करें।</string>
+    <string name="how_2">फिर गोटी को एक गड्ढा खिसकाएँ, तिरछा नहीं: उँगली से सरकाएँ, या गोटी छूकर फिर गड्ढा छुएँ।</string>
+    <string name="how_3">ठीक तीन गोटियाँ एक कतार में करें: आप सामने वाले की एक गोटी काटते हैं। दो गोटियाँ बचीं तो हार।</string>
+    <string name="how_4">हर बाज़ी का अपना नंबर होता है: वही नंबर ठीक वही बाज़ी फिर से देता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">डायरी</string>
+    <string name="album_progress">%1$d / %2$d चुनौतियाँ</string>
+    <string name="album_locked">चुनौती %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी बाकी</string>
+    <string name="album_boards">बिसातें</string>
+    <string name="album_boards_text">हर संदूक एक नई बिसात खोलता है। जो पसंद हो, उसे छुएँ।</string>
+    <string name="album_board">बिसात नं. %1$d</string>
+    <string name="album_board_locked">बिसात नं. %1$d, अभी बंद</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">टूर्नामेंट से आगे %1$d चुनौती जीती</item>
+        <item quantity="other">टूर्नामेंट से आगे %1$d चुनौतियाँ जीतीं</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

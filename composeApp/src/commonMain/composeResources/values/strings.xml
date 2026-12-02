@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Dara</string>
+    <string name="app_title" translatable="false">Dara</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -216,4 +216,6 @@
         <item quantity="one">%1$d défi gagné au-delà du tournoi</item>
         <item quantity="other">%1$d défis gagnés au-delà du tournoi</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

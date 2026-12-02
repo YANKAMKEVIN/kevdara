@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить испытание %1$d</string>
+    <string name="home_daily_locked">Испытание дня — после %1$d испытаний</string>
+    <string name="home_daily_done">Испытание дня пройдено</string>
+    <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d испытание</item>
+        <item quantity="few">Сундук через %1$d испытания</item>
+        <item quantity="many">Сундук через %1$d испытаний</item>
+        <item quantity="other">Сундук через %1$d испытания</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Двор</string>
+    <string name="stage_1">Рынок</string>
+    <string name="stage_2">На берегу реки</string>
+    <string name="stage_3">Площадь квартала</string>
+    <string name="stage_4">Сухой сезон</string>
+    <string name="stage_5">Большой турнир</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">задачи в два хода</string>
+    <string name="feature_two_moves_text">Два хода до взятия: подготовь линию, потом замкни её.</string>
+    <string name="feature_awa">Ава</string>
+    <string name="feature_awa_text">Ава садится напротив: она берёт фишку при первой возможности.</string>
+    <string name="feature_finish">окончания партий</string>
+    <string name="feature_finish_text">Выиграй партию: оставь соперника с двумя фишками или без ходов.</string>
+    <string name="feature_seydou">Дядя Сейду</string>
+    <string name="feature_seydou_text">Дядя Сейду видит на два хода вперёд и отражает твои угрозы.</string>
+    <string name="feature_three_moves">задачи в три хода</string>
+    <string name="feature_three_moves_text">Три хода до развязки против защиты, которая ничего не прощает.</string>
+    <string name="feature_mariama">Мама Мариама</string>
+    <string name="feature_mariama_text">Финал турнира против чемпионки квартала.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Испытание %1$d</string>
+    <string name="game_daily">Испытание дня</string>
+    <string name="game_free">Свободная игра</string>
+    <string name="game_duo">Вдвоём</string>
+    <string name="game_hard">Трудное испытание</string>
+    <string name="game_beyond">За пределами турнира</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_vs">Соперник: %1$s</string>
+    <string name="goal_capture">Возьми фишку · ходов: %1$d</string>
+    <string name="goal_capture_one">Возьми фишку · 1 ход</string>
+    <string name="goal_win">Выиграй партию · ходов: %1$d</string>
+    <string name="goal_win_one">Выиграй партию · 1 ход</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Plateau -->
+    <string name="board_label">Доска дара, 5 рядов по 6 лунок</string>
+    <string name="cell_label">Ряд %1$d, столбец %2$d: %3$s</string>
+    <string name="cell_empty">свободная лунка</string>
+    <string name="cell_mine">%1$s, круглая фишка</string>
+    <string name="cell_theirs">%1$s, квадратная фишка</string>
+    <string name="cell_target">можно сюда</string>
+    <string name="cell_forbidden">нельзя: три в ряд</string>
+    <string name="cell_selected">выбрана</string>
+    <string name="cell_prey">можно взять</string>
+    <string name="player_name">Игрок %1$d</string>
+    <string name="camp_me">Ты</string>
+    <string name="reserve_label">%1$s: выставить ещё %2$d, взято %3$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">Исса</string>
+    <string name="opponent_awa">Ава</string>
+    <string name="opponent_seydou">Дядя Сейду</string>
+    <string name="opponent_mariama">Мама Мариама</string>
+    <string name="opponent_issa_text">Он только учится: двигает фишки почти наугад.</string>
+    <string name="opponent_awa_text">Она берёт фишку при первой возможности и не заглядывает далеко вперёд.</string>
+    <string name="opponent_seydou_text">Он видит на два хода вперёд и отражает твои угрозы.</string>
+    <string name="opponent_mariama_text">Чемпионка квартала: готовит сразу две линии.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">Твой ход: поставь фишку в свободную лунку</string>
+    <string name="status_move">Твой ход: передвинь фишку на одну лунку, без диагоналей</string>
+    <string name="status_targets">Коснись лунки, куда она пойдёт (зелёные точки)</string>
+    <string name="status_capture">Три в ряд! Коснись фишки, которую берёшь</string>
+    <string name="status_thinking">%1$s думает…</string>
+    <string name="status_turn_of">Ходит %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">Партия окончена</string>
+    <string name="refused_not_your_turn">Подожди своего хода</string>
+    <string name="refused_must_place">Ещё не все фишки выставлены: коснись свободной лунки</string>
+    <string name="refused_occupied">Эта лунка уже занята</string>
+    <string name="refused_three_at_placement">При расстановке нельзя ставить три в ряд</string>
+    <string name="refused_not_yours">Выбери свою фишку</string>
+    <string name="refused_not_adjacent">Только на одну лунку, без диагоналей</string>
+    <string name="refused_stuck">Эта фишка заперта: выбери другую</string>
+    <string name="refused_capture_required">У тебя три в ряд: возьми фишку</string>
+    <string name="refused_bad_capture">Бери фишку соперника</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">Передвинь фишку, чтобы выстроить три в ряд: ты берёшь фишку соперника.</string>
+    <string name="lesson_exactly_three">Ровно три, не четыре: выбери фишку, которая замыкает линию из трёх.</string>
+    <string name="lesson_placement">При расстановке три в ряд ставить нельзя. Расставляй так, чтобы готовить две линии.</string>
+    <string name="lesson_full_game">Настоящая партия: выставь свои двенадцать фишек, потом передвигай их.</string>
+    <string name="lesson_two_moves">Два хода: подготовь линию — соперник не сможет отразить всё.</string>
+    <string name="lesson_finish">Кто остался с двумя фишками, тот проиграл: доведи партию до конца.</string>
+    <string name="lesson_three_moves">Три хода: угрожай сразу двум линиям.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">Эта фишка сразу замыкает линию из трёх: бери.</string>
+    <string name="hint_block">Соперник грозит поставить здесь три в ряд: закрой эту лунку.</string>
+    <string name="hint_fork">Здесь ты угрожаешь сразу двум линиям: обе отразить нельзя.</string>
+    <string name="hint_prepare">Иди сюда: линия из трёх будет готова к следующему ходу.</string>
+    <string name="hint_place_build">Ставь сюда: две твои фишки рядом готовят линию.</string>
+    <string name="hint_place_deny">Ставь сюда: так ты ломаешь линию, которую готовит соперник.</string>
+    <string name="hint_wait">Спешить некуда: этот ход держит фишки вместе и подвижными.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">Четыре в ряд не считаются: нужно ровно три.</string>
+    <string name="tip_two_threats">Из двух угроз сразу отразить можно только одну: готовь две линии.</string>
+    <string name="tip_missed">Была линия, которую можно было замкнуть: ищи фишку, которая дополняет три.</string>
+    <string name="tip_lost_pieces">С двумя фишками партия проиграна: следи за линиями соперника.</string>
+    <string name="tip_blocked">Без ходов партия проиграна: оставляй свободные лунки вокруг своих фишек.</string>
+    <string name="tip_draw">Шестьдесят ходов без взятий: ничья. Решись открыть линию.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Партия сохранена: ты найдёшь её точно такой же.</string>
+    <string name="pause_rules">Правила дара</string>
+    <string name="rule_place">Расстановка: по очереди, по одной фишке в свободную лунку, никогда не ставя три в ряд.</string>
+    <string name="rule_move">Затем ходят: фишка сдвигается на одну лунку вверх, вниз, влево или вправо.</string>
+    <string name="rule_capture">Три фишки в ряд, ровно три: ты берёшь фишку соперника.</string>
+    <string name="rule_end">С двумя фишками или без ходов партия проиграна. Шестьдесят ходов без взятий: ничья.</string>
+    <string name="rule_goal">Эта задача: %1$s</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать партию заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Партия № %1$s</string>
+    <string name="lost_title">%1$s выигрывает эту партию</string>
+    <string name="lost_puzzle">Задача не решена</string>
+    <string name="draw_title">Ничья</string>
+    <string name="lost_replay">Сыграть эту же партию ещё раз</string>
+    <string name="win_title_0">Три в ряд!</string>
+    <string name="win_title_1">Отличная игра!</string>
+    <string name="win_title_2">Снимаю шляпу!</string>
+    <string name="win_title_3">Вот это да!</string>
+    <string name="win_title_4">Непобедимо!</string>
+    <string name="win_title_5">Вот это партия!</string>
+    <string name="win_title_6">Хозяин доски!</string>
+    <string name="win_title_7">Чемпион!</string>
+    <string name="win_praise_puzzle">Решено, ходов: %1$d. Без подсказок и отмен.</string>
+    <string name="win_praise_puzzle_one">Решено одним ходом, без подсказок.</string>
+    <string name="win_praise_help">Решено, ходов: %1$d. С небольшой помощью.</string>
+    <string name="win_praise_match">Фишек сохранено: %1$d, взято: %2$d.</string>
+    <string name="win_continue">Дальше</string>
+    <string name="win_new_game">Новая партия</string>
+    <string name="win_duo">Браво, игрок %1$d! Фишек сохранено: %2$d.</string>
+    <string name="win_chest_open">Сундук этапа «%1$s» открыт: новая доска!</string>
+    <string name="win_unlock">В следующем испытании: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Двое на одном телефоне: нижний играет круглыми фишками, верхний — квадратными.</string>
+    <string name="setup_opponent">Твой соперник</string>
+    <string name="setup_starter">Кто начинает</string>
+    <string name="setup_starter_me">Я</string>
+    <string name="setup_starter_them">Соперник</string>
+    <string name="setup_starter_draw">Жребий</string>
+    <string name="setup_starter_duo_me">Игрок 1</string>
+    <string name="setup_starter_duo_them">Игрок 2</string>
+    <string name="setup_play">Играть</string>
+    <string name="setup_resume">Продолжить текущую партию</string>
+    <string name="setup_score">Свободные игры: выиграно %1$d из %2$d</string>
+    <string name="setup_beaten">Твоих побед: %1$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Выставь свои двенадцать фишек по очереди с соперником, никогда не ставя три в ряд.</string>
+    <string name="how_2">Потом передвигай фишку на одну лунку, без диагоналей: проведи пальцем или коснись фишки, а затем лунки.</string>
+    <string name="how_3">Выстрой ровно три фишки в ряд: ты берёшь фишку соперника. С двумя фишками партия проиграна.</string>
+    <string name="how_4">У каждой партии свой номер: тот же номер даёт ровно ту же партию.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот</string>
+    <string name="album_progress">%1$d / %2$d испытаний</string>
+    <string name="album_locked">Откроется на испытании %1$d</string>
+    <string name="album_stamp_done">Печать получена</string>
+    <string name="album_stamp_todo">Печать ещё впереди</string>
+    <string name="album_boards">Доски</string>
+    <string name="album_boards_text">Каждый сундук открывает новую доску. Выбери ту, что нравится.</string>
+    <string name="album_board">Доска № %1$d</string>
+    <string name="album_board_locked">Доска № %1$d, ещё закрыта</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d испытание выиграно за пределами турнира</item>
+        <item quantity="few">%1$d испытания выиграно за пределами турнира</item>
+        <item quantity="many">%1$d испытаний выиграно за пределами турнира</item>
+        <item quantity="other">%1$d испытания выиграно за пределами турнира</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

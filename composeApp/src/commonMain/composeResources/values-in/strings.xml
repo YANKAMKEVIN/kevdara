@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan tantangan %1$d</string>
+    <string name="home_daily_locked">Tantangan harian setelah %1$d tantangan</string>
+    <string name="home_daily_done">Tantangan harian dimenangkan</string>
+    <string name="upcoming">Segera: %1$s (tantangan %2$d)</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d tantangan</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Halaman rumah</string>
+    <string name="stage_1">Pasar</string>
+    <string name="stage_2">Di tepi sungai</string>
+    <string name="stage_3">Alun-alun kampung</string>
+    <string name="stage_4">Musim kemarau</string>
+    <string name="stage_5">Turnamen besar</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_two_moves">soal dua langkah</string>
+    <string name="feature_two_moves_text">Dua langkah untuk memakan: siapkan barisnya, lalu tutup.</string>
+    <string name="feature_awa">Awa</string>
+    <string name="feature_awa_text">Awa duduk di seberangmu: dia memakan begitu bisa.</string>
+    <string name="feature_finish">akhir permainan</string>
+    <string name="feature_finish_text">Menangkan permainan: sisakan lawan dengan dua biji, atau tanpa langkah.</string>
+    <string name="feature_seydou">Om Seydou</string>
+    <string name="feature_seydou_text">Om Seydou melihat dua langkah ke depan dan menangkis ancamanmu.</string>
+    <string name="feature_three_moves">soal tiga langkah</string>
+    <string name="feature_three_moves_text">Tiga langkah untuk menuntaskan, melawan pertahanan yang tak kenal ampun.</string>
+    <string name="feature_mariama">Mama Mariama</string>
+    <string name="feature_mariama_text">Final turnamen, melawan juara kampung.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Tantangan %1$d</string>
+    <string name="game_daily">Tantangan harian</string>
+    <string name="game_free">Permainan bebas</string>
+    <string name="game_duo">Berdua</string>
+    <string name="game_hard">Tantangan sulit</string>
+    <string name="game_beyond">Di luar turnamen</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_vs">Melawan %1$s</string>
+    <string name="goal_capture">Makan satu biji · %1$d langkah</string>
+    <string name="goal_capture_one">Makan satu biji · 1 langkah</string>
+    <string name="goal_win">Menangkan permainan · %1$d langkah</string>
+    <string name="goal_win_one">Menangkan permainan · 1 langkah</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_restart">Ulangi</string>
+
+    <!-- Plateau -->
+    <string name="board_label">Papan dara, 5 baris berisi 6 lubang</string>
+    <string name="cell_label">Baris %1$d, kolom %2$d: %3$s</string>
+    <string name="cell_empty">lubang kosong</string>
+    <string name="cell_mine">%1$s, biji bulat</string>
+    <string name="cell_theirs">%1$s, biji kotak</string>
+    <string name="cell_target">kamu bisa ke sini</string>
+    <string name="cell_forbidden">dilarang: tiga sejajar</string>
+    <string name="cell_selected">dipilih</string>
+    <string name="cell_prey">bisa dimakan</string>
+    <string name="player_name">Pemain %1$d</string>
+    <string name="camp_me">Kamu</string>
+    <string name="reserve_label">%1$s: %2$d belum dipasang, %3$d dimakan</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_issa">Issa</string>
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_seydou">Om Seydou</string>
+    <string name="opponent_mariama">Mama Mariama</string>
+    <string name="opponent_issa_text">Dia masih belajar: bijinya digeser agak asal-asalan.</string>
+    <string name="opponent_awa_text">Dia memakan begitu bisa, tanpa melihat terlalu jauh.</string>
+    <string name="opponent_seydou_text">Dia melihat dua langkah ke depan dan menangkis ancamanmu.</string>
+    <string name="opponent_mariama_text">Juara kampung: dia menyiapkan dua baris sekaligus.</string>
+
+    <!-- Bandeau -->
+    <string name="status_place">Giliranmu: pasang satu biji di lubang kosong</string>
+    <string name="status_move">Giliranmu: geser satu biji satu lubang, tanpa diagonal</string>
+    <string name="status_targets">Sentuh lubang tujuannya (titik-titik hijau)</string>
+    <string name="status_capture">Tiga sejajar! Sentuh biji yang mau dimakan</string>
+    <string name="status_thinking">%1$s sedang berpikir…</string>
+    <string name="status_turn_of">Giliran %1$s</string>
+
+    <!-- Refus -->
+    <string name="refused_game_over">Permainan sudah selesai</string>
+    <string name="refused_not_your_turn">Tunggu giliranmu</string>
+    <string name="refused_must_place">Masih ada biji yang harus dipasang: sentuh lubang kosong</string>
+    <string name="refused_occupied">Lubang itu sudah terisi</string>
+    <string name="refused_three_at_placement">Saat memasang, tak boleh menjajarkan tiga</string>
+    <string name="refused_not_yours">Pilih salah satu bijimu</string>
+    <string name="refused_not_adjacent">Satu lubang saja, tanpa diagonal</string>
+    <string name="refused_stuck">Biji itu terhalang: pilih yang lain</string>
+    <string name="refused_capture_required">Kamu menjajarkan tiga: makan satu biji</string>
+    <string name="refused_bad_capture">Makan biji milik lawan</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_align">Geser bijimu untuk menjajarkan tiga: kamu memakan satu biji lawan.</string>
+    <string name="lesson_exactly_three">Hanya tiga, bukan empat: pilih biji yang menutup baris tiga.</string>
+    <string name="lesson_placement">Saat memasang, tiga sejajar dilarang. Pasang untuk menyiapkan dua baris.</string>
+    <string name="lesson_full_game">Permainan sungguhan: pasang dua belas bijimu, lalu gerakkan.</string>
+    <string name="lesson_two_moves">Dua langkah: siapkan barismu, lawan tak akan bisa menangkis semuanya.</string>
+    <string name="lesson_finish">Tinggal dua biji berarti kalah: tuntaskan permainan.</string>
+    <string name="lesson_three_moves">Tiga langkah: ancam dua baris sekaligus.</string>
+
+    <!-- Indices -->
+    <string name="hint_capture_now">Biji ini langsung menutup baris tiga: makan.</string>
+    <string name="hint_block">Lawan mengancam menjajarkan tiga di sini: tutup lubang ini.</string>
+    <string name="hint_fork">Di sini kamu mengancam dua baris sekaligus: lawan tak bisa menangkis keduanya.</string>
+    <string name="hint_prepare">Maju ke sini: baris tigamu siap di langkah berikutnya.</string>
+    <string name="hint_place_build">Pasang di sini: dua bijimu berdampingan menyiapkan satu baris.</string>
+    <string name="hint_place_deny">Pasang di sini: kamu mematahkan baris yang disiapkan lawan.</string>
+    <string name="hint_wait">Tak ada yang mendesak: langkah ini menjaga bijimu tetap berkumpul dan leluasa.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_four_in_row">Empat sejajar tidak dihitung: harus tepat tiga.</string>
+    <string name="tip_two_threats">Dua ancaman sekaligus, hanya satu yang bisa ditangkis: siapkan dua baris.</string>
+    <string name="tip_missed">Tadi ada baris yang bisa ditutup: cari biji yang melengkapi tiga.</string>
+    <string name="tip_lost_pieces">Tinggal dua biji berarti kalah: awasi baris lawan.</string>
+    <string name="tip_blocked">Tanpa langkah berarti kalah: sisakan lubang kosong di sekitar bijimu.</string>
+    <string name="tip_draw">Enam puluh langkah tanpa makan: seri. Beranilah membuka baris.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainan tersimpan: kamu akan menemukannya persis seperti tadi.</string>
+    <string name="pause_rules">Aturan dara</string>
+    <string name="rule_place">Memasang: bergantian, satu biji di lubang kosong, tanpa pernah menjajarkan tiga.</string>
+    <string name="rule_move">Lalu menggeser: satu biji bergeser satu lubang, ke atas, bawah, kiri, atau kanan.</string>
+    <string name="rule_capture">Tiga biji sejajar, tepat tiga: kamu memakan satu biji lawan.</string>
+    <string name="rule_end">Tinggal dua biji, atau tak ada langkah, berarti kalah. Enam puluh langkah tanpa makan: seri.</string>
+    <string name="rule_goal">Soal ini: %1$s</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Ulangi permainan</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Permainan no. %1$s</string>
+    <string name="lost_title">%1$s memenangkan permainan ini</string>
+    <string name="lost_puzzle">Soalnya belum terpecahkan</string>
+    <string name="draw_title">Seri</string>
+    <string name="lost_replay">Main lagi permainan yang sama</string>
+    <string name="win_title_0">Tiga sejajar!</string>
+    <string name="win_title_1">Main bagus!</string>
+    <string name="win_title_2">Salut!</string>
+    <string name="win_title_3">Hebat banget!</string>
+    <string name="win_title_4">Tak terkalahkan!</string>
+    <string name="win_title_5">Permainan yang seru!</string>
+    <string name="win_title_6">Bosnya papan!</string>
+    <string name="win_title_7">Juara!</string>
+    <string name="win_praise_puzzle">Terpecahkan dalam %1$d langkah, tanpa petunjuk atau urungan.</string>
+    <string name="win_praise_puzzle_one">Terpecahkan dalam satu langkah, tanpa petunjuk.</string>
+    <string name="win_praise_help">Terpecahkan dalam %1$d langkah, dengan sedikit bantuan.</string>
+    <string name="win_praise_match">%1$d biji selamat, %2$d dimakan.</string>
+    <string name="win_continue">Lanjut</string>
+    <string name="win_new_game">Permainan baru</string>
+    <string name="win_duo">Hebat, pemain %1$d! %2$d biji selamat.</string>
+    <string name="win_chest_open">Peti tahap “%1$s” terbuka: papan baru!</string>
+    <string name="win_unlock">Di tantangan berikutnya: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dua pemain di satu ponsel: yang di bawah memainkan biji bulat, yang di atas biji kotak.</string>
+    <string name="setup_opponent">Lawanmu</string>
+    <string name="setup_starter">Siapa yang mulai</string>
+    <string name="setup_starter_me">Aku</string>
+    <string name="setup_starter_them">Lawan</string>
+    <string name="setup_starter_draw">Undian</string>
+    <string name="setup_starter_duo_me">Pemain 1</string>
+    <string name="setup_starter_duo_them">Pemain 2</string>
+    <string name="setup_play">Main</string>
+    <string name="setup_resume">Lanjutkan permainan yang sedang berjalan</string>
+    <string name="setup_score">Permainan bebas: menang %1$d dari %2$d</string>
+    <string name="setup_beaten">Dikalahkan %1$d kali</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Pasang dua belas bijimu secara bergantian, tanpa pernah menjajarkan tiga.</string>
+    <string name="how_2">Lalu geser satu biji satu lubang, tanpa diagonal: usap dengan jari, atau sentuh biji lalu lubangnya.</string>
+    <string name="how_3">Jajarkan tepat tiga biji: kamu memakan satu biji lawan. Tinggal dua biji berarti kalah.</string>
+    <string name="how_4">Setiap permainan punya nomor: nomor yang sama memberikan permainan yang persis sama.</string>
+    <string name="settings_fair">Tanpa iklan, tanpa pembelian, tanpa nyawa, tanpa menunggu, tanpa akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku catatan</string>
+    <string name="album_progress">%1$d / %2$d tantangan</string>
+    <string name="album_locked">Terbuka di tantangan %1$d</string>
+    <string name="album_stamp_done">Stempel didapat</string>
+    <string name="album_stamp_todo">Stempel yang bisa didapat</string>
+    <string name="album_boards">Papan</string>
+    <string name="album_boards_text">Setiap peti membuka papan baru. Sentuh yang kamu suka.</string>
+    <string name="album_board">Papan no. %1$d</string>
+    <string name="album_board_locked">Papan no. %1$d, masih terkunci</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">%1$d tantangan dimenangkan di luar turnamen</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>
