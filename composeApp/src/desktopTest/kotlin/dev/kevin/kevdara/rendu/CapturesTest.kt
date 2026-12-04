@@ -51,8 +51,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * Captures de référence de l'habillage : l'accueil, les réglages, une partie avec son bandeau et ses
- * outils, la pause et la victoire, sur un téléphone en portrait (360 x 800 dp, deux pixels par dp).
+ * Captures de référence de l'habillage : l'accueil, les réglages, la partie libre, le carnet, une
+ * partie avec sa consigne et ses outils, la pause et la victoire, sur un téléphone en portrait (360 x 800 dp, deux pixels par dp).
  * Les images sont écrites dans `build/reports/captures/` (la CI les publie avec les rapports) : elles
  * se relisent à l'œil à chaque changement d'habillage.
  */
@@ -103,7 +103,7 @@ class CapturesTest {
     }
 
     @Test
-    fun `captures de reference - accueil, reglages, partie, pause, victoire`() =
+    fun `captures de reference - accueil, reglages, table, carnet, partie, pause, victoire`() =
         runSkikoComposeUiTest(size = Size(WIDTH * SCALE, HEIGHT * SCALE), density = Density(SCALE)) {
             setContent { CapturePhone { App() } }
             waitTag("ecran-accueil")
@@ -111,6 +111,14 @@ class CapturesTest {
             tap("reglages")
             waitTag("ecran-reglages")
             capture("02-reglages")
+            tap("retour")
+            tap("libre")
+            waitTag("ecran-table")
+            capture("06-table")
+            tap("retour")
+            tap("carnet")
+            waitTag("ecran-carnet")
+            capture("07-carnet")
             tap("retour")
             tap("jouer")
             waitTag("ecran-partie")
