@@ -60,7 +60,7 @@ class HabillageTest {
     }
 
     @Test
-    fun `un galet tient dans sa boite, rond ou plat, quelle que soit sa graine`() {
+    fun `un galet tient dans sa boite - rond ou plat - quelle que soit sa graine`() {
         for (power in listOf(ROUND, FLAT)) {
             for (seed in 0 until 30) {
                 val bounds = stonePath(Size(240f, 64f), seed, power).getBounds()
@@ -72,7 +72,7 @@ class HabillageTest {
     }
 
     @Test
-    fun `le trait se trace, reste, puis s'efface - et son etat de repos est entier`() {
+    fun `le trait se trace puis reste puis s'efface - et son etat de repos est entier`() {
         assertEquals(0f, traced(0f))
         assertEquals(1f, traced(0.2f))
         assertEquals(1f, traced(1f))
@@ -91,7 +91,7 @@ class HabillageTest {
     }
 
     @Test
-    fun `le galet d'un reglage suit le doigt, dans les deux sens de lecture`() {
+    fun `le galet d'un reglage suit le doigt dans les deux sens de lecture`() {
         assertEquals(0f, fraction(0f, 300f, 24f, rtl = false))
         assertEquals(0f, fraction(24f, 300f, 24f, rtl = false))
         assertEquals(0.5f, fraction(150f, 300f, 24f, rtl = false))
