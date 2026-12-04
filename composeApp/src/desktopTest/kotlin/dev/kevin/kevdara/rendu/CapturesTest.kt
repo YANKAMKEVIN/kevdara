@@ -63,7 +63,9 @@ class CapturesTest {
         stopKoin()
         val store = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
         startKoin {
-            modules(appModules(PlatformServices(store, NoHaptics, NoSounds, edgeSwipeBack = false), AppConfig(fast = true, version = "test")))
+            modules(
+                appModules(PlatformServices(store, NoHaptics, NoSounds, edgeSwipeBack = false), AppConfig(fast = true, version = "test")),
+            )
         }
     }
 
@@ -92,7 +94,11 @@ class CapturesTest {
         val bytes = ByteArrayOutputStream().also { ImageIO.write(image, "png", it) }.toByteArray()
         File(dir, "$name.png").writeBytes(bytes)
         // Provisoire : l'image passe aussi par le journal de la CI, le temps de la mise au point.
-        Base64.getEncoder().encodeToString(bytes).chunked(CHUNK).forEach { println("@@CAP $name $it") }
+        Base64
+            .getEncoder()
+            .encodeToString(bytes)
+            .chunked(CHUNK)
+            .forEach { println("@@CAP $name $it") }
         println("@@FIN $name ${bytes.size}")
     }
 
