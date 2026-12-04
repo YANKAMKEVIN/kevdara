@@ -42,7 +42,6 @@ import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.util.Base64
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -93,13 +92,7 @@ class CapturesTest {
         val dir = File("build/reports/captures").apply { mkdirs() }
         val bytes = ByteArrayOutputStream().also { ImageIO.write(image, "png", it) }.toByteArray()
         File(dir, "$name.png").writeBytes(bytes)
-        // Provisoire : l'image passe aussi par le journal de la CI, le temps de la mise au point.
-        Base64
-            .getEncoder()
-            .encodeToString(bytes)
-            .chunked(CHUNK)
-            .forEach { println("@@CAP $name $it") }
-        println("@@FIN $name ${bytes.size}")
+        assertTrue(bytes.size > MIN_BYTES, "$name : image vide (${bytes.size} octets)")
     }
 
     @Test
@@ -142,7 +135,7 @@ class CapturesTest {
         const val SCALE = 2f
         const val TIMEOUT = 20_000L
         const val SWIPE_MS = 300L
-        const val CHUNK = 1000
+        const val MIN_BYTES = 10_000
     }
 }
 
