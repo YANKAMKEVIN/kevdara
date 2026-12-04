@@ -1,7 +1,6 @@
 package dev.kevin.kevdara.ui.album
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,9 +54,11 @@ import dev.kevin.kevdara.resources.stars
 import dev.kevin.kevdara.ui.components.DaraIcons
 import dev.kevin.kevdara.ui.components.MenuScaffold
 import dev.kevin.kevdara.ui.components.Panel
-import dev.kevin.kevdara.ui.components.ProgressPill
 import dev.kevin.kevdara.ui.pieces.drawBoard
 import dev.kevin.kevdara.ui.pieces.drawPiece
+import dev.kevin.kevdara.ui.sable.SketchText
+import dev.kevin.kevdara.ui.sable.Tally
+import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.text.stageName
 import dev.kevin.kevdara.ui.theme.BOARDS
 import dev.kevin.kevdara.ui.theme.DaraColors
@@ -108,13 +110,10 @@ fun AlbumScreenContent(
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) DaraColors.Paper else DaraColors.SandDeep)
-            .border(Dimens.border, if (card.current) DaraColors.Action else DaraColors.SandLine, shape)
+            .fingerFrame(seed = card.index, chosen = card.current)
             .padding(Spacing.m)
             .testTag("etape-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -122,9 +121,9 @@ private fun Stage(card: StageCard) {
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = DaraTheme.type.heading)
+            SketchText(stringResource(stageName(card.index)), DaraTheme.type.heading, maxLines = 1)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                Tally(card.won, Campaign.STAGE, Modifier.width(Dimens.tallyWidth), centered = false)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
@@ -163,7 +162,7 @@ private fun Boards(
     onChoose: (Int) -> Unit,
 ) {
     Panel(Modifier.fillMaxWidth()) {
-        Text(stringResource(Res.string.album_boards), style = DaraTheme.type.heading)
+        SketchText(stringResource(Res.string.album_boards), DaraTheme.type.heading)
         Text(stringResource(Res.string.album_boards_text), style = DaraTheme.type.label)
         List(BOARDS.size) { it }.chunked(BOARDS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -186,7 +185,7 @@ private fun BoardSwatch(
         Modifier
             .size(Dimens.backSwatch)
             .clip(RoundedCornerShape(Dimens.chip / 2))
-            .border(if (chosen) Dimens.border * 2 else 0.dp, DaraColors.Action, RoundedCornerShape(Dimens.chip / 2))
+            .border(if (chosen) Dimens.border * 2 else 0.dp, DaraColors.Ink, RoundedCornerShape(Dimens.chip / 2))
             .selectable(chosen, enabled = open, role = Role.RadioButton, onClick = onClick)
             .testTag("plateau-$index")
             .semantics { contentDescription = label },

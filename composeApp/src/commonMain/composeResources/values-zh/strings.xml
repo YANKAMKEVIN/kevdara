@@ -3,7 +3,6 @@
     <string name="back">返回</string>
 
     <!-- Accueil -->
-    <string name="home_resume">继续挑战 %1$d</string>
     <string name="home_daily_locked">完成 %1$d 个挑战后开启每日挑战</string>
     <string name="home_daily_done">今日挑战已获胜</string>
     <string name="upcoming">即将解锁：%1$s（挑战 %2$d）</string>
@@ -174,7 +173,7 @@
     <string name="setup_starter_draw">抽签</string>
     <string name="setup_starter_duo_me">玩家 1</string>
     <string name="setup_starter_duo_them">玩家 2</string>
-    <string name="setup_play">开始</string>
+    <string name="verb_play">落子</string>
     <string name="setup_resume">继续当前对局</string>
     <string name="setup_score">自由对局：%2$d 场中赢了 %1$d 场</string>
     <string name="setup_beaten">已战胜 %1$d 次</string>

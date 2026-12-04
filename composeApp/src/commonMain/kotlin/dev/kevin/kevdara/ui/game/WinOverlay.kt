@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -60,9 +59,9 @@ import dev.kevin.kevdara.ui.components.LocalAnimated
 import dev.kevin.kevdara.ui.components.MAX_STARS
 import dev.kevin.kevdara.ui.components.Mascot
 import dev.kevin.kevdara.ui.components.Mood
-import dev.kevin.kevdara.ui.components.OutlinedText
 import dev.kevin.kevdara.ui.components.Panel
-import dev.kevin.kevdara.ui.components.ProgressPill
+import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.Tally
 import dev.kevin.kevdara.ui.text.label
 import dev.kevin.kevdara.ui.text.stageName
 import dev.kevin.kevdara.ui.text.victoryTitle
@@ -77,7 +76,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Kalo qui
  * ouvre les ailes ou sourit selon la partie, étoiles qui tombent une à une toutes les 300 ms,
- * confettis) se joue autour sans faire attendre.
+ * poignée de sable) se joue autour sans faire attendre.
  */
 @Composable
 fun WinOverlay(
@@ -116,13 +115,13 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
+                SandText(
                     stringResource(victoryTitle(overlay.title)),
                     DaraTheme.type.display,
-                    DaraColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(DaraColors.White, DaraColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
+                    Modifier.semantics { heading() }.graphicsLayer { rotationZ = Dimens.logoTilt },
+                    textAlign = TextAlign.Center,
+                    crest = DaraColors.Groove,
+                    depth = Spacing.xxs,
                 )
                 val mood = if (overlay.stars == MAX_STARS || overlay.title % 2 == 0) Mood.CHEER else Mood.HAPPY
                 Mascot(mood, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
@@ -175,6 +174,7 @@ private fun WinButtons(
                 Modifier.testTag("victoire-accueil"),
                 ButtonStyle.GHOST,
                 small = true,
+                onDark = true,
             )
         }
     }
@@ -198,9 +198,9 @@ private fun Stars(
                 }
             }
             Icon(
-                DaraIcons.Star,
+                if (lit) DaraIcons.Star else DaraIcons.StarLine,
                 contentDescription = null,
-                tint = if (lit) DaraColors.Sun else DaraColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) DaraColors.White else DaraColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -237,7 +237,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            Tally(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = DaraTheme.type.label,
@@ -268,5 +268,5 @@ private const val STAGGER_MS = 300L
 private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
-private const val EMPTY_STAR = 0.35f
+private const val EMPTY_STAR = 0.6f
 private const val SIDE_STAR = 0.8f

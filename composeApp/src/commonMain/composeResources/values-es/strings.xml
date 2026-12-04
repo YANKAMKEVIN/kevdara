@@ -3,7 +3,6 @@
     <string name="back">Volver</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Seguir con el reto %1$d</string>
     <string name="home_daily_locked">Reto del día tras %1$d retos</string>
     <string name="home_daily_done">Reto del día ganado</string>
     <string name="upcoming">Próximamente: %1$s (reto %2$d)</string>
@@ -177,7 +176,7 @@
     <string name="setup_starter_draw">Sorteo</string>
     <string name="setup_starter_duo_me">Jugador 1</string>
     <string name="setup_starter_duo_them">Jugador 2</string>
-    <string name="setup_play">Jugar</string>
+    <string name="verb_play">Colocar</string>
     <string name="setup_resume">Seguir con la partida en curso</string>
     <string name="setup_score">Partidas libres: %1$d ganadas de %2$d</string>
     <string name="setup_beaten">Veces vencido: %1$d</string>

@@ -1,25 +1,27 @@
 package dev.kevin.kevdara.ui.game
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevdara.domain.campaign.Campaign
 import dev.kevin.kevdara.game.GameEvent
 import dev.kevin.kevdara.game.GameMode
@@ -38,8 +40,13 @@ import dev.kevin.kevdara.resources.tool_hint
 import dev.kevin.kevdara.resources.tool_restart
 import dev.kevin.kevdara.resources.tool_undo
 import dev.kevin.kevdara.ui.components.DaraIcons
-import dev.kevin.kevdara.ui.components.RoundIconButton
-import dev.kevin.kevdara.ui.components.pulse
+import dev.kevin.kevdara.ui.components.LocalUiFeedback
+import dev.kevin.kevdara.ui.components.StoneIconButton
+import dev.kevin.kevdara.ui.sable.FLAT
+import dev.kevin.kevdara.ui.sable.SketchText
+import dev.kevin.kevdara.ui.sable.StoneTone
+import dev.kevin.kevdara.ui.sable.fingerFrame
+import dev.kevin.kevdara.ui.sable.stone
 import dev.kevin.kevdara.ui.text.goalText
 import dev.kevin.kevdara.ui.text.label
 import dev.kevin.kevdara.ui.text.stageName
@@ -49,29 +56,33 @@ import dev.kevin.kevdara.ui.theme.Dimens
 import dev.kevin.kevdara.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, la partie et son score au centre, recommencer à droite. */
+/** Barre du haut : le caillou de pause à gauche, la partie et son but tracés à côté, recommencer à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+    Row(
+        Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        StoneIconButton(
             DaraIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
-            Modifier.align(Alignment.CenterStart).testTag("pause"),
+            Modifier.testTag("pause"),
         )
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.weight(1f)) {
             val (title, subtitle) = titles(state)
-            Text(title, style = DaraTheme.type.heading, modifier = Modifier.semantics { heading() })
-            Text(subtitle, style = DaraTheme.type.label)
+            SketchText(title, DaraTheme.type.heading, Modifier.semantics { heading() }, maxLines = 1)
+            Text(subtitle, style = DaraTheme.type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        RoundIconButton(
+        StoneIconButton(
             DaraIcons.Restart,
             stringResource(Res.string.tool_restart),
             { onEvent(GameEvent.RestartClicked) },
-            Modifier.align(Alignment.CenterEnd).testTag("recommencer"),
+            Modifier.testTag("recommencer"),
             enabled = state.overlay == Overlay.None,
         )
     }
@@ -110,8 +121,9 @@ private fun titles(state: GameUiState): Pair<String, String> {
 }
 
 /**
- * Les outils sous le pouce : revenir sur son dernier coup (le coup de l'adversaire est repris avec
- * lui) et l'indice (gratuit, sans limite : il montre un trou et dit pourquoi, sans jouer).
+ * Les outils sous le pouce, deux mots dans deux cases tracées : revenir sur son dernier coup (le coup
+ * de l'adversaire est repris avec lui) et l'indice (gratuit, sans limite : il montre un trou et dit
+ * pourquoi, sans jouer).
  */
 @Composable
 fun GameToolBar(
@@ -121,7 +133,7 @@ fun GameToolBar(
     val free = state.overlay == Overlay.None
     Row(
         Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
-        horizontalArrangement = Arrangement.SpaceEvenly,
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(DaraIcons.Undo, stringResource(Res.string.tool_undo), "annuler", enabled = free && state.canUndo) {
@@ -137,7 +149,7 @@ fun GameToolBar(
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre ; [selected] le remplit de soleil. */
+/** Un outil : son icône et son mot dans une case tracée au doigt. [selected] en fait un galet sombre. */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -145,37 +157,28 @@ private fun Tool(
     tag: String,
     enabled: Boolean,
     selected: Boolean = false,
-    urgent: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val beat by pulse(urgent)
-    Column(
-        Modifier.widthIn(min = Dimens.toolWidth),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+    val feedback = LocalUiFeedback.current
+    val ink = if (selected) StoneTone.DARK.content else DaraColors.Ink
+    Row(
+        Modifier
+            .widthIn(min = Dimens.toolWidth)
+            .height(Dimens.toolHeight)
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .testTag(tag)
+            .semantics { this.selected = selected }
+            .clickable(enabled = enabled, role = Role.Button) {
+                feedback()
+                onClick()
+            }.then(if (selected) Modifier.stone(StoneTone.DARK, tag.length, FLAT) else Modifier.fingerFrame(tag.length))
+            .padding(horizontal = Spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        RoundIconButton(
-            icon = icon,
-            contentDescription = label,
-            onClick = onClick,
-            enabled = enabled,
-            size = Dimens.toolButton,
-            background = if (selected || urgent) DaraColors.Sun else DaraColors.Paper,
-            modifier =
-                Modifier
-                    .testTag(tag)
-                    .semantics { this.selected = selected }
-                    .graphicsLayer {
-                        scaleX = 1f + beat * URGENT_GROW
-                        scaleY = 1f + beat * URGENT_GROW
-                    },
-        )
-        Text(
-            label,
-            style = DaraTheme.type.label.copy(color = if (enabled) DaraColors.Ink else DaraColors.InkSoft),
-            modifier = Modifier.clearAndSetSemantics {},
-        )
+        Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(Dimens.icon))
+        SketchText(label, DaraTheme.type.heading.copy(color = ink), maxLines = 1)
     }
 }
 
-private const val URGENT_GROW = 0.12f
+private const val DISABLED_ALPHA = 0.45f

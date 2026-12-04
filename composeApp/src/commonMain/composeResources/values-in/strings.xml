@@ -3,7 +3,6 @@
     <string name="back">Kembali</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Lanjutkan tantangan %1$d</string>
     <string name="home_daily_locked">Tantangan harian setelah %1$d tantangan</string>
     <string name="home_daily_done">Tantangan harian dimenangkan</string>
     <string name="upcoming">Segera: %1$s (tantangan %2$d)</string>
@@ -174,7 +173,7 @@
     <string name="setup_starter_draw">Undian</string>
     <string name="setup_starter_duo_me">Pemain 1</string>
     <string name="setup_starter_duo_them">Pemain 2</string>
-    <string name="setup_play">Main</string>
+    <string name="verb_play">Letakkan</string>
     <string name="setup_resume">Lanjutkan permainan yang sedang berjalan</string>
     <string name="setup_score">Permainan bebas: menang %1$d dari %2$d</string>
     <string name="setup_beaten">Dikalahkan %1$d kali</string>

@@ -25,10 +25,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.kevin.kit.i18n.AppLanguage
 
+/** La marque d'un choix de la liste : dessinée par le jeu dans sa propre matière, choisie ou non. */
+typealias SelectionMark = @Composable (selected: Boolean) -> Unit
+
 /**
  * Liste des langues des réglages : « langue de l'appareil » puis chaque langue écrite dans sa propre
  * écriture. Un toucher change la langue tout de suite. Rien ne s'affiche hors du jeu complet
  * (aucune [LocalLanguagePreference]).
+ *
+ * L'habillage reste au jeu : il donne son [style] de texte et, s'il le veut, sa propre [mark] (un
+ * galet, une coche, un tampon…) ; sans elle, la liste garde le bouton radio rond de couleur [accent].
  */
 @Composable
 fun LanguageChoices(
@@ -36,14 +42,15 @@ fun LanguageChoices(
     style: TextStyle,
     accent: Color,
     modifier: Modifier = Modifier,
+    mark: SelectionMark = { selected -> RadioMark(selected, accent) },
 ) {
     val preference = LocalLanguagePreference.current ?: return
     val selected by preference.selected.collectAsState()
     Column(modifier.selectableGroup().testTag("langues"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        LanguageRow(deviceLabel, style, selected == null, accent, "langue-appareil") { preference.select(null) }
+        LanguageRow(deviceLabel, style, selected == null, mark, "langue-appareil") { preference.select(null) }
         AppLanguage.entries.forEach { language ->
             val shown = if (language.usesLatinScript) style else style.copy(fontFamily = FontFamily.Default)
-            LanguageRow(language.nativeName, shown, selected == language, accent, "langue-${language.code}") {
+            LanguageRow(language.nativeName, shown, selected == language, mark, "langue-${language.code}") {
                 preference.select(language)
             }
         }
@@ -55,7 +62,7 @@ private fun LanguageRow(
     label: String,
     style: TextStyle,
     isSelected: Boolean,
-    accent: Color,
+    mark: SelectionMark,
     tag: String,
     onSelect: () -> Unit,
 ) {
@@ -68,11 +75,20 @@ private fun LanguageRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Canvas(Modifier.size(22.dp)) {
-            val r = size.minDimension / 2
-            drawCircle(accent, radius = r - 1.dp.toPx(), style = Stroke(2.dp.toPx()))
-            if (isSelected) drawCircle(accent, radius = r * 0.5f, center = Offset(size.width / 2, size.height / 2))
-        }
+        mark(isSelected)
         BasicText(label, style = style, modifier = Modifier.weight(1f))
+    }
+}
+
+/** La marque par défaut : un bouton radio rond, plein quand il est choisi. */
+@Composable
+private fun RadioMark(
+    selected: Boolean,
+    accent: Color,
+) {
+    Canvas(Modifier.size(22.dp)) {
+        val r = size.minDimension / 2
+        drawCircle(accent, radius = r - 1.dp.toPx(), style = Stroke(2.dp.toPx()))
+        if (selected) drawCircle(accent, radius = r * 0.5f, center = Offset(size.width / 2, size.height / 2))
     }
 }

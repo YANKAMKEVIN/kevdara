@@ -27,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs du dara : deux secondes, puis plus rien n'est dessiné. */
+/** Une poignée de sable et de petits cailloux jetée en l'air, aux couleurs du dara : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -91,4 +91,4 @@ private const val SWAY = 1.5f
 
 /** Les couleurs des confettis : les deux équipes, le soleil, l'ivoire et le bleu-vert. */
 private val CONFETTI =
-    listOf(DaraColors.Us, DaraColors.Them, DaraColors.Sun, DaraColors.Paper, DaraColors.ActionLight)
+    listOf(DaraColors.White, DaraColors.Sand, DaraColors.SandLight, DaraColors.Groove, DaraColors.Them)

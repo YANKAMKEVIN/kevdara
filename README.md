@@ -15,8 +15,8 @@ calao, accompagne la partie.
 - revenir sur son coup, l'indice et recommencer sont gratuits et sans limite ; l'indice montre un trou
   et dit pourquoi (prendre, parer une menace, préparer deux lignes…), sans jouer à ta place ;
 - un échec s'explique en une phrase (la règle à retenir) et la même partie se rejoue d'un toucher ;
-- la couleur n'est jamais seule : nos pions sont des galets ronds cerclés, ceux d'en face des pions
-  carrés marqués d'une croix, et la palette est vérifiée pour les trois daltonismes ;
+- la couleur n'est jamais seule : nos pions sont des galets ronds cerclés de blanc, ceux d'en face
+  des bûchettes carrées marquées d'une croix, et la palette est vérifiée pour les trois daltonismes ;
 - l'adversaire calcule hors du fil de l'écran, avec une limite de temps : l'écran ne se fige jamais.
 
 Contenu :
@@ -31,6 +31,27 @@ Contenu :
 - un coffre et un nouveau plateau toutes les 10 victoires, les nouveautés annoncées à l'avance, un
   problème du jour qui fait grandir une série ;
 - un hasard vérifiable : chaque partie a son numéro, affiché à la fin, qui la rejoue à l'identique.
+
+## L'identité : tracé dans le sable
+
+Le dara se joue à même le sol : l'interface est faite de ce dont le jeu parle.
+
+- **Matière** : le sable. Un sol de grains et de rides de vent sous tous les écrans ; à la place des
+  cartes, des plages lissées de la paume et cernées d'un sillon tracé au doigt (trait sombre, crête
+  claire). Tout est dessiné en code, à partir d'un hasard figé : aucune image.
+- **Lettrage** : Cabin Sketch, des lettres hachurées comme griffées, pour le nom du jeu, les titres et
+  les boutons ; Nunito pour le texte courant.
+- **Bouton** : le galet. Un grand galet sombre et plat pour l'action, des cailloux blancs pour les
+  icônes, un cadre tracé d'un seul geste pour le reste ; un caillou marque le choix d'une liste, un
+  galet se pousse dans un sillon pour régler le volume.
+- **Vocabulaire** : on ne « joue » pas, on **pose** (« Poser », traduit dans les dix langues). Le
+  chemin vers le coffre se compte en bâtonnets, par paquets de cinq.
+- **Mouvement** : sous le nom du jeu, un trait se trace derrière un caillou blanc, reste, puis le
+  vent l'efface. Il est immobile et entier quand les animations sont coupées.
+
+Palette : sable `#E3C48F`, sillon `#8C5A2B`, galet `#3B3B3B`, caillou `#FFFFFF` ; le bleu-vert ne sert
+plus qu'aux repères du plateau. L'habillage vit dans `composeApp/…/ui/sable` ; le kit partagé n'en
+sait rien : il offre seulement un point d'extension typé (`SelectionMark`) pour la marque d'un choix.
 
 ## Architecture
 
@@ -56,7 +77,7 @@ la campagne sont gagnées dans les tests par un joueur qui voit six demi-coups.
 ./gradlew ktlintCheck detekt                       # style et analyse
 ./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, adversaires, solveur, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
-./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
+./gradlew :composeApp:desktopTest                  # présentation, palette, habillage, parcours d'interface, captures
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
 ./gradlew :androidApp:assembleDebug                # APK de développement
 python3 outils/sons.py                             # régénère la banque de sons (synthèse, déterministe)
@@ -80,5 +101,6 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
-le jeu, par synthèse et dessin en code.
+Polices Cabin Sketch (The Cabin Project Authors) et Nunito, sous SIL Open Font License ; la licence de
+Cabin Sketch est embarquée avec elle (`composeResources/files/licences/CabinSketch-OFL.txt`). Sons,
+musique, icône et illustrations créés pour le jeu, par synthèse et dessin en code.

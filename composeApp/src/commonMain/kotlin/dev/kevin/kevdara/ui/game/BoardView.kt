@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -102,6 +103,7 @@ fun BoardView(
             Canvas(
                 Modifier
                     .fillMaxSize()
+                    .graphicsLayer()
                     .testTag("plateau")
                     .semantics { contentDescription = boardLabel },
             ) { drawDara(g, state, scene, frame, paint) }
