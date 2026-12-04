@@ -3,7 +3,6 @@
     <string name="back">ফিরে যান</string>
 
     <!-- Accueil -->
-    <string name="home_resume">চ্যালেঞ্জ %1$d চালিয়ে যান</string>
     <string name="home_daily_locked">%1$dটি চ্যালেঞ্জের পর আজকের চ্যালেঞ্জ</string>
     <string name="home_daily_done">আজকের চ্যালেঞ্জ জেতা হয়েছে</string>
     <string name="upcoming">শিগগিরই: %1$s (চ্যালেঞ্জ %2$d)</string>
@@ -177,7 +176,7 @@
     <string name="setup_starter_draw">টস</string>
     <string name="setup_starter_duo_me">খেলোয়াড় ১</string>
     <string name="setup_starter_duo_them">খেলোয়াড় ২</string>
-    <string name="setup_play">খেলুন</string>
+    <string name="verb_play">রাখুন</string>
     <string name="setup_resume">চলতি খেলা চালিয়ে যান</string>
     <string name="setup_score">মুক্ত খেলা: %2$dটির মধ্যে %1$dটি জয়</string>
     <string name="setup_beaten">আপনার জয়: %1$d</string>

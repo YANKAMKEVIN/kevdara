@@ -3,7 +3,6 @@
     <string name="back">Назад</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Продолжить испытание %1$d</string>
     <string name="home_daily_locked">Испытание дня — после %1$d испытаний</string>
     <string name="home_daily_done">Испытание дня пройдено</string>
     <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
@@ -183,7 +182,7 @@
     <string name="setup_starter_draw">Жребий</string>
     <string name="setup_starter_duo_me">Игрок 1</string>
     <string name="setup_starter_duo_them">Игрок 2</string>
-    <string name="setup_play">Играть</string>
+    <string name="verb_play">Ставить</string>
     <string name="setup_resume">Продолжить текущую партию</string>
     <string name="setup_score">Свободные игры: выиграно %1$d из %2$d</string>
     <string name="setup_beaten">Твоих побед: %1$d</string>

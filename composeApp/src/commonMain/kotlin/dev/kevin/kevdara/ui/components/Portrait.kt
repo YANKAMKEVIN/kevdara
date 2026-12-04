@@ -58,11 +58,11 @@ fun DrawScope.drawPortrait(
     r: Float,
     mood: Mood = Mood.HAPPY,
 ) {
-    drawCircle(DaraColors.Paper, r, c)
+    drawCircle(DaraColors.White, r, c)
     if (opponent == null) {
         drawCircle(Color(0xFFFFE2B8), r * INNER, c)
         drawMascot(mood, c, 2 * r * INNER * MASCOT_FIT)
-        drawCircle(DaraColors.SandLine, r, c, style = Stroke(r * RING))
+        drawCircle(DaraColors.Groove, r, c, style = Stroke(r * RING))
         return
     }
     drawCircle(opponent.tone, r * INNER, c)
@@ -145,7 +145,7 @@ fun DrawScope.drawPortrait(
     mouth.moveTo(c.x - 10 * u, c.y + mouthY * u)
     mouth.quadraticTo(c.x, c.y + (mouthY + if (sad) -6f else 9f) * u, c.x + 10 * u, c.y + mouthY * u)
     drawPath(mouth, DaraColors.Ink, style = Stroke(3f * u, cap = StrokeCap.Round))
-    drawCircle(DaraColors.SandLine, r, c, style = Stroke(r * RING))
+    drawCircle(DaraColors.Groove, r, c, style = Stroke(r * RING))
 }
 
 private const val UNITS = 70f

@@ -3,7 +3,6 @@
     <string name="back">Voltar</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Continuar o desafio %1$d</string>
     <string name="home_daily_locked">Desafio do dia depois de %1$d desafios</string>
     <string name="home_daily_done">Desafio do dia vencido</string>
     <string name="upcoming">Em breve: %1$s (desafio %2$d)</string>
@@ -177,7 +176,7 @@
     <string name="setup_starter_draw">Sorteio</string>
     <string name="setup_starter_duo_me">Jogador 1</string>
     <string name="setup_starter_duo_them">Jogador 2</string>
-    <string name="setup_play">Jogar</string>
+    <string name="verb_play">Colocar</string>
     <string name="setup_resume">Continuar a partida em andamento</string>
     <string name="setup_score">Partidas livres: %1$d vencidas de %2$d</string>
     <string name="setup_beaten">Vezes vencido: %1$d</string>

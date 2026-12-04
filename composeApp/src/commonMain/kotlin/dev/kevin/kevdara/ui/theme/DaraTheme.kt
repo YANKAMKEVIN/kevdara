@@ -6,22 +6,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : sable clair, encre brune, violet bissap pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : sable, sillons bruns, galets ; Material 3 ne sert plus qu'aux composants système. */
 @Composable
 fun DaraTheme(content: @Composable () -> Unit) {
     val scheme =
         lightColorScheme(
-            primary = DaraColors.Action,
+            primary = DaraColors.Ink,
             onPrimary = DaraColors.White,
-            secondary = DaraColors.Sun,
-            onSecondary = DaraColors.Ink,
+            secondary = DaraColors.Groove,
+            onSecondary = DaraColors.White,
             background = DaraColors.Sand,
             onBackground = DaraColors.Ink,
-            surface = DaraColors.Paper,
+            surface = DaraColors.SandLight,
             onSurface = DaraColors.Ink,
-            surfaceVariant = DaraColors.SandDeep,
+            surfaceVariant = DaraColors.SandDamp,
             onSurfaceVariant = DaraColors.InkSoft,
-            outline = DaraColors.SandLine,
+            outline = DaraColors.Groove,
             error = DaraColors.Danger,
         )
     MaterialTheme(colorScheme = scheme) {

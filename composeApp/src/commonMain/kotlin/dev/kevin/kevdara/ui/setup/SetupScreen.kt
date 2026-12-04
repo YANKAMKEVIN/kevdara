@@ -1,7 +1,5 @@
 package dev.kevin.kevdara.ui.setup
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,15 +9,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -38,7 +33,6 @@ import dev.kevin.kevdara.resources.game_free
 import dev.kevin.kevdara.resources.setup_beaten
 import dev.kevin.kevdara.resources.setup_duo_text
 import dev.kevin.kevdara.resources.setup_opponent
-import dev.kevin.kevdara.resources.setup_play
 import dev.kevin.kevdara.resources.setup_resume
 import dev.kevin.kevdara.resources.setup_score
 import dev.kevin.kevdara.resources.setup_starter
@@ -47,15 +41,17 @@ import dev.kevin.kevdara.resources.setup_starter_duo_me
 import dev.kevin.kevdara.resources.setup_starter_duo_them
 import dev.kevin.kevdara.resources.setup_starter_me
 import dev.kevin.kevdara.resources.setup_starter_them
+import dev.kevin.kevdara.resources.verb_play
 import dev.kevin.kevdara.ui.components.AppButton
 import dev.kevin.kevdara.ui.components.ButtonStyle
-import dev.kevin.kevdara.ui.components.DaraIcons
 import dev.kevin.kevdara.ui.components.MenuScaffold
 import dev.kevin.kevdara.ui.components.Panel
 import dev.kevin.kevdara.ui.components.Portrait
+import dev.kevin.kevdara.ui.sable.ChoiceMark
+import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.text.blurb
 import dev.kevin.kevdara.ui.text.label
-import dev.kevin.kevdara.ui.theme.DaraColors
 import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kevdara.ui.theme.Dimens
 import dev.kevin.kevdara.ui.theme.Spacing
@@ -74,7 +70,7 @@ fun SetupScreen(
 
 /**
  * La partie libre : seul, l'adversaire (de la plus tendre à la plus redoutable) et qui commence ; à
- * deux sur le même téléphone, seulement qui commence. « Jouer » lance une nouvelle partie numérotée.
+ * deux sur le même téléphone, seulement qui commence. « Poser » lance une nouvelle partie numérotée.
  */
 @Composable
 fun SetupScreenContent(
@@ -117,7 +113,7 @@ fun SetupScreenContent(
                 )
             }
             AppButton(
-                stringResource(Res.string.setup_play),
+                stringResource(Res.string.verb_play),
                 { onEvent(SetupEvent.PlayClicked) },
                 Modifier.fillMaxWidth().testTag("lancer"),
                 ButtonStyle.PRIMARY,
@@ -150,10 +146,10 @@ private fun starterName(
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, style = DaraTheme.type.heading, modifier = Modifier.semantics { heading() })
+    SandText(text, DaraTheme.type.heading, Modifier.semantics { heading() })
 }
 
-/** Un choix parmi d'autres (bouton radio) : son nom, une phrase, et la coche quand il est pris. */
+/** Un choix parmi d'autres (bouton radio) : son nom, une phrase, et le galet posé dans le trou de celui qui est pris. */
 @Composable
 private fun Choice(
     title: String,
@@ -162,16 +158,13 @@ private fun Choice(
     tag: String,
     onChoose: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = Dimens.iconButton)
-            .clip(shape)
-            .background(if (chosen) DaraColors.SandDeep else DaraColors.Paper)
-            .border(Dimens.border, if (chosen) DaraColors.Action else DaraColors.SandLine, shape)
             .selectable(chosen, role = Role.RadioButton, onClick = onChoose)
-            .padding(Spacing.s)
+            .fingerFrame(seed = tag.length, chosen = chosen)
+            .padding(horizontal = Spacing.m, vertical = Spacing.s)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -180,18 +173,11 @@ private fun Choice(
             Text(title, style = DaraTheme.type.bodyStrong)
             if (text != null) Text(text, style = DaraTheme.type.label)
         }
-        if (chosen) {
-            Icon(
-                DaraIcons.Check,
-                contentDescription = null,
-                tint = DaraColors.Action,
-                modifier = Modifier.size(Dimens.icon),
-            )
-        }
+        ChoiceMark(chosen)
     }
 }
 
-/** Un adversaire : portrait, nom, façon de jouer, victoires contre lui ; choisi ou non (coche, pas seulement couleur). */
+/** Un adversaire : portrait, nom, façon de jouer, victoires contre lui ; choisi ou non (un galet dans son trou). */
 @Composable
 private fun OpponentRow(
     opponent: Opponent,
@@ -199,15 +185,12 @@ private fun OpponentRow(
     beaten: Int,
     onChoose: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (chosen) DaraColors.SandDeep else DaraColors.Paper)
-            .border(Dimens.border, if (chosen) DaraColors.Action else DaraColors.SandLine, shape)
             .selectable(chosen, role = Role.RadioButton, onClick = onChoose)
-            .padding(Spacing.s)
+            .fingerFrame(seed = opponent.ordinal, chosen = chosen)
+            .padding(horizontal = Spacing.m, vertical = Spacing.s)
             .testTag("adversaire-${opponent.name.lowercase()}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -218,13 +201,6 @@ private fun OpponentRow(
             Text(stringResource(opponent.blurb), style = DaraTheme.type.label)
             if (beaten > 0) Text(stringResource(Res.string.setup_beaten, beaten), style = DaraTheme.type.label)
         }
-        if (chosen) {
-            Icon(
-                DaraIcons.Check,
-                contentDescription = null,
-                tint = DaraColors.Action,
-                modifier = Modifier.size(Dimens.icon),
-            )
-        }
+        ChoiceMark(chosen)
     }
 }

@@ -8,8 +8,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevdara.resources.Res
-import dev.kevin.kevdara.resources.fredoka_bold
-import dev.kevin.kevdara.resources.fredoka_semibold
+import dev.kevin.kevdara.resources.cabin_sketch_bold
+import dev.kevin.kevdara.resources.cabin_sketch_regular
 import dev.kevin.kevdara.resources.nunito_bold
 import dev.kevin.kevdara.resources.nunito_extrabold
 import dev.kevin.kevdara.resources.nunito_regular
@@ -17,12 +17,14 @@ import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Cabin Sketch, des lettres hachurées comme griffées dans le sable, pour le nom du
+ * jeu, les titres, les boutons et les chiffres ; Nunito pour le texte courant. Échelle courte.
  */
 @Immutable
 data class DaraTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Le nom du jeu, tracé en grand à l'accueil. */
+    val logo: TextStyle,
+    /** Titres d'émotion (victoire) : tracés avec la crête claire du sillon. */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -37,10 +39,10 @@ data class DaraTypography(
 @Suppress("LongMethod")
 @Composable
 fun daraTypography(): DaraTypography {
-    val roundLatin =
+    val sketchLatin =
         FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
+            Font(Res.font.cabin_sketch_regular, FontWeight.Normal),
+            Font(Res.font.cabin_sketch_bold, FontWeight.Bold),
         )
     val sansLatin =
         FontFamily(
@@ -48,35 +50,43 @@ fun daraTypography(): DaraTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    val sketch = scriptAware(sketchLatin)
     val sans = scriptAware(sansLatin)
     return DaraTypography(
+        logo =
+            TextStyle(
+                fontFamily = sketch,
+                fontWeight = FontWeight.Bold,
+                fontSize = 84.sp,
+                lineHeight = 88.sp,
+                color = DaraColors.Groove,
+            ),
         display =
             TextStyle(
-                fontFamily = round,
+                fontFamily = sketch,
                 fontWeight = FontWeight.Bold,
                 fontSize = 40.sp,
                 lineHeight = 44.sp,
-                color = DaraColors.Sun,
+                color = DaraColors.White,
             ),
         title =
             TextStyle(
-                fontFamily = round,
+                fontFamily = sketch,
                 fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 32.sp,
+                fontSize = 30.sp,
+                lineHeight = 34.sp,
                 color = DaraColors.Ink,
             ),
         heading =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
+                fontFamily = sketch,
+                fontWeight = FontWeight.Bold,
+                fontSize = 22.sp,
+                lineHeight = 26.sp,
                 color = DaraColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = DaraColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = DaraColors.Ink),
+        button = TextStyle(fontFamily = sketch, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = DaraColors.White),
+        number = TextStyle(fontFamily = sketch, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = DaraColors.Ink),
         body =
             TextStyle(
                 fontFamily = sans,

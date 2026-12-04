@@ -1,5 +1,6 @@
 package dev.kevin.kevdara.ui.game
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -48,6 +51,9 @@ import dev.kevin.kevdara.ui.components.Mascot
 import dev.kevin.kevdara.ui.components.Mood
 import dev.kevin.kevdara.ui.components.Panel
 import dev.kevin.kevdara.ui.components.Portrait
+import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.StoneTone
+import dev.kevin.kevdara.ui.sable.drawPebble
 import dev.kevin.kevdara.ui.text.goalText
 import dev.kevin.kevdara.ui.text.label
 import dev.kevin.kevdara.ui.text.text
@@ -93,7 +99,7 @@ private fun CenterPanel(
 
 @Composable
 private fun Title(text: String) {
-    Text(text, style = DaraTheme.type.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
+    SandText(text, DaraTheme.type.title, Modifier.fillMaxWidth().semantics { heading() }, textAlign = TextAlign.Start)
 }
 
 @Composable
@@ -101,7 +107,7 @@ private fun Body(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    Text(text, style = DaraTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
+    Text(text, style = DaraTheme.type.body, modifier = modifier.fillMaxWidth())
 }
 
 /** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles du dara sont rappelées. */
@@ -123,7 +129,7 @@ fun PauseSheet(
                 stringResource(Res.string.rule_capture),
                 stringResource(Res.string.rule_end),
             )
-        rules.forEach { Text("• $it", style = DaraTheme.type.label) }
+        rules.forEach { Rule(it) }
         AppButton(
             stringResource(Res.string.pause_resume),
             { onEvent(GameEvent.ResumeClicked) },
@@ -137,6 +143,17 @@ fun PauseSheet(
             Modifier.fillMaxWidth().testTag("accueil"),
             small = true,
         )
+    }
+}
+
+/** Une règle du rappel : un petit caillou blanc pour puce, la phrase à côté. */
+@Composable
+private fun Rule(text: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Canvas(Modifier.padding(top = Spacing.xs).size(Dimens.bullet).clearAndSetSemantics {}) {
+            drawPebble(center, size.minDimension / 2 * BULLET, StoneTone.WHITE)
+        }
+        Text(text, style = DaraTheme.type.label, modifier = Modifier.weight(1f))
     }
 }
 
@@ -206,3 +223,5 @@ fun SeedLine(seed: Long) {
         modifier = Modifier.fillMaxWidth().testTag("graine"),
     )
 }
+
+private const val BULLET = 0.8f

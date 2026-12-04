@@ -1,6 +1,7 @@
 package dev.kevin.kevdara.ui
 
 import androidx.compose.ui.graphics.Color
+import dev.kevin.kevdara.ui.sable.StoneTone
 import dev.kevin.kevdara.ui.theme.BOARDS
 import dev.kevin.kevdara.ui.theme.DaraColors
 import dev.kevin.kevdara.ui.theme.campColor
@@ -56,26 +57,40 @@ class PaletteTest {
     fun `les textes ont un contraste suffisant sur leurs fonds`() {
         val pairs =
             listOf(
-                "encre sur papier" to (DaraColors.Ink to DaraColors.Paper),
                 "encre sur sable" to (DaraColors.Ink to DaraColors.Sand),
-                "encre sur sable fonce" to (DaraColors.Ink to DaraColors.SandDeep),
-                "encre sur jaune" to (DaraColors.Ink to DaraColors.Sun),
-                "encre douce sur papier" to (DaraColors.InkSoft to DaraColors.Paper),
+                "encre sur sable clair" to (DaraColors.Ink to DaraColors.SandLight),
+                "encre sur sable humide" to (DaraColors.Ink to DaraColors.SandDamp),
                 "encre douce sur sable" to (DaraColors.InkSoft to DaraColors.Sand),
-                "encre douce sur sable fonce" to (DaraColors.InkSoft to DaraColors.SandDeep),
-                "blanc sur le bouton d'action" to (DaraColors.White to DaraColors.Action),
-                "blanc sur son contour de bouton" to (DaraColors.White to DaraColors.ActionDeep),
-                "blanc sur le voile" to (DaraColors.White to Color(0xFF2A1608)),
-                "blanc sur la pastille d'alerte" to (DaraColors.White to DaraColors.Danger),
-                "blanc sur la bulle de bouderie" to (DaraColors.White to DaraColors.InkSoft),
+                "encre douce sur sable clair" to (DaraColors.InkSoft to DaraColors.SandLight),
+                "encre douce sur sable humide" to (DaraColors.InkSoft to DaraColors.SandDamp),
+                "blanc sur le voile" to (DaraColors.White to DaraColors.Scrim.copy(alpha = 1f)),
+                "sable clair sur le voile" to (DaraColors.SandLight to DaraColors.Scrim.copy(alpha = 1f)),
+                "sable clair sur le galet sombre" to (DaraColors.SandLight to DaraColors.Ink),
+                "blanc sur l'alerte" to (DaraColors.White to DaraColors.Danger),
                 "blanc sur notre camp" to (DaraColors.White to DaraColors.Us),
                 "blanc sur l'autre camp" to (DaraColors.White to DaraColors.Them),
             ) + BOARDS.mapIndexed { i, skin -> "encre sur le plateau $i" to (DaraColors.Ink to skin.base) } +
-                BOARDS.mapIndexed { i, skin -> "encre dans les trous du plateau $i" to (DaraColors.Ink to skin.hole) }
+                BOARDS.mapIndexed { i, skin -> "encre dans les trous du plateau $i" to (DaraColors.Ink to skin.hole) } +
+                StoneTone.entries.flatMap { tone ->
+                    listOf(tone.lit, tone.body, tone.shade).map { "écrit sur la pierre ${tone.name}" to (tone.content to it) }
+                }
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
             assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
         }
+    }
+
+    @Test
+    fun `le nom du jeu et les sillons se lisent sur le sable`() {
+        // Grand titre (84 sp, gras) et traits : 3 pour 1 au moins (WCAG, grands textes et éléments graphiques).
+        listOf(DaraColors.Sand, DaraColors.SandLight, DaraColors.SandDamp).forEach { ground ->
+            val ratio = contrast(DaraColors.Groove, ground)
+            assertTrue(ratio >= SYMBOL_CONTRAST, "sillon sur $ground : $ratio")
+        }
+        assertEquals(Color(0xFFE3C48F), DaraColors.Sand)
+        assertEquals(Color(0xFF8C5A2B), DaraColors.Groove)
+        assertEquals(Color(0xFF3B3B3B), DaraColors.Ink)
+        assertEquals(Color(0xFFFFFFFF), DaraColors.White)
     }
 
     @Test

@@ -13,6 +13,7 @@ import dev.kevin.kevdara.scene.BoardScene
 import dev.kevin.kevdara.scene.Pt
 import dev.kevin.kevdara.ui.pieces.drawBoard
 import dev.kevin.kevdara.ui.pieces.drawPiece
+import dev.kevin.kevdara.ui.sable.drawStick
 import dev.kevin.kevdara.ui.theme.DaraColors
 import kotlin.math.PI
 import kotlin.math.cos
@@ -50,20 +51,25 @@ fun DrawScope.drawDara(
 
 private fun Pt.offset() = Offset(x, y)
 
-/** Les deux réserves, en bandeau au-dessus et au-dessous du plateau, coupées en leur milieu. */
+/**
+ * Les deux réserves, au-dessus et au-dessous du plateau : deux rigoles lissées dans le sable, coupées
+ * en leur milieu par un bâtonnet (pions à poser d'un côté, pions pris de l'autre).
+ */
 private fun DrawScope.drawTrays(g: BoardGeometry) {
     for (camp in 0..1) {
         val y = g.trayY(camp)
         val corner = CornerRadius(g.tray / 2)
-        drawRoundRect(DaraColors.SandDeep, Offset(g.left, y - g.tray / 2), Size(g.boardWidth, g.tray), corner)
         val topLeft = Offset(g.left, y - g.tray / 2)
-        drawRoundRect(DaraColors.SandLine, topLeft, Size(g.boardWidth, g.tray), corner, style = Stroke(g.cell * THIN))
+        val line = g.cell * THIN
+        drawRoundRect(DaraColors.SandLight, topLeft + Offset(line, line), Size(g.boardWidth, g.tray), corner, style = Stroke(line))
+        drawRoundRect(DaraColors.SandDamp, topLeft, Size(g.boardWidth, g.tray), corner, alpha = TRAY_ALPHA)
+        drawRoundRect(DaraColors.Groove, topLeft, Size(g.boardWidth, g.tray), corner, alpha = TRAY_LINE, style = Stroke(line))
         val mid = (g.left + g.right) / 2
-        drawLine(DaraColors.SandLine, Offset(mid, y - g.tray * 0.3f), Offset(mid, y + g.tray * 0.3f), g.cell * THIN, StrokeCap.Round)
+        drawStick(Offset(mid - line, y - g.tray * 0.3f), Offset(mid + line, y + g.tray * 0.3f), line * 2)
     }
 }
 
-/** L'alignement de trois qui vient de se fermer : une barre dorée sous les pions. */
+/** L'alignement de trois qui vient de se fermer : un large trait blanc, lissé de la paume, sous les pions. */
 private fun DrawScope.drawGlow(
     g: BoardGeometry,
     scene: BoardScene,
@@ -73,10 +79,10 @@ private fun DrawScope.drawGlow(
     if (glow.cells.isEmpty()) return
     val first = g.center(glow.cells.first()).offset()
     val last = g.center(glow.cells.last()).offset()
-    drawLine(DaraColors.Sun, first, last, g.cell * GLOW, StrokeCap.Round, alpha = glow.intensity * GLOW_ALPHA)
+    drawLine(DaraColors.White, first, last, g.cell * GLOW, StrokeCap.Round, alpha = glow.intensity * GLOW_ALPHA)
 }
 
-/** Dernier coup (cercle fin, point de départ), trous interdits (croix), trous permis (point d'action), conseil (halo doré). */
+/** Dernier coup (cercle fin, point de départ), trous interdits (croix), trous permis (point d'action), conseil (anneau blanc cerné). */
 private fun DrawScope.drawMarks(
     g: BoardGeometry,
     state: GameUiState,
@@ -102,8 +108,8 @@ private fun DrawScope.drawMarks(
     val hint = state.hint?.cell ?: -1
     if (hint in 0 until Board.CELLS) {
         val c = g.center(hint).offset()
-        drawCircle(DaraColors.Sun, g.radius * (HINT + paint.beat * HINT_BEAT), c, style = Stroke(g.cell * THICK))
-        drawCircle(DaraColors.SunDeep, g.radius * (HINT + paint.beat * HINT_BEAT) + g.cell * THICK / 2, c, style = Stroke(g.cell * THIN))
+        drawCircle(DaraColors.White, g.radius * (HINT + paint.beat * HINT_BEAT), c, style = Stroke(g.cell * THICK))
+        drawCircle(DaraColors.Ink, g.radius * (HINT + paint.beat * HINT_BEAT) + g.cell * THICK / 2, c, style = Stroke(g.cell * THIN))
     }
 }
 
@@ -178,6 +184,8 @@ private fun DrawScope.drawGhosts(
 }
 
 private const val THIN = 0.035f
+private const val TRAY_ALPHA = 0.55f
+private const val TRAY_LINE = 0.6f
 private const val THICK = 0.07f
 private const val HALF = 0.5f
 private const val GLOW = 0.5f

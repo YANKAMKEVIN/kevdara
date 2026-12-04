@@ -4,14 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -47,8 +43,13 @@ import dev.kevin.kevdara.resources.settings_version
 import dev.kevin.kevdara.ui.components.AppButton
 import dev.kevin.kevdara.ui.components.MenuScaffold
 import dev.kevin.kevdara.ui.components.Panel
+import dev.kevin.kevdara.ui.sable.ChoiceMark
+import dev.kevin.kevdara.ui.sable.GrooveSlider
+import dev.kevin.kevdara.ui.sable.PebbleToggle
+import dev.kevin.kevdara.ui.sable.SandText
 import dev.kevin.kevdara.ui.theme.DaraColors
 import dev.kevin.kevdara.ui.theme.DaraTheme
+import dev.kevin.kevdara.ui.theme.Dimens
 import dev.kevin.kevdara.ui.theme.Spacing
 import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
@@ -78,28 +79,21 @@ fun SettingsScreenContent(
                 Row(
                     Modifier
                         .fillMaxWidth()
+                        .heightIn(min = Dimens.minTarget)
                         .toggleable(state.haptics, role = Role.Switch) { onEvent(SettingsEvent.HapticsToggled) }
                         .testTag("vibrations"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(Res.string.settings_haptics), style = DaraTheme.type.bodyStrong, modifier = Modifier.weight(1f))
-                    Switch(
-                        checked = state.haptics,
-                        onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = DaraColors.Action, checkedThumbColor = DaraColors.White),
-                    )
+                    PebbleToggle(state.haptics)
                 }
             }
             Panel(Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(Res.string.settings_language),
-                    style = DaraTheme.type.heading,
-                    modifier = Modifier.semantics { heading() },
-                )
-                LanguageChoices(stringResource(Res.string.language_device), DaraTheme.type.bodyStrong, DaraColors.Action)
+                SandText(stringResource(Res.string.settings_language), DaraTheme.type.heading, Modifier.semantics { heading() })
+                LanguageChoices(stringResource(Res.string.language_device), DaraTheme.type.bodyStrong, DaraColors.Ink) { ChoiceMark(it) }
             }
             Panel(Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.how_title), style = DaraTheme.type.heading, modifier = Modifier.semantics { heading() })
+                SandText(stringResource(Res.string.how_title), DaraTheme.type.heading, Modifier.semantics { heading() })
                 listOf(Res.string.how_1, Res.string.how_2, Res.string.how_3, Res.string.how_4).forEach {
                     Text(stringResource(it), style = DaraTheme.type.body)
                 }
@@ -131,15 +125,5 @@ private fun Volume(
     onChange: (Float) -> Unit,
 ) {
     Text(label, style = DaraTheme.type.bodyStrong)
-    Slider(
-        value = value,
-        onValueChange = onChange,
-        colors =
-            SliderDefaults.colors(
-                thumbColor = DaraColors.Action,
-                activeTrackColor = DaraColors.Action,
-                inactiveTrackColor = DaraColors.SandLine,
-            ),
-        modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
-    )
+    GrooveSlider(value, onChange, label, Modifier.testTag(tag))
 }
