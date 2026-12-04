@@ -40,9 +40,10 @@ object Dimens {
     val stamp = 64.dp
     val tally = 26.dp
     val logoStroke = 22.dp
-    val logoStrokeWidth = 210.dp
-    val logoTilt = -5f
+    val logoStrokeWidth = 250.dp
+    val logoTilt = -4f
     val tallyWidth = 132.dp
+    val trackToe = 9.dp
     val hand = 54.dp
     val messageStrip = 56.dp
     val toolWidth = 132.dp

@@ -46,7 +46,7 @@ import dev.kevin.kevdara.ui.components.Panel
 import dev.kevin.kevdara.ui.sable.ChoiceMark
 import dev.kevin.kevdara.ui.sable.GrooveSlider
 import dev.kevin.kevdara.ui.sable.PebbleToggle
-import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.SketchText
 import dev.kevin.kevdara.ui.theme.DaraColors
 import dev.kevin.kevdara.ui.theme.DaraTheme
 import dev.kevin.kevdara.ui.theme.Dimens
@@ -89,11 +89,11 @@ fun SettingsScreenContent(
                 }
             }
             Panel(Modifier.fillMaxWidth()) {
-                SandText(stringResource(Res.string.settings_language), DaraTheme.type.heading, Modifier.semantics { heading() })
+                SketchText(stringResource(Res.string.settings_language), DaraTheme.type.heading, Modifier.semantics { heading() })
                 LanguageChoices(stringResource(Res.string.language_device), DaraTheme.type.bodyStrong, DaraColors.Ink) { ChoiceMark(it) }
             }
             Panel(Modifier.fillMaxWidth()) {
-                SandText(stringResource(Res.string.how_title), DaraTheme.type.heading, Modifier.semantics { heading() })
+                SketchText(stringResource(Res.string.how_title), DaraTheme.type.heading, Modifier.semantics { heading() })
                 listOf(Res.string.how_1, Res.string.how_2, Res.string.how_3, Res.string.how_4).forEach {
                     Text(stringResource(it), style = DaraTheme.type.body)
                 }

@@ -74,7 +74,13 @@ fun MenuScaffold(
         Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
             Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
                 StoneIconButton(DaraIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                SandText(title, DaraTheme.type.title, Modifier.padding(start = Spacing.m).semantics { heading() }, maxLines = 1)
+                SandText(
+                    title,
+                    DaraTheme.type.title,
+                    Modifier.padding(start = Spacing.m).semantics { heading() },
+                    maxLines = 1,
+                    thicken = true,
+                )
             }
             Column(
                 Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),

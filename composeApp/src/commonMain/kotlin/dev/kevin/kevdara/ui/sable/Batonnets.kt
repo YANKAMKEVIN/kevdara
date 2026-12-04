@@ -12,13 +12,15 @@ import dev.kevin.kevdara.ui.theme.Dimens
 /**
  * Le compte en bâtonnets, à la place d'une jauge : [done] brindilles posées sur [of], par paquets de
  * cinq (la cinquième barre les quatre autres). Celles qui restent à gagner ne sont que leur place
- * tracée dans le sable. Décoratif : le texte voisin dit toujours le compte.
+ * tracée dans le sable. [centered] : au milieu de sa largeur, sinon calé au début. Décoratif : le
+ * texte voisin dit toujours le compte.
  */
 @Composable
 fun Tally(
     done: Int,
     of: Int,
     modifier: Modifier = Modifier,
+    centered: Boolean = true,
 ) {
     Canvas(modifier.height(Dimens.tally).clearAndSetSemantics {}) {
         val tall = size.height * STICK_HEIGHT
@@ -26,7 +28,7 @@ fun Tally(
         val bundle = gap * (BUNDLE - 2)
         val bundles = (of + BUNDLE - 1) / BUNDLE
         val total = bundles * bundle + (bundles - 1) * gap * BUNDLE_GAP
-        val left = (size.width - total) / 2
+        val left = if (centered) (size.width - total) / 2 else gap * CROSS_REACH
         val top = (size.height - tall) / 2
         val width = tall * STICK_WIDTH
         for (i in 0 until of) {

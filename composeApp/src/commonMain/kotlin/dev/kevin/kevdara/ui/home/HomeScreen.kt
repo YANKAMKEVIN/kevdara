@@ -3,6 +3,7 @@ package dev.kevin.kevdara.ui.home
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,7 +74,9 @@ import dev.kevin.kevdara.ui.pieces.drawBoard
 import dev.kevin.kevdara.ui.pieces.drawPiece
 import dev.kevin.kevdara.ui.sable.FingerStroke
 import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.SketchText
 import dev.kevin.kevdara.ui.sable.Tally
+import dev.kevin.kevdara.ui.sable.drawBirdTracks
 import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.text.label
 import dev.kevin.kevdara.ui.text.stageName
@@ -158,7 +161,7 @@ private fun TopRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             SandStar(lit = true)
-            Text("${state.stars}", style = DaraTheme.type.number)
+            SketchText("${state.stars}", DaraTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
             StoneIconButton(
@@ -181,7 +184,7 @@ private fun TopRow(
 @Composable
 private fun Signature() {
     Column(
-        Modifier.padding(start = Spacing.xl, top = Spacing.s).graphicsLayer {
+        Modifier.padding(start = Spacing.xl, top = Spacing.m).graphicsLayer {
             rotationZ = Dimens.logoTilt
             transformOrigin = TransformOrigin(0f, 1f)
         },
@@ -197,33 +200,43 @@ private fun Signature() {
     }
 }
 
-/** Kalo, à droite, regarde un coin de plateau creusé dans le sable : trois galets alignés, la règle du jeu en une image. */
+/**
+ * Kalo, à droite, regarde un coin de plateau creusé dans le sable : trois galets alignés, la règle du
+ * jeu en une image. Derrière lui, ses traces de pattes descendent du nom du jeu.
+ */
 @Composable
 private fun Scene(
     modifier: Modifier,
     mascot: Dp,
 ) {
-    Row(modifier.padding(horizontal = Spacing.l), verticalAlignment = Alignment.Bottom) {
-        Canvas(
-            Modifier
-                .weight(1f)
-                .aspectRatio(1f)
-                .padding(Spacing.s)
-                .clearAndSetSemantics {},
-        ) {
-            val cell = size.minDimension / SKETCH_CELLS
-            val inset = cell * SKETCH_RIM
-            drawBoard(0, Offset(inset, inset), Size(cell * SKETCH, cell * SKETCH), cell, SKETCH, SKETCH)
-
-            fun hole(
-                col: Int,
-                row: Int,
-            ) = Offset(inset + (col + 0.5f) * cell, inset + (row + 0.5f) * cell)
-            for (col in 0 until SKETCH) drawPiece(0, hole(col, 1), cell * SKETCH_PIECE)
-            drawPiece(1, hole(1, 0), cell * SKETCH_PIECE)
-            drawPiece(1, hole(2, 2), cell * SKETCH_PIECE)
+    Box(modifier.padding(horizontal = Spacing.l)) {
+        Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+            val from = Offset(size.width * TRACKS_FROM_X, 0f)
+            val to = Offset(size.width * TRACKS_TO_X, size.height * TRACKS_TO_Y)
+            drawBirdTracks(from, to, TRACKS, Dimens.trackToe.toPx())
         }
-        Mascot(Mood.HAPPY, Modifier.size(mascot))
+        Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+            Canvas(
+                Modifier
+                    .weight(1f)
+                    .aspectRatio(1f)
+                    .padding(Spacing.xs)
+                    .clearAndSetSemantics {},
+            ) {
+                val cell = size.minDimension / SKETCH_CELLS
+                val inset = cell * SKETCH_RIM
+                drawBoard(0, Offset(inset, inset), Size(cell * SKETCH, cell * SKETCH), cell, SKETCH, SKETCH)
+
+                fun hole(
+                    col: Int,
+                    row: Int,
+                ) = Offset(inset + (col + 0.5f) * cell, inset + (row + 0.5f) * cell)
+                for (col in 0 until SKETCH) drawPiece(0, hole(col, 1), cell * SKETCH_PIECE)
+                drawPiece(1, hole(1, 0), cell * SKETCH_PIECE)
+                drawPiece(1, hole(2, 2), cell * SKETCH_PIECE)
+            }
+            Mascot(Mood.HAPPY, Modifier.size(mascot))
+        }
     }
 }
 
@@ -235,10 +248,10 @@ private fun Journey(state: HomeUiState) {
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         val beyond = state.level > Campaign.LEVELS
-        SandText(stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)), DaraTheme.type.heading, maxLines = 1)
+        SketchText(stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)), DaraTheme.type.heading, maxLines = 1)
         if (!beyond) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                Tally(Campaign.STAGE - state.toChest, Campaign.STAGE, Modifier.width(Dimens.tallyWidth))
+                Tally(Campaign.STAGE - state.toChest, Campaign.STAGE, Modifier.width(Dimens.tallyWidth), centered = false)
                 Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = DaraTheme.type.label)
             }
         }
@@ -308,6 +321,10 @@ private const val MASCOT_SHARE = 0.24f
 private const val PLAY_GROW = 0.05f
 private const val DISABLED_ALPHA = 0.5f
 private const val SKETCH = 3
+private const val TRACKS = 7
+private const val TRACKS_FROM_X = 0.8f
+private const val TRACKS_TO_X = 0.72f
+private const val TRACKS_TO_Y = 0.6f
 private const val SKETCH_CELLS = 3.5f
 private const val SKETCH_RIM = 0.25f
 private const val SKETCH_PIECE = 0.34f

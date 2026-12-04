@@ -57,8 +57,8 @@ fun daraTypography(): DaraTypography {
             TextStyle(
                 fontFamily = sketch,
                 fontWeight = FontWeight.Bold,
-                fontSize = 84.sp,
-                lineHeight = 88.sp,
+                fontSize = 100.sp,
+                lineHeight = 104.sp,
                 color = DaraColors.Groove,
             ),
         display =

@@ -82,7 +82,7 @@ class PaletteTest {
 
     @Test
     fun `le nom du jeu et les sillons se lisent sur le sable`() {
-        // Grand titre (84 sp, gras) et traits : 3 pour 1 au moins (WCAG, grands textes et éléments graphiques).
+        // Grand titre (100 sp, gras) et traits : 3 pour 1 au moins (WCAG, grands textes et éléments graphiques).
         listOf(DaraColors.Sand, DaraColors.SandLight, DaraColors.SandDamp).forEach { ground ->
             val ratio = contrast(DaraColors.Groove, ground)
             assertTrue(ratio >= SYMBOL_CONTRAST, "sillon sur $ground : $ratio")

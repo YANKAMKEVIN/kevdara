@@ -48,7 +48,7 @@ import dev.kevin.kevdara.ui.components.MenuScaffold
 import dev.kevin.kevdara.ui.components.Panel
 import dev.kevin.kevdara.ui.components.Portrait
 import dev.kevin.kevdara.ui.sable.ChoiceMark
-import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.SketchText
 import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.text.blurb
 import dev.kevin.kevdara.ui.text.label
@@ -146,7 +146,7 @@ private fun starterName(
 
 @Composable
 private fun Heading(text: String) {
-    SandText(text, DaraTheme.type.heading, Modifier.semantics { heading() })
+    SketchText(text, DaraTheme.type.heading, Modifier.semantics { heading() })
 }
 
 /** Un choix parmi d'autres (bouton radio) : son nom, une phrase, et le galet posé dans le trou de celui qui est pris. */

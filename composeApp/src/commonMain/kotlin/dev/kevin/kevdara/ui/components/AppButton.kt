@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
@@ -24,10 +25,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevdara.ui.sable.FLAT
 import dev.kevin.kevdara.ui.sable.StoneTone
+import dev.kevin.kevdara.ui.sable.cerne
 import dev.kevin.kevdara.ui.sable.drawStick
 import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.sable.stone
@@ -95,12 +98,12 @@ fun AppButton(
     ) {
         val type = if (small) DaraTheme.type.heading else DaraTheme.type.button
         // Un mot trop long pour son galet (ou sa traduction) rétrécit d'un cran à la fois plutôt que d'être coupé.
-        BasicText(
-            text,
-            style = type.copy(color = ink, textAlign = TextAlign.Center),
-            maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = MIN_TEXT, maxFontSize = type.fontSize, stepSize = TEXT_STEP),
-        )
+        val word = type.copy(color = ink, textAlign = TextAlign.Center)
+        val fit = TextAutoSize.StepBased(minFontSize = MIN_TEXT, maxFontSize = type.fontSize, stepSize = TEXT_STEP)
+        Box(contentAlignment = Alignment.Center) {
+            BasicText(text, Modifier.clearAndSetSemantics {}, word.cerne(), maxLines = 1, autoSize = fit)
+            BasicText(text, style = word, maxLines = 1, autoSize = fit)
+        }
         if (caption != null) {
             Text(caption, style = DaraTheme.type.label.copy(color = DaraColors.SandLight), textAlign = TextAlign.Center, maxLines = 1)
         }

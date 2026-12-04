@@ -56,7 +56,7 @@ import dev.kevin.kevdara.ui.components.MenuScaffold
 import dev.kevin.kevdara.ui.components.Panel
 import dev.kevin.kevdara.ui.pieces.drawBoard
 import dev.kevin.kevdara.ui.pieces.drawPiece
-import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.SketchText
 import dev.kevin.kevdara.ui.sable.Tally
 import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.text.stageName
@@ -121,9 +121,9 @@ private fun Stage(card: StageCard) {
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            SandText(stringResource(stageName(card.index)), DaraTheme.type.heading, maxLines = 1)
+            SketchText(stringResource(stageName(card.index)), DaraTheme.type.heading, maxLines = 1)
             if (reached) {
-                Tally(card.won, Campaign.STAGE, Modifier.width(Dimens.tallyWidth))
+                Tally(card.won, Campaign.STAGE, Modifier.width(Dimens.tallyWidth), centered = false)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
@@ -162,7 +162,7 @@ private fun Boards(
     onChoose: (Int) -> Unit,
 ) {
     Panel(Modifier.fillMaxWidth()) {
-        SandText(stringResource(Res.string.album_boards), DaraTheme.type.heading)
+        SketchText(stringResource(Res.string.album_boards), DaraTheme.type.heading)
         Text(stringResource(Res.string.album_boards_text), style = DaraTheme.type.label)
         List(BOARDS.size) { it }.chunked(BOARDS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {

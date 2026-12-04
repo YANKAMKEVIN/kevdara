@@ -43,7 +43,7 @@ import dev.kevin.kevdara.ui.components.DaraIcons
 import dev.kevin.kevdara.ui.components.LocalUiFeedback
 import dev.kevin.kevdara.ui.components.StoneIconButton
 import dev.kevin.kevdara.ui.sable.FLAT
-import dev.kevin.kevdara.ui.sable.SandText
+import dev.kevin.kevdara.ui.sable.SketchText
 import dev.kevin.kevdara.ui.sable.StoneTone
 import dev.kevin.kevdara.ui.sable.fingerFrame
 import dev.kevin.kevdara.ui.sable.stone
@@ -75,7 +75,7 @@ fun GameTopBar(
         )
         Column(Modifier.weight(1f)) {
             val (title, subtitle) = titles(state)
-            SandText(title, DaraTheme.type.heading, Modifier.semantics { heading() }, maxLines = 1)
+            SketchText(title, DaraTheme.type.heading, Modifier.semantics { heading() }, maxLines = 1)
             Text(subtitle, style = DaraTheme.type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         StoneIconButton(
@@ -177,7 +177,7 @@ private fun Tool(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(Dimens.icon))
-        Text(label, style = DaraTheme.type.heading.copy(color = ink), maxLines = 1)
+        SketchText(label, DaraTheme.type.heading.copy(color = ink), maxLines = 1)
     }
 }
 

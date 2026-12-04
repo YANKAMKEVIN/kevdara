@@ -99,7 +99,7 @@ private fun CenterPanel(
 
 @Composable
 private fun Title(text: String) {
-    SandText(text, DaraTheme.type.title, Modifier.fillMaxWidth().semantics { heading() }, textAlign = TextAlign.Start)
+    SandText(text, DaraTheme.type.title, Modifier.fillMaxWidth().semantics { heading() }, thicken = true)
 }
 
 @Composable
