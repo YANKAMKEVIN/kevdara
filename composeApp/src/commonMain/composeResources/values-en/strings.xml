@@ -3,7 +3,6 @@
     <string name="back">Back</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Resume challenge %1$d</string>
     <string name="home_daily_locked">Challenge of the day after %1$d challenges</string>
     <string name="home_daily_done">Challenge of the day won</string>
     <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
@@ -177,7 +176,7 @@
     <string name="setup_starter_draw">Random</string>
     <string name="setup_starter_duo_me">Player 1</string>
     <string name="setup_starter_duo_them">Player 2</string>
-    <string name="setup_play">Play</string>
+    <string name="verb_play">Place</string>
     <string name="setup_resume">Resume the current game</string>
     <string name="setup_score">Free games: %1$d won out of %2$d</string>
     <string name="setup_beaten">Times beaten: %1$d</string>
